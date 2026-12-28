@@ -220,6 +220,34 @@ main:has(#mapBox){width:min(1600px,96%);padding:14px 0}
 .studyAtlas.tiny .conceptNode b:after{font-size:31px}
 }
 
+.notebook{margin:16px 0 0;line-height:1.65;color:#526079;font-size:14px}
+.bookLine{display:flex;align-items:center;gap:14px}
+.bookLine b{font-size:18px;color:#20324c}
+.notebook small{font-size:14px}
+.notebook .lessonBook,.lessonBook details{display:block;margin-right:0;color:#253754}
+.lessonBook summary{margin:0}
+.lessonBook .oneLesson{font-size:16px}
+.lessonBook{margin-top:12px;border:1px solid #dce4eb;background:#fff;border-radius:14px;color:#21314b;overflow:hidden}
+.lessonBook summary{cursor:pointer;line-height:1.55;font-weight:600;padding:12px 16px}
+.lessonBook>summary{background:#eef6f5;color:#155e58;font-size:16px}
+.lessonGroup{font-size:16px;border-top:1px solid #e6ebef}
+.lessonGroup summary b{color:#ad461c;font-size:14px;margin-right:10px;white-space:nowrap}
+.lessonGroup small{float:right;color:#586983;font-weight:400}
+.lessonInner{padding:0 18px 12px;overflow-wrap:anywhere}
+.lessonInner p{margin:6px 0 14px}
+.lessonInner>pre{white-space:pre;overflow:auto;background:#f4f6fa;padding:14px;border-radius:10px;font:14px/1.7 Consolas,monospace}
+.oneLesson{border-top:1px dashed #d6dee8}
+.oneLesson>summary{padding:13px 0}
+.lessonBody{padding:0 0 12px}
+.lessonBody ol{padding-left:24px}
+.lessonBody li{margin-bottom:9px}
+.lessonBody li::marker{color:#ad461c;font-weight:700}
+.lessonBody>strong{display:block;color:#166055;background:#edf7f4;padding:10px 12px;border-radius:9px}
+.lessonBody details{margin-top:8px;font-size:15px;color:#455573}
+.lessonBody summary{padding:6px 0}
+.lessonOptions{display:flex;gap:16px;flex-wrap:wrap}
+@media(max-width:500px){.lessonInner{padding:0 12px 10px}.lessonGroup>summary{padding:12px 9px;font-size:15px}.lessonInner>pre{font-size:13px;padding:10px}}
+
 #cloud{background:#edf5f2;color:#246354;padding:8px 11px;border-radius:10px;font-size:14px;white-space:nowrap}
 #cloud.warn{background:#fff1de;color:#984617}
 #picker .syncPanel{padding-top:16px;line-height:1.6;text-align:left}
@@ -274,8 +302,8 @@ const bar=p=>'<div class="track"><div style="width:'+p+'%"></div></div>'
 const all=c=>Q.filter(q=>q.c===c)
 const kinds=a=>[...new Set(a.map(q=>q.k))]
 function home(){
- nav(0);let d=Q.filter(done).length,w=Q.filter(wrong).length
- M.innerHTML='<section class="hero">'+$('template').innerHTML+'<div class="eyebrow">'+icon(13,19)+'期末复习 · 5 门课程</div><h1>'+(d?'继续今天的复习':'开始今天的复习')+'</h1><p>已练习 <b>'+d+' / 242</b> 题　·　待复习错题 <b>'+w+'</b> 道</p><div class="btns">'+(S.last?btn('继续上次练习 '+icon(10),'resume()','dark'):'')+btn(icon(12)+'随机练 10 题','mix()',S.last?'plain':'dark')+'</div></section><div class="between heading"><h2>我的课程</h2><span class="muted">共 242 道题</span></div><div class="panel">'+courses.map((name,c)=>{
+ nav(0);let d=Q.filter(done).length,w=Q.filter(inNotebook).length
+ M.innerHTML='<section class="hero">'+$('template').innerHTML+'<div class="eyebrow">'+icon(13,19)+'期末复习 · 5 门课程</div><h1>'+(d?'继续今天的复习':'开始今天的复习')+'</h1><p>已练习 <b>'+d+' / 242</b> 题　·　<button class="link" onclick="browse(1)">错题本 <b>'+w+'</b> 道 ›</button></p><div class="btns">'+(S.last?btn('继续上次练习 '+icon(10),'resume()','dark'):'')+btn(icon(12)+'随机练 10 题','mix()',S.last?'plain':'dark')+'</div></section><div class="between heading"><h2>我的课程</h2><span class="muted">共 242 道题</span></div><div class="panel">'+courses.map((name,c)=>{
  let a=all(c),n=a.filter(done).length
  return btn(badge(c)+'<div><strong>'+name+'</strong><small>'+a.length+' 题　'+kinds(a).join(' · ')+'</small></div><div class="progress" style="--fg:'+colors[c].split(':')[0]+'"><div class="between"><span>练习进度</span><span>'+n+' / '+a.length+'</span></div>'+bar(n/a.length*100)+'</div><span class="go">'+'整卷练习'+icon(10,16)+'</span>','browse(0,'+c+')','course')
  }).join('')+'</div><footer>练习记录保存在本机，点顶部同步可在手机上继续</footer>'
@@ -288,10 +316,12 @@ function mix(){
 const back=()=>btn(icon(11)+'复习首页','home()','back')
 function browse(t,c=-1,k='',random=false){
  nav(t);group=c;type=k
- let base=Q.filter(q=>(t===0?q.c===c:t===1?wrong(q):S.fav[q.id]))
+ let base=Q.filter(q=>(t===0?q.c===c:t===1?inNotebook(q):S.fav[q.id]))
+ if(t===1)base.sort(notebookOrder)
  list=base.filter(q=>t===0?(!k||q.k===k):(c<0||q.c===c))
  let filters=t?[-1,...new Set(base.map(q=>q.c))].map(i=>btn(i<0?'全部课程':courses[i],'browse('+t+','+i+',undefined,!!orders)','chip '+(i===c?'active':''))):['',...kinds(base)].map(x=>btn(x||'全部题型',"browse(0,"+c+",'"+x+"',!!orders)",'chip '+(x===k?'active':'')))
  M.innerHTML=back()+'<div class="row heading">'+(t?'':badge(c))+'<h2>'+(t?names[t]:courses[c])+'</h2>'+(t===0&&c===0?btn('高频考点 '+icon(10,14),'examPage()','chip active'):t===1&&list.length?btn('放到白板','importWrong()','chip'):'')+'</div><div class="btns">'+filters.join('')+'</div>'+rows(random);sync()
+ if(t===1&&list.length)$('#work').insertAdjacentHTML('beforebegin',notebookIntro())
  if(random&&list.length)remember(batch[0].id)
 }
 function searchPage(){
@@ -341,11 +371,11 @@ function promptText(q,mask){
  if(mask)title=title.replace(/（\s*）|____/g,mask)
  return '<div class="ask">'+title+(lines.length?'\n'+codeBlock(lines.join('\n'),mask):'')+'</div>'
 }
-function optionsGuide(q){
+function optionsGuide(q,sequence=order(q)){
  let row=lessons.choices[q.id]
  if(!row)return ''
  const source={114:['西门子 · 状态灯示例（G2）','https://docs.tia.siemens.cloud/r/simatic_s7_1200_g2_manual_collection_enus_20/online-and-diagnostic-tools/status-leds'],225:['三菱 FX · 编程手册','https://dl.mitsubishielectric.com/dl/fa/document/manual/plc_fx/jy992d48301/jy992d48301j.pdf#page=281']}[q.id]
- return '<section class="compare"><h4>四个选项怎么分</h4>'+order(q).map((i,slot)=>{
+ return '<section class="compare"><h4>四个选项怎么分</h4>'+sequence.map((i,slot)=>{
   let o=q.o[i],letter='ABCD'[slot],ok='ABCD'[i]===q.a
   return '<div class="reason '+(ok?'right':'')+'"><b>'+letter+'</b><div><strong>'+esc(o)+'</strong>'+(ok?'<em>正确</em>':'')+'<p>'+esc(row[i+1])+'</p></div></div>'
  }).join('')+(source?'<a target="_blank" rel="noopener" href="'+source[1]+'">'+source[0]+'</a>':'')+'</section>'
@@ -1132,6 +1162,46 @@ function renderRuleMap(zone){
 }
 
 
+// 每题只归入一个主线；先学方法，再看用法相近的题。
+const reviewTopics=[
+ ['整除、余数和乘方','9 颗糖，每袋装 2 颗。装满几袋用 //，剩几颗用 %，平均分给两人用 /。两个星号 ** 表示乘方。','9 = 2 × 4 + 1\n9 // 2 → 4    9 % 2 → 1\n9 / 2 → 4.5   3 ** 2 → 3 × 3 → 9','先算乘方，再算乘除和余数，最后做加减。遇到 % 2 == 0，就读成“能两两分完吗？”',[12,69,10,11,60,76]],
+ ['文字、数字与取整','键盘打出的 12 先是一段文字。引号像包装纸：两段文字用 + 会接起来；要做加法，先把它们变成数。','"12" + "3" → "123"\nint("12") + 3 → 15\nint(3.9) → 3    int(-3.9) → -3','int 去掉小数部分，不四舍五入。小数形式的文字用 float("3.9")。随机抽整数时，randint(1, 6) 的两头都可能抽到。',[70,15,67,18,29,56,83,31,46,50]],
+ ['列表：排、翻、数、删','方括号围住的一排东西叫列表。拿同一排数字分别试两次：排序看大小，翻转只看原来的站位。','原队伍         [3, 1, 2]\nsort() 排大小  [1, 2, 3]\nreverse() 掉头 [2, 1, 3]','遇到重复值，用 [1, 2, 1] 检查。count(1) 报总数 2；remove(1) 只删最先碰到的一个，留下 [2, 1]。',[53,62,93,49,72,36,74,44,0,2,7]],
+ ['编号和切片','把一排东西想成有编号的座位。最左边是 0 号。没有冒号取一个；有冒号取一段，左边包含，右边停在它之前。','位置      0   1   2   3   4\n内容      1   3   5   7   9\n[:3]     └─ 前三个 ─┘\n[3:]                 7   9','“第三个”写 [2]，“前三个”写 [:3]，“从 3 号到末尾”写 [3:]。前面加 del 就从拿出来变成删掉。',[91,54,80,21,23,39,61,95]],
+ ['字典：按名字查资料','字典就像登记表。冒号左边是栏目名，叫键；右边是实际资料，叫值。先看要操作整张表，还是其中一栏。',"d = {'name': 'Tom', 'age': 18}\nd['age'] → 18\nd.keys() → 看栏目名 name、age\ndel d['age'] → 连同 18 一起删",'get 查不到时可以给备用值，但不会自己把新栏目加进去。用等号存回去才算登记。把另一张表补进来，则用 原表.update(另一张表)。',[64,84,86,87,79,1,8,14,19,43,47,57,63]],
+ ['处理文字','先看题目要的是“是或否”，还是改过的文字。is 开头的方法常在问问题；strip 和 swapcase 交回来的是新文字。','" Ab ".strip() → "Ab"\n"Ab".isalpha() → True\n"Ab".swapcase() → "aB"','点号左边是要处理的文字。括号空着也得写，表示现在就做。原题若已经印好括号，空格里只填名字。',[88,58,68,4,5,6,9,25,30,33,37,40,52,59,73,75,78,92,99]],
+ ['循环累加和平均数','把 s 想成存钱罐，i 是这一次放进去的钱。for 表示一个接一个地取，缩进的语句每轮都会执行。','当前 i      1   2   3   4   5\n全部累加    1   3   6  10  15\n只加偶数    0   2   2   6   6','s += i 就是把旧总数加上本轮的数，再存回 s。多一层 if 就先筛选。求平均时用总分除以人数，不能用整除。',[85,89,90,24,26,35,45,55,71,77,94,96,98]],
+ ['变量和命名','把变量想成贴在数据上的名字。等号是把右边算出的东西交给左边的名字。','student_name = "小明"\nstudent_age = 18','下划线把多个单词串成一个名字，叫蛇形命名。studentName 是驼峰写法。大小写不同，Python 会当成不同的名字。',[65,66,42,3,13,27,48]],
+ ['条件和分支','if 就是“如果”，else 是“否则”。条件满足时只做对应的那一段。','if score >= 60:\n    print("及格")\nelse:\n    print("未及格")','先试恰好 60，再试 59。一个等号是赋值，两个等号才是问“相等吗”。',[17,20,22,28,81,82,97]],
+ ['工具与版本','写代码的软件和执行代码的语言不是一回事。把前者想成写作业的本子，后者想成写作业用的语言。','Python → 编程语言\nPyCharm → 写程序的工具','版本号用点分段看，不是小数。先看大版本，再看后面的小版本和修订号。',[16,32,34,38,41,51]]
+]
+const onBoard=q=>boards.some(b=>b.cards[q.id])
+const inNotebook=q=>wrong(q)||onBoard(q)
+function notebookOrder(a,b){
+ return Number(wrong(b))-Number(wrong(a))||a.c-b.c||a.id-b.id
+}
+function reviewGroups(items){
+ const selected=new Set(items.map(q=>q.id))
+ return reviewTopics.map(([name,intro,sample,tip,ids])=>({name,intro,sample,tip,ids:ids.filter(id=>selected.has(id))})).filter(g=>g.ids.length)
+}
+function reviewLesson(id){
+ const q=Q[id],[title,...steps]=lessons.walk[id]
+ const choice=q.o.length?q.o.map((x,i)=>'<span>'+(q.k==='单选'?'ABCD'[i]+'. ':'')+esc(x)+'</span>').join(''):''
+ const answer=q.o.length?q.o['ABCD'.indexOf(q.a)]:q.a
+ return '<details class="oneLesson"><summary><b>'+q.k+' '+q.n+'</b>'+esc(title)+'</summary><div class="lessonBody">'+promptText(q)+'<div class="lessonOptions">'+choice+'</div><ol>'+steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol><strong>原题答案：'+esc(q.k==='单选'?q.a+' · '+answer:answer)+'</strong>'+
+ '<details class="termsHelp"><summary>英文和符号怎么读？</summary>'+esc(lessons.py[id])+'</details>'+
+ (q.k==='单选'?'<details><summary>逐个选项看原因</summary>'+optionsGuide(q,q.o.map((_,i)=>i))+'</details>':'')+'</div></details>'
+}
+function lessonGroup(g,i){
+ return '<details class="lessonGroup"><summary><b>'+String(i+1).padStart(2,'0')+'</b>'+g.name+'<small>'+g.ids.length+' 题</small></summary><div class="lessonInner"><p>'+g.intro+'</p><pre>'+esc(g.sample)+'</pre><p>'+g.tip+'</p>'+g.ids.map(reviewLesson).join('')+'</div></details>'
+}
+function notebookIntro(){
+ const n=list.filter(wrong).length,b=list.filter(onBoard).length,groups=reviewGroups(list)
+ return '<div class="notebook"><div class="bookLine"><b>共 '+list.length+' 题</b>答错 '+n+' · 白板 '+b+' · 重合 '+(n+b-list.length)+'</div>'+
+ (b?'<small>白板题答对后仍保留，移出白板可取消保留。</small>':'')+
+ (groups.length?'<details class="lessonBook"><summary>Python 原题串讲 · 零基础 · '+groups.length+' 组</summary>'+groups.map(lessonGroup).join('')+'</details>':'')+'</div>'
+}
+
 S.size??=10
 S.picks??={}
 let offset=0,study=false,graded={},batch=[]
@@ -1153,13 +1223,13 @@ function randomize(){
 }
 function shuffleSheet(random){
  if(random)randomize()
- else{orders=null;list.sort((a,b)=>a.id-b.id)}
+ else{orders=null;list.sort(tab===1?notebookOrder:(a,b)=>a.id-b.id)}
  offset=0;refresh();remember(batch[0].id)
 }
 function rows(random=false){
  orders=null
  if(random)randomize()
- if(!list.length)return '<div class="empty">'+(tab===1?'还没有错题，答错的题会自动收在这里。':tab===2?'点题目右侧的星标即可收藏。':'未找到题目，换个关键词试试。')+'</div>'
+ if(!list.length)return '<div class="empty">'+(tab===1?'答错的题和放上白板的题都会收在这里。':tab===2?'点题目右侧的星标即可收藏。':'未找到题目，换个关键词试试。')+'</div>'
  offset=0;study=false;graded={}
  return '<section id="work">'+sheet()+'</section>'
 }
@@ -1168,20 +1238,22 @@ function answers(q){
  if(q.k==='判断')return [q.o['AB'.indexOf(q.a)]]
  return q.k==='填空'&&q.t.split('____').length>2?q.a.split('、'):[q.a]
 }
+// 错题重练单独保存草稿，不带入也不清除原卷答案。
+const attempts=()=>tab===1?(S.rework??={picks:{},draft:{}}):S
 function body(q){
  let id=q.id,j=0
  const mask=()=>btn('•••','uncover('+id+','+(j++)+')','mask')
  let t=promptText(q,mask),long=!q.o.length&&!q.k.includes('填空')
  let choices=q.o.length?'<div class="choices">'+order(q).map((original,i)=>btn((q.k==='判断'?'':'<b>'+'ABCD'[i]+'.</b>')+optionLabel(q,q.o[original]),'uncover('+id+',0)','choice')).join('')+'</div>':''
  let extra=long?btn(q.c===4?'展开分步讲解':'查看答案','expandAnswer('+id+')','mask long')+'<div class="solution" hidden></div>':''
- let draft=!q.o.length?'<details '+(S.draft[id]?'open':'')+'><summary>写答案</summary><textarea placeholder="在这里作答" oninput="S.draft['+id+']=this.value;save()">'+esc(S.draft[id]||'')+'</textarea></details>':''
+ let draft=!q.o.length?'<details '+(attempts().draft[id]?'open':'')+'><summary>写答案</summary><textarea placeholder="在这里作答" oninput="attempts().draft['+id+']=this.value;save()">'+esc(attempts().draft[id]||'')+'</textarea></details>':''
  return '<div class="num">'+q.n+'.</div><div class="content"><div class="text">'+t+'</div>'+(q.pic?img(q.pic,'diagram'):'')+choices+extra+draft+'<div class="rating"></div></div><div class="side">'+favorite(id)+'</div>'
 }
 function importWrong(){
- panel('加入错题','<p>把当前筛选的 '+list.length+' 道错题放入哪个分类？已有题目不会重复添加。</p><div class="btns">'+boards.map((b,i)=>btn(esc(b.name),'storeWrong('+i+')','chip')).join('')+'</div>')
+ panel('加入错题','<p>把当前筛选的 '+list.length+' 道题放入哪个分类？已有题目不会重复添加。</p><div class="btns">'+boards.map((b,i)=>btn(esc(b.name),'storeWrong('+i+')','chip')).join('')+'</div>')
 }
 function storeWrong(i){
- list.filter(wrong).forEach(q=>addCard(boards[i],q.id));persist();popup.close();boardPage(i)
+ list.forEach(q=>addCard(boards[i],q.id));persist();popup.close();boardPage(i)
 }
 function favorite(id){
  return btn(icon(7,17),'toggleStar('+id+')','star '+(S.fav[id]?'marked':''))+boardButton(id)+(study&&wrong(Q[id])?'<small class="bad">错题</small>':'')
@@ -1243,6 +1315,7 @@ function sheet(){
   if(!tab&&group>=0&&(!orders||type)){
    if(!i||q.k!==batch[i-1].k)heading='<h3>'+q.k+'题 <small>'+batch.filter(x=>x.k===q.k).length+' 题'+(q.c===2?' · 补充参考答案':'')+'</small></h3>'
   }else heading='<small class="origin">'+courses[q.c]+' · '+q.k+(q.c===2?' · 补充参考答案':'')+'</small>'
+  if(tab===1)heading=heading.replace('</small>',' · '+(wrong(q)?(onBoard(q)?'答错 · 白板':'答错'):'白板')+'</small>')
   return heading+'<article id="q'+q.id+'">'+(study?body(q):exam(q))+'</article>'
  }).join('')
  return controls+'<div class="tools">'+pager+'</div><div class="panel paper">'+paper+'</div><div class="between">'+btn('回到顶部 ↑','scrollTo(0,0)','back')+(!study&&!last?btn('下一组 '+icon(10),'page(1)'):'')+'</div>'
@@ -1284,19 +1357,19 @@ function retry(){
  refresh();remember(batch[0].id)
 }
 function written(q){
- return q.o.length?S.picks[q.id]!=null:!!S.draft[q.id]?.trim()
+ return q.o.length?attempts().picks[q.id]!=null:!!attempts().draft[q.id]?.trim()
 }
 function pick(id,i){
  if(graded[id])return
- if(S.picks[id]===i)delete S.picks[id]
- else S.picks[id]=i
+ if(attempts().picks[id]===i)delete attempts().picks[id]
+ else attempts().picks[id]=i
  $('#q'+id).querySelectorAll('.choice').forEach((el,j)=>{
-  el.classList.toggle('selected',order(Q[id])[j]===S.picks[id])
-  el.setAttribute('aria-pressed',order(Q[id])[j]===S.picks[id])
+  el.classList.toggle('selected',order(Q[id])[j]===attempts().picks[id])
+  el.setAttribute('aria-pressed',order(Q[id])[j]===attempts().picks[id])
  })
  remember(id);sync()
 }
-function writeAnswer(id,value){S.draft[id]=value;remember(id);sync()}
+function writeAnswer(id,value){attempts().draft[id]=value;remember(id);sync()}
 function submitBatch(){
  let pending=batch.filter(q=>!graded[q.id]),missing=pending.filter(q=>!written(q))
  if(missing.length){
@@ -1311,14 +1384,14 @@ function markBatch(){
  for(let q of batch){
   let id=q.id
   if(graded[id])continue
-  let value=q.o.length?S.picks[id]:S.draft[id],ok=null
+  let value=q.o.length?attempts().picks[id]:attempts().draft[id],ok=null
   if(written(q)){
    if(q.o.length&&id!==140)ok='ABCD'[value]===q.a
    else if(q.k.includes('填空')&&[q.a,...({80:[':3','0:3'],94:['print()']}[id]||[])].includes(value.trim()))ok=true
   }
   graded[id]={value,ok}
   if(ok!==null)S.r[id]=ok
-  delete S.picks[id];delete S.draft[id]
+  delete attempts().picks[id];delete attempts().draft[id]
  }
  remember(batch[0].id);refresh()
 }
@@ -1340,7 +1413,7 @@ function result(q){
  return '<div class="result"><b class="'+(ok==null?'neutral':ok?'good':'bad')+'">'+status+'</b>'+action+'</div>'+(q.c===4?'':'<div class="key">'+(q.c===0&&q.k==='简答'?'':(id===140?'题库答案（有争议）':q.c===2?'补充参考答案':'参考答案')+'：')+answerText(q,answer)+'</div>')+explanation(q,ok!==true)+(q.c===4?'':q.ref.map(k=>img(k,'diagram')).join(''))
 }
 function exam(q){
- let id=q.id,g=graded[id],value=g?g.value:q.o.length?S.picks[id]:S.draft[id]
+ let id=q.id,g=graded[id],value=g?g.value:q.o.length?attempts().picks[id]:attempts().draft[id]
  let t=promptText(q)
  let field
  if(q.o.length){
@@ -1509,7 +1582,7 @@ const cloud=(()=>{
    const edited=snapshot!==JSON.stringify(read())
    if(remote.records&&JSON.stringify(remote.records)!==JSON.stringify(read())){
     const conflict=edited||upload||mode===2&&local.some(Boolean)
-    if(!conflict&&(mode===2||$('.hero')&&(!popup.open||msg)))return install(remote.records,next,false)
+    if(!conflict&&(mode===2||($('.hero')||tab===1&&!list.length)&&(!popup.open||msg)))return install(remote.records,next,false)
     pending={code,...remote}
     show(conflict?'需确认':'有更新')
     if(msg&&popup.open)compare()
@@ -1545,7 +1618,8 @@ const cloud=(()=>{
  return {changed,run,menu,copy,reveal,disconnect,leave,restore}
 })()
 
-if(location.hash==='#python-map')examPage({map:true})
+if(location.hash==='#mistakes')browse(1)
+else if(location.hash==='#python-map')examPage({map:true})
 else if(location.hash==='#python-review')examPage()
 else if(location.hash==='#function-map')memoryPage()
 else home()
