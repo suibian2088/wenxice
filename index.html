@@ -181,6 +181,44 @@ main:has(#mapBox){width:min(1600px,96%);padding:14px 0}
 #picker .between button{flex-shrink:0}
 #picker pre{white-space:pre-wrap;overflow-wrap:anywhere}
 #picker .hit{white-space:normal}
+.examTabs{margin:14px 0}
+.examTabs .link{margin-left:auto}
+.freqIntro{background:#e9f1ff;padding:16px 20px;border-radius:14px;color:#1f3966}
+.freqIntro h3,.freqIntro p{margin:0 0 4px}.freqIntro small{color:#475d7c}
+.freqCols{display:grid;grid-template-columns:1.65fr 1fr;gap:32px}
+.freqCols aside{align-self:start;position:sticky;top:0}
+.freqRow{display:grid;grid-template-columns:1.4fr 1fr 46px 18px;gap:12px;align-items:center;width:100%;padding:13px 16px;text-align:left;font-size:16px}
+.freqRow+.freqRow{border-top:1px solid #edf0f6}
+.freqRow:hover,.chain:hover{background:#f5f8ff}
+.freqRow i{height:7px;background:#edf1f7;border-radius:7px}
+.freqRow u{display:block;height:100%;background:#4874c8;border-radius:7px}
+.freqRow b{color:#284e8a;text-align:right;white-space:nowrap}
+.less,.less[open]{margin:12px 0;color:#435671;display:block;font-size:16px}
+.less summary{padding:12px 0;font-weight:600}
+.less .freqRow u{background:#889cb9}
+.chain{display:block;text-align:left;padding:14px 16px;width:100%;background:white;border:1px solid #dce4ef;border-radius:12px;margin:10px 0}
+.chain span{display:block;margin-top:4px;color:#236e61;font-size:15px}
+.ruleIdea,.ruleHint{padding:12px 14px;background:#edf4ff;border-radius:10px}
+.ruleHint{background:#eaf6ef}
+#picker p{line-height:1.75;font-size:16px}
+#picker h4{margin:14px 0 6px}
+.ruleRefs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+#picker .ruleRefs button{padding:6px 10px}
+#examBody .atlasHead{justify-content:space-between}
+.practiceMap{flex:none}
+#mapBox.studyAtlas{height:max(390px,calc(100dvh - 337px))}
+.studyAtlas .conceptNode code{font:bold 21px/1.35 sans-serif}
+@media(max-width:720px){
+.freqCols{display:flex;flex-direction:column;gap:2px}.freqCols aside{order:-1;position:static;width:100%}
+.freqCols aside h3{margin:12px 0 4px;font-size:15px}.freqCols aside{display:flex;gap:8px;overflow-x:auto;align-items:center;scroll-snap-type:x mandatory}
+.freqCols aside h3{display:none}.chain{min-width:87%;padding:10px 12px;scroll-snap-align:start}
+.chain span{font-size:14px}.freqCols h3{margin:6px 0 10px;font-size:16px}
+.freqIntro{padding:12px 14px}.freqIntro h3{font-size:17px}
+.freqRow{grid-template-columns:1.8fr .7fr 38px 15px;gap:7px;padding:11px 10px;font-size:15px}
+.examTabs{gap:5px}.examTabs .chip{font-size:14px;padding:7px 10px}.examTabs .link{font-size:13px}
+#mapBox.studyAtlas{height:max(380px,calc(100dvh - 368px))}
+.studyAtlas.tiny .conceptNode b:after{font-size:31px}
+}
 
 </style>
 <header><div class="wrap"><button class="brand" onclick="home()"><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" fill="#f36932" rx="11"/><path fill="white" d="M6 10Q12 9 17 12V27Q12 24 6 25M19 12Q24 9 30 10V25Q24 24 19 27"/><path fill="#fbac4c" d="M23 8h4v11l-2-2-2 2"/></svg>温习册</button><nav></nav><button class="search" onclick="searchPage()"></button></div></header>
@@ -242,7 +280,7 @@ function browse(t,c=-1,k='',random=false){
  let base=Q.filter(q=>(t===0?q.c===c:t===1?wrong(q):S.fav[q.id]))
  list=base.filter(q=>t===0?(!k||q.k===k):(c<0||q.c===c))
  let filters=t?[-1,...new Set(base.map(q=>q.c))].map(i=>btn(i<0?'全部课程':courses[i],'browse('+t+','+i+',undefined,!!orders)','chip '+(i===c?'active':''))):['',...kinds(base)].map(x=>btn(x||'全部题型',"browse(0,"+c+",'"+x+"',!!orders)",'chip '+(x===k?'active':'')))
- M.innerHTML=back()+'<div class="row heading">'+(t?'':badge(c))+'<h2>'+(t?names[t]:courses[c])+'</h2>'+(t===0&&c===0?btn('高频考点 '+icon(10,14),'topicPage()','chip active'):t===1&&list.length?btn('放到白板','importWrong()','chip'):'')+'</div><div class="btns">'+filters.join('')+'</div>'+rows(random);sync()
+ M.innerHTML=back()+'<div class="row heading">'+(t?'':badge(c))+'<h2>'+(t?names[t]:courses[c])+'</h2>'+(t===0&&c===0?btn('高频考点 '+icon(10,14),'examPage()','chip active'):t===1&&list.length?btn('放到白板','importWrong()','chip'):'')+'</div><div class="btns">'+filters.join('')+'</div>'+rows(random);sync()
  if(random&&list.length)remember(batch[0].id)
 }
 function searchPage(){
@@ -412,7 +450,7 @@ function topicPage(i=-1,point,query='',category=-1){
  nav(0)
  const t=topics[i]
  M.innerHTML=btn(icon(11)+'Python 整卷','browse(0,0)','back')+'<div class="heading row">'+badge(0)+'<h2>Python 高频考点</h2></div>'+
- (!t?'<div class="btns">'+btn('函数与知识点 · '+points.length,'topicPage()','chip '+(i===-1?'active':''))+btn('按大类复习 · 10','topicPage(-2)','chip '+(i===-2?'active':''))+'</div>'+
+ (!t?'<div class="btns">'+btn('全卷考点','examPage()','chip')+btn('函数与知识点 · '+points.length,'topicPage()','chip '+(i===-1?'active':''))+btn('按大类复习 · 10','topicPage(-2)','chip '+(i===-2?'active':''))+'</div>'+
  (i===-1?'<div class="pointBook"><button class="memoryEntry" onclick="memoryPage()"><b>函数白板 · 知识地图</b><span>看区别、圈重点、练原题 '+icon(10,15)+'</span></button><input id="pointQuery"  type="search" aria-label="搜索知识点" placeholder="搜函数或用途，例如 len、删除、取余" oninput="pointIndex(this.value)"><small>先选手里的数据，再看要做什么。通用函数在「全部」里只列一次。</small><div id="pointList"></div></div>':
  '<p>100 道原题按主要考点分组。先看前三类，覆盖 49 题。</p><div class="topicGrid">'+topics.map((a,j)=>
  btn('<b>'+a.name+'</b><small>'+a.sub+'</small><span>'+topicIds(a).length+' 题 '+icon(10,15)+'</span>','topicPage('+j+')','topic')).join('')+'</div>'):
@@ -435,7 +473,7 @@ function subset(meta,ids,restoring=false){
   meta.boardIndex=bi
  }
  nav(-3);lessonSet=meta;group=-1;type='';list=ids.map(id=>Q[id])
- M.innerHTML=(meta.memoryGroup!=null?btn(icon(11)+'返回函数白板','memoryPage(lessonSet.memoryGroup,lessonSet.card)','back'):meta.topic!=null?btn(icon(11)+'返回考点讲解','topicPage(lessonSet.topic,lessonSet.point,lessonSet.query,lessonSet.family)','back'):btn(icon(11)+'返回白板','boardPage('+meta.boardIndex+')','back'))+
+ M.innerHTML=(meta.exam?btn(icon(11)+'返回全卷考点','examPage(lessonSet.exam)','back'):meta.memoryGroup!=null?btn(icon(11)+'返回函数白板','memoryPage(lessonSet.memoryGroup,lessonSet.card)','back'):meta.topic!=null?btn(icon(11)+'返回考点讲解','topicPage(lessonSet.topic,lessonSet.point,lessonSet.query,lessonSet.family)','back'):btn(icon(11)+'返回白板','boardPage('+meta.boardIndex+')','back'))+
  '<h2 class="heading">'+esc(meta.title)+' · '+list.length+' 题</h2>'+rows()
  sync();if(!restoring)remember(list[0].id)
 }
@@ -541,7 +579,7 @@ function boardPage(index=bi){
  const b=board(),ids=cardIds()
  M.innerHTML='<div class="between"><h2>复习白板</h2>'+btn('＋ 添加题目','pickCards()','primary')+'</div>'+
  '<div class="btns folders">'+boards.map((a,i)=>btn(esc(a.name)+' · '+Object.keys(a.cards).length,'boardPage('+i+')','chip '+(bi===i?'active':''))).join('')+btn('＋ 新建分类','editBoard(false)','link')+btn('改名','editBoard(true)','link')+'</div>'+
- '<div class="btns boardActions">'+btn('函数白板','memoryPage()','chip')+btn('导入错题','pickCards(true)','chip')+(ids.length?'<select aria-label="定位题目" onchange="if(this.value)locate(this.value);this.value=\'\'"><option value="">定位题目</option>'+ids.map(id=>'<option value="'+id+'">'+courses[Q[id].c]+' · '+Q[id].k+Q[id].n+' '+esc(Q[id].t.slice(0,15))+'</option>').join('')+'</select>'+btn('练这 '+ids.length+' 题','subset({title:board().name},cardIds())','dark'):'')+'</div>'+
+ '<div class="btns boardActions">'+btn('知识白板','examPage({map:true})','chip')+btn('导入错题','pickCards(true)','chip')+(ids.length?'<select aria-label="定位题目" onchange="if(this.value)locate(this.value);this.value=\'\'"><option value="">定位题目</option>'+ids.map(id=>'<option value="'+id+'">'+courses[Q[id].c]+' · '+Q[id].k+Q[id].n+' '+esc(Q[id].t.slice(0,15))+'</option>').join('')+'</select>'+btn('练这 '+ids.length+' 题','subset({title:board().name},cardIds())','dark'):'')+'</div>'+
  surface(ids.map(id=>{
   const q=Q[id],c=b.cards[id]
   return '<div class="note" data-id="'+id+'" style="left:'+c.x+'px;top:'+c.y+'px"><div class="grip">⠿　'+courses[q.c]+' · '+q.k+q.n+'</div><div class="paperText">'+promptText(q)+(q.pic?img(q.pic,'diagram'):'')+q.o.map((x,i)=>'<div>'+(q.k==='判断'?'':'ABCD'[i]+'. ')+esc(x)+'</div>').join('')+'</div><div class="between">'+btn('分类 / 移出','classify('+id+')','link')+btn('做这题','subset({title:board().name},['+id+'])','link')+'</div></div>'
@@ -748,16 +786,16 @@ function explainLink(key){
 const atlas=memory.atlas??={ink:[],cards:{}}
 const pos=i=>atlas.cards[i]||{x:nodes[i][0],y:nodes[i][1]}
 let mapView,mapUndo=[],memoryGroup=-1
-function links(){
+function links(edges=connections,position=pos,examples=bridges){
  const svg=$('#relations')
- svg.innerHTML='<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#667d97" d="M0 0L10 5 0 10Z"/></marker></defs>'+connections.map(([a,b,label,bend=0])=>{
-  const p=pos(a),q=pos(b),dx=q.x-p.x,dy=q.y-p.y
+ svg.innerHTML='<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#667d97" d="M0 0L10 5 0 10Z"/></marker></defs>'+edges.map(([a,b,label,bend=0])=>{
+  const p=position(a),q=position(b),dx=q.x-p.x,dy=q.y-p.y
   const vertical=Math.abs(dy)>Math.abs(dx)*.62
   const vx=vertical?bend:Math.sign(dx)*106,vy=vertical?Math.sign(dy)*46:0
   const x=p.x+106+vx,y=p.y+46+vy,u=q.x+106+(vertical?bend:-vx),v=q.y+46-vy
   const m=(x+u)/2,n=(y+v)/2
   const path=vertical?'M'+x+' '+y+' C'+x+' '+n+' '+u+' '+n+' '+u+' '+v:'M'+x+' '+y+' C'+m+' '+y+' '+m+' '+v+' '+u+' '+v
-  const key=a+'-'+b,bridge=bridges[key]
+  const key=a+'-'+b,bridge=examples[key]
   const w=label.length*16+12
   return '<path d="'+path+'" stroke="#667d97" stroke-width="2.7" fill="none" marker-end="url(#tip)"/>'+((vertical?Math.abs(y-v)<54:Math.abs(x-u)<w+15)?'':'<g '+(bridge?'class="bridge" data-link="'+key+'"':'')+'><rect x="'+(m-w/2)+'" y="'+(n-13)+'" width="'+w+'" height="26" rx="10" fill="#fff"/><text x="'+m+'" y="'+(n+6)+'" text-anchor="middle">'+label+'</text></g>')
  }).join('')
@@ -775,27 +813,33 @@ function practiceCards(ids){
  popup.close()
  subset({title:ids.length===1?contrasts[ids[0]].title:'函数对比',memoryGroup,card:ids[0]},[...new Set(ids.flatMap(i=>contrasts[i].ids))])
 }
+function mapTools(){
+ return '<div class="atlasTools"><div class="pens">'+['移动','蓝笔','红笔','橡皮'].map((s,i)=>btn(s,'mapView.pen('+i+')','chip')).join('')+btn('撤销','mapView.undo()','link')+'</div>'+
+ '<div class="scale">'+btn('−','mapView.zoom(.75)','chip')+'<output></output>'+btn('＋','mapView.zoom(1.35)','chip')+'</div></div>'
+}
 function memoryPage(j=-1,jump){
  nav(-2);memoryGroup=j
- M.innerHTML='<div class="atlasHead"><h2>Python 函数白板</h2>'+btn('查函数','topicPage()','link')+btn('练全图','mapView.practice()','link')+btn('★ 重点','mapFocus()','chip')+
+ M.innerHTML='<div class="atlasHead"><h2>Python 函数白板</h2>'+btn('全卷考点','examPage()','link')+btn('练全图','mapView.practice()','link practiceMap')+btn('★ 重点','mapFocus()','chip')+
  (Object.values(memory.pages).some(p=>p.ink.length)?btn('旧笔迹','oldNotes()','link'):'')+'</div>'+
  '<div class="btns mapNav">'+btn('全图','mapView.fit(-1)','chip')+families.map((f,k)=>btn(f,'mapView.fit('+k+')','chip')).join('')+'</div>'+
- '<div class="atlasTools"><div class="pens">'+['移动','蓝笔','红笔','橡皮'].map((s,i)=>btn(s,'mapView.pen('+i+')','chip')).join('')+btn('撤销','mapView.undo()','link')+'</div>'+
- '<div class="scale">'+btn('−','mapView.zoom(.75)','chip')+'<output></output>'+btn('＋','mapView.zoom(1.35)','chip')+'</div></div>'+
+ mapTools()+
  '<div id="mapBox"><div class="trail"><b>跟着一条线记</b><p>文字拆成列表，两列配成字典。</p>'+btn('① split 拆开','explainLink(&quot;7-2&quot;)','chip')+' → '+btn('② zip 配对','explainLink(&quot;1-15&quot;)','chip')+'</div><div id="world">'+zones.map(([x,y,w,h,color,sub],i)=>'<div class="zone" data-zone="'+i+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;--tint:'+color+'"><b>'+families[i]+'</b><span>'+sub+'</span></div>').join('')+
  '<svg id="relations"></svg>'+nodes.map(([,,title,syntax],i)=>{
   const c=pos(i),z=families.indexOf(contrasts[i].group)
   return '<button class="conceptNode" data-id="'+i+'" style="left:'+c.x+'px;top:'+c.y+'px;--tint:'+zones[z][4]+'"><b data-cue="'+cues[i]+'">'+title+'</b><code>'+syntax+'</code></button>'
  }).join('')+'<svg id="ink"></svg></div></div><small>拖空白移动，滚轮或双指缩放。点蓝色连线标签看例子，点节点练原题。</small>'
  updateStars();links();paintInk(atlas)
- mapView=attachMap()
+ mapView=attachMap({atlas,zones,nodes,pos,mapUndo,links,mapCard,explainLink,
+  zoneOf:i=>families.indexOf(contrasts[i].group),
+  onFit:i=>{memoryGroup=i},
+  practice:view=>practiceCards(contrasts.flatMap((c,i)=>view<0||c.group===families[view]?[i]:[]))})
  if(jump!=null)mapView.showNode(jump)
  else mapView.fit(j)
 }
 function updateStars(){
  document.querySelectorAll('.conceptNode').forEach(e=>e.classList.toggle('keyNode',memory.focus.includes(+e.dataset.id)))
 }
-function attachMap(){
+function attachMap({atlas,zones,nodes,pos,mapUndo,links,mapCard,explainLink,zoneOf,onFit,practice}){
  const box=$('#mapBox'),world=$('#world'),touches=new Map()
  let x=0,y=0,z=1,mode=0,drag=null,view=-1
  function transform(){
@@ -809,14 +853,15 @@ function attachMap(){
   transform()
  }
  function fit(i){
-  view=memoryGroup=i
-  $('.atlasHead .link:nth-of-type(2)').textContent=i<0?'练全图':'练本区'
+  view=i
+  $('.practiceMap').textContent=i<0?'练全图':'练本区'
+  onFit(i)
   const r=i<0?[0,0,1960,1190]:zones[i]
   center(...r.slice(0,4),1.45)
   document.querySelectorAll('.mapNav button').forEach((el,k)=>el.classList.toggle('active',k===i+1))
  }
  function showNode(i){
-  fit(families.indexOf(contrasts[i].group))
+  fit(zoneOf(i))
   const p=pos(i)
   center(p.x-55,p.y-145,322,382,1.4)
   mapCard(i)
@@ -896,7 +941,7 @@ function attachMap(){
   if(!drag.moved&&Math.hypot(dx,dy)<5)return
   drag.moved=true
   if(!drag.node){x=drag.x+dx;y=drag.y+dy;transform();return}
-  const id=+drag.node.dataset.id,[a,b,w,h]=zones[families.indexOf(contrasts[id].group)]
+  const id=+drag.node.dataset.id,[a,b,w,h]=zones[zoneOf(id)]
   const left=Math.max(a+8,Math.min(a+w-220,drag.start.x+dx/z))
   const top=Math.max(b+65,Math.min(b+h-100,drag.start.y+dy/z))
   drag.node.style.left=left+'px';drag.node.style.top=top+'px'
@@ -909,22 +954,19 @@ function attachMap(){
   if(d.mode)finishInk()
   else if(d.moved&&d.node){
    const id=+d.node.dataset.id,c=pos(id)
-   if(nodes.some((_,k)=>k!==id&&Math.abs(pos(k).x-c.x)<216&&Math.abs(pos(k).y-c.y)<96)){
+   if(nodes.some((node,k)=>node&&k!==id&&Math.abs(pos(k).x-c.x)<216&&Math.abs(pos(k).y-c.y)<96)){
     atlas.cards[id]=d.start;d.node.style.left=d.start.x+'px';d.node.style.top=d.start.y+'px';links()
    }
    saveMemory()
   }
   else if(!d.moved&&e.type==='pointerup'){
-   if(d.node){if(z<.32)fit(families.indexOf(contrasts[+d.node.dataset.id].group));else mapCard(+d.node.dataset.id)}
+   if(d.node){if(z<.32)fit(zoneOf(+d.node.dataset.id));else mapCard(+d.node.dataset.id)}
    else if(d.link)explainLink(d.link)
    else if(d.zone)fit(+d.zone.dataset.zone)
   }
   drag=null
  }
  world.querySelectorAll('.conceptNode').forEach(el=>el.onclick=e=>{if(!e.detail)mapCard(+el.dataset.id)})
- function practice(){
-  practiceCards(contrasts.flatMap((c,i)=>view<0||c.group===families[view]?[i]:[]))
- }
  let width=box.clientWidth,height=box.clientHeight
  const observer=new ResizeObserver(()=>{
   if(!box.isConnected){observer.disconnect();return}
@@ -934,7 +976,7 @@ function attachMap(){
  })
  observer.observe(box)
  pen(0)
- return {fit,zoom,showNode,pen,undo,practice}
+ return {fit,zoom,showNode,pen,undo,practice:()=>practice(view)}
 }
 function oldNotes(){
  panel('旧版白板笔迹',Object.entries(memory.pages).filter(([,b])=>b.ink.length).map(([key])=>btn(+key<0?'重点':families[key],'showOld('+key+')','hit')).join(''))
@@ -947,6 +989,135 @@ function showOld(key){
  $('#desk').className='move'
  $('#desk').style.height=Math.max(2000,...Object.values(b.cards).map(c=>c.y+900))+'px'
  paintInk(b)
+}
+
+const rules=[{"ids": [21, 23, 54, 72, 80, 91], "name": "从 0 开始编号", "cue": "位置", "idea": "口头说的“第几个”减 1，才是从左数的位置编号。", "example": "红、绿、蓝排一行，下面写 0、1、2。取第三个蓝，就写 a[2]。", "link": "只取一个用编号；连续取几个，就在编号之间加冒号。"}, {"ids": [21, 39, 54, 80, 95], "name": "切片不含右端", "cue": "切片", "idea": "冒号左边从哪儿开始，右边到哪儿之前停。左边空着从头取，右边空着取到最后。", "example": "a 是 [1,3,5,7]。a[:3] 拿 0、1、2 号，得到 [1,3,5]；a[3] 却只拿到 7。", "link": "这和 range 的停止规则一样：右边的 3 都不取。切片越过末尾，只取实际有的部分。"}, {"ids": [7, 49, 72], "name": "按内容删第一个", "cue": "删除", "idea": "remove 括号里放内容，找到第一个就停。知道编号才用 del。", "example": "同样从 [8,3,8] 开始，a.remove(8) 剩 [3,8]；del a[2] 剩 [8,3]。", "link": "看题问的是“删掉数字 8”还是“删掉第 3 个”。后者需要先把序号换成编号。"}, {"ids": [57, 59, 63, 90], "name": "长度到底数什么", "cue": "长度", "idea": "len 看最外面装了几个东西。文字看字符个数，列表看有几项，字典看不同的键有几个。", "example": "len('12') 是 2，len([12]) 是 1。姓名和它的内容合起来，在字典里也只算一项。", "link": "长度和最后一个编号差 1。三个东西，最后一个是 2 号。"}, {"ids": [24, 26, 55, 89, 94, 98], "name": "范围与步长", "cue": "范围", "idea": "range 给出一串数。只填终点就从 0 开始；填三个数时依次是起点、停止界线、每次加多少。", "example": "range(2,11,3) 先写 2，再写 5、8。下一步到 11，停，不写 11。", "link": "先列出能取到的数，再看 for 每轮拿哪个。想从 1 走到 100，停止界线写 101。"}, {"ids": [24, 45, 71, 85, 86, 89, 94, 98], "name": "逐项循环", "cue": "循环", "idea": "把 for i in 读成“让 i 依次拿到后面每一项”。每拿一项，向右缩进的代码就做一轮。", "example": "for i in [3,5] 先让 i 等于 3，再等于 5。共两轮，不是五轮，不一定要用 range。", "link": "每轮可以只做一次加法，也可以再跑一整圈循环。先看缩进，分清谁在谁里面。"}, {"ids": [24, 94, 98], "name": "两层循环与缩进", "cue": "两层", "idea": "外层换一行，内层从头走完这一行。每行做几次就把几次加起来。", "example": "3 行每行 4 次是 4＋4＋4＝12 次。三角形每行不同，前三行是 1＋2＋3＝6 颗星。", "link": "画星时 end='' 让笔留在原行。换行的 print() 和内层 for 左侧对齐，一行换一次。"}, {"ids": [85, 89, 96], "name": "循环累加", "cue": "累加", "idea": "循环前把总数清零；循环里把本次数加进去；结束后再显示最后的总数。", "example": "s 从 0 开始。依次加 1、2、3，小计变成 1、3、6。每次都是 s = s + i。", "link": "只加偶数就在加之前多问一句：i 除以 2 的余数是不是 0？换成 while 还要自己让 i 往前走。"}, {"ids": [17, 20, 28, 81, 82, 89, 92, 96, 97], "name": "条件怎样判真假", "cue": "真假", "idea": "把条件读成能答“是”或“否”的问题。比较成立是 True，不成立是 False。", "example": "5 和 '0' 作条件都算真：5 不是零，'0' 是有内容的文字。数字 0、空列表和 None 才算假。", "link": "if 问一次来选路，while 每轮开始前都问。>= 包含等号，分界处不要漏。"}, {"ids": [22, 28, 81, 82, 92, 97], "name": "按条件选路", "cue": "分支", "idea": "先问 if。没有满足才接着问 elif。都没满足才走 else，走过一条就结束这一组判断。", "example": "把分数换成 60，60 >= 60 成立，显示及格。换成 59 才走 else，显示不及格。", "link": "看到空在 else 下面，先把前一条条件反过来读。例如不是 x 大于 y，就有 y 大于或等于 x。"}, {"ids": [11, 12, 69, 89], "name": "余数与奇偶", "cue": "余数", "idea": "两个数之间的 % 是求余数。每几个装一袋，看看袋子外还剩几个。", "example": "9 个球每 4 个装一袋，装满 2 袋，剩 1 个。9 // 4 得 2，9 % 4 得 1。", "link": "i % 2 == 0 就是两两分组刚好分完，说明 i 是偶数。用它做条件，只让偶数参加累加。"}, {"ids": [1, 8, 14, 19, 64, 84, 86], "name": "键和值怎么分", "cue": "键值", "idea": "把字典看成登记表。冒号左边是拿来查找的“键”，右边是填进去的“值”。", "example": "在 {'姓名':'李','年龄':17} 中，keys() 看姓名、年龄；values() 看李、17；items() 看两边配成的对。", "link": "用键能找到值，也能改或删除这一栏。d['年龄'] 是按栏目名查，不是按编号数。"}, {"ids": [43, 47, 57, 77, 79, 87], "name": "新增还是覆盖", "cue": "更新", "idea": "先找键在不在。原来没有就新增，原来有就用新值覆盖旧值。update 一次补多栏，也按这个规则。", "example": "年龄从 18 改为 19，仍是一栏。再加从未有过的成绩，才变成两栏。", "link": "更新后要算 len，先数有几个不同的键。旧键改值不让长度增加。"}, {"ids": [64, 77, 79], "name": "按键查资料", "cue": "查表", "idea": "写 d['年龄'] 就是点名查年龄。可能查不到时用 get，第二个位置可以放备用结果。", "example": "d 只有年龄。d.get('成绩', []) 得到空列表，但 d 并没有多出成绩这一栏。", "link": "读取不等于写入。要真的加上成绩，还得写 d['成绩'] = ...。"}, {"ids": [4, 9, 68, 92, 99], "name": "字母大小写", "cue": "大小写", "idea": "upper 全变大写，lower 全变小写，swapcase 大小写互换，capitalize 改整段开头并把后面变小写。", "example": "对 'Py3'，upper 得 'PY3'，lower 得 'py3'，swapcase 得 'pY3'。数字不变。", "link": "想忽略大小写再查找，先统一成小写。想替换成大写，就把 upper 的结果交给 replace。"}, {"ids": [5, 30, 73], "name": "查找失败怎么办", "cue": "查找", "idea": "find 和 index 找得到时，都报第一次出现的起点编号。要区分它们，就试一个不存在的词。", "example": "在 'banana' 中找 'an'，两个都给 1。找 'zz'，find 给 -1，index 会报错。", "link": "0 代表开头就找到了，不是没找到。记住这一点，查找和位置题就连起来了。"}, {"ids": [52, 75, 78, 96, 97], "name": "按格式显示结果", "cue": "格式", "idea": "先把数算好，再填进句子的空位。{} 配 .format，%d 填整数，%.2f 显示两位小数，%o 用八进制显示。", "example": "'共{}题'.format(3) 和 '共%d题' % 3 都得到“共3题”。'%.2f' % 6 显示 6.00。", "link": "区分两种百分号：9 % 4 是算余数；'%.2f' % 6 是规定怎么显示。"}, {"ids": [70, 83, 96, 97, 98], "name": "输入文字转数字", "cue": "转换", "idea": "input 收到的是文字。要算年份、次数这样的整数，用 int；要让输入带小数，用 float。", "example": "输入 12，两段文字 '12' 相加会拼成 '1212'。把它们都转成整数再加，才得到 24。", "link": "先把输入变成数，再比较大小或计算。算完需要保留几位小数，是输出格式的问题。"}, {"ids": [10, 60, 76], "name": "乘法还是乘方", "cue": "平方", "idea": "一个星号表示乘，两个星号表示乘方。右边写 2，就把左边的数自己乘自己。", "example": "5 * 2 得 10，5 ** 2 得 25。圆面积里的 r ** 2 就是 r × r。", "link": "再多一个等号，a **= 2 是把平方的结果写回 a，不是算完就丢掉。"}, {"ids": [11, 48, 60, 85, 89, 96], "name": "算完写回原变量", "cue": "写回", "idea": "计算数字时，先用旧值算，再把新值记到同一个名字下。+= 加，%= 求余，**= 乘方。", "example": "a 原来是 10，a %= 3 后是 1，再执行 a += 5 就变成 6。", "link": "循环累加每轮都要写回。注意列表有区别：+= 能直接改原列表，而 a = a + b 会创建新列表。"}, {"ids": [27, 31, 46], "name": "名字怎样存值", "cue": "赋值", "idea": "一个等号把右边的值交给左边的名字。Python 不要求先声明这个名字只能装哪种数据。", "example": "pi, r = 3.14, 25 是按位置配对，pi 得 3.14，r 得 25。再写 r = '半径' 也允许。", "link": "重新赋值会换掉这个名字代表的内容。想保留旧总数，就先在右边把旧总数加进去。"}, {"ids": [42, 65, 66, 78], "name": "名字与大小写", "cue": "命名", "idea": "大写和小写字母在变量名里不同。用下划线隔开单词叫蛇形命名，大写常用来提醒人们别改常量。", "example": "面积存进 S，后面就要用 S。小写 s 是另一个名字，'S' 带引号则只是一个字母。", "link": "区分语法和习惯：写错大小写会找错名字；常量用大写则是约定。"}, {"ids": [6, 37], "name": "连接多段文字", "cue": "拼接", "idea": "join 左边放连接符，括号里放一组文字。", "example": "三段日期文字之间有两个空隙，用短横线连接就得到 2046-1-1。", "link": "split 刚好相反，沿分隔符把文字剪开。"}, {"ids": [16, 32], "name": "PyCharm 的作用", "cue": "工具", "idea": "写代码、运行和查错的工具放在一起，就叫集成开发环境。", "example": "可以在 PyCharm 里点运行，真正执行代码的是解释器。", "link": "题里说的社区版够做基础练习，不代表所有功能都免费。"}, {"ids": [18, 56], "name": "抽取随机小数", "cue": "小数", "idea": "random.random() 不用填范围；uniform 要填两个端点。", "example": "前者给大于等于 0、小于 1 的数。uniform(10,100) 则能给出 35.7 这样的小数。", "link": "括号里的 10 是下限，不是要抽 10 次。"}, {"ids": [29, 67], "name": "随机整数的边界", "cue": "抽数", "idea": "randint 两端都能抽到，randrange 先按 range 列候选数再抽，不取停止界线。", "example": "randint(1,6) 能抽到 6；randrange(1,6) 只能抽到 1 至 5。", "link": "出现第三个数时还要看每一步走多远。"}, {"ids": [36, 74], "name": "插入为什么要挪位", "cue": "插入", "idea": "insert 先写位置再写内容。原来占这个位置的项和后面的项都往后移。", "example": "甲、丙中间插乙：丙要让出 1 号位置。", "link": "只想放最后，用 append 就不用挪前面的项。"}, {"ids": [61, 95], "name": "从末尾倒着数", "cue": "倒数", "idea": "最右边的编号是 -1，再往左是 -2。", "example": "a[-2] 只拿倒数第二个；a[-2:] 拿最后两个。", "link": "看有没有冒号，就能判断拿到一项还是一段。"}, {"ids": [53, 62], "name": "排序与倒序", "cue": "顺序", "idea": "sort 按大小排，reverse 原地掉头，都直接改原列表。", "example": "[2,5,1] 排序得到 [1,2,5]，原列表倒序得到 [1,5,2]。", "link": "要查看改完的内容，操作后再打印列表。"}, {"ids": [93, 99], "name": "统计出现次数", "cue": "计数", "idea": "count 在列表里按整项数，在字符串里按片段数。", "example": "['海','海边'] 里只有一本叫“海”，但 '海海边' 里有两个“海”字。", "link": "count 问几个，index 问在哪。"}, {"ids": [71, 96], "name": "while 何时停止", "cue": "停止", "idea": "while 在每一轮前都要检查条件。", "example": "i 从 1 开始，每轮加 1，i \u003c= 3 会走三轮。", "link": "不要忘了让条件发生变化，否则可能一直重复。"}, {"ids": [10, 12], "name": "整除取整商", "cue": "整除", "idea": "双斜线把除法结果向下取整。", "example": "9 // 2 是 4，普通除法 9 / 2 是 4.5。", "link": "余下的 1 要用百分号取。"}, {"ids": [26, 90], "name": "一排数求和", "cue": "求和", "idea": "sum 把给它的数全加起来。", "example": "总分是 305，人数是 4，平均分就是 305 / 4。", "link": "总分用 sum，人数用 len。"}, {"ids": [94, 98], "name": "打印后是否换行", "cue": "换行", "idea": "print 默认换行。end='' 表示打完后留在原来这一行。", "example": "三颗星要并排，就连续打印三次不换行的星，再执行一次 print()。", "link": "空的 print() 放在内层循环外面。"}, {"ids": [33, 99], "name": "替换文字", "cue": "替换", "idea": "replace 换一段文字；maketrans 建表，translate 照表逐字换。", "example": "把 cat 换成 CAT 用 replace。要同时把 a 换成 1、b 换成 2，可用替换表。", "link": "想先数原词出现次数，先在原文上 count。"}, {"ids": [44, 72, 80, 84], "name": "按位置或键删除", "cue": "删除", "idea": "del 后面跟什么，就删什么。写列表名、列表位置和字典栏目，作用各不相同。", "example": "del a 删名字，del a[2] 删一项，del a[:3] 删一段，del d['年龄'] 删一栏。", "link": "如果先写 b = a，删掉名字 a 后，仍可以用 b 访问原来的列表。"}, {"ids": [0], "name": "列表比较大小", "cue": "比较", "idea": "从左往右逐对比较。第一对不同就能决定大小。", "example": "[1,2,3] 小于 [1,2,4]，前两对相同，第三对 3 小于 4。", "link": "不看总和。"}, {"ids": [2], "name": "最大值", "cue": "最大", "idea": "max 给出最大的数。", "example": "max([3,1,7,2]) 得 7。", "link": "编号 2 是位置，不是最大值。"}, {"ids": [3], "name": "关键字", "cue": "保留词", "idea": "关键字是语法专用词，不能给变量当名字。", "example": "import 用来引入工具，是关键字。", "link": "print 和 sum 是工具的名字，不是关键字。"}, {"ids": [13], "name": "单行注释", "cue": "注释", "idea": "在引号外写 #，这一行余下的内容就是给人看的说明。", "example": "x = 2 # 人数，电脑只执行井号前的部分。", "link": "双斜线在 Python 里做整除。"}, {"ids": [15], "name": "小数转整数", "cue": "去尾", "idea": "int 对小数直接去掉小数部分。", "example": "int(3.9) 得 3，不是 4。", "link": "不是四舍五入。"}, {"ids": [25], "name": "检查文字开头", "cue": "开头", "idea": "startswith 只问开头是否完全一样。", "example": "'Python' 以 'Py' 开头，却不以 'py' 开头。", "link": "得到的是真假，不是那段文字。"}, {"ids": [34], "name": "机器语言", "cue": "指令", "idea": "机器能执行的指令可以写成一串 0 和 1。", "example": "一长串数字中抄错一位很难看出来。", "link": "题目问的是人读写时是否方便。"}, {"ids": [35], "name": "跳过还是终止", "cue": "跳转", "idea": "continue 跳过这一轮剩余部分，break 结束所在循环。", "example": "检查十件商品时，跳过第 3 件还能看第 4 件；直接结束就不再看后面的了。", "link": "过多跳转会让人难以跟上执行顺序。"}, {"ids": [38], "name": "Python 版本兼容", "cue": "兼容", "idea": "旧版本程序不一定能原样在新版本运行。", "example": "Python 2 能写 print 1；Python 3 要写 print(1)。", "link": "一个反例就能说明并非完全兼容。"}, {"ids": [40], "name": "跨行文字", "cue": "引号", "idea": "开头和结尾各用三个相同引号，中间可以直接换行。", "example": "一段分成两行的留言也能存成同一个字符串。", "link": "题目中的“不支持换行”错了。"}, {"ids": [41], "name": "IPython 的来源", "cue": "工具", "idea": "IPython 是额外提供的交互工具。", "example": "能逐句试代码，也能查看之前输入过的命令。", "link": "安装包顺带装上，不等于 Python 官方自带。"}, {"ids": [50], "name": "输出函数名", "cue": "显示", "idea": "print 把内容显示在屏幕上。", "example": "print('你好') 显示你好。", "link": "这里的打印不用纸。"}, {"ids": [51], "name": "版本号的三段", "cue": "版本", "idea": "版本号依次分为主、次、微三个部分。", "example": "3.13.1 中间一段是 13，叫次版本号。", "link": "13 不要拆成两个数字。"}, {"ids": [58], "name": "是否全是字母", "cue": "字母", "idea": "isalpha 要求至少一个字符，而且全是字母。", "example": "abcABC 全是字母；混入数字或空格就不满足。", "link": "大小写不影响判断。"}, {"ids": [88], "name": "去两端空白", "cue": "空白", "idea": "strip 不填内容时，去掉两端空白。", "example": "' A B ' 变成 'A B'。", "link": "中间的空格还在。"}, {"ids": [91], "name": "按符号拆文字", "cue": "拆分", "idea": "split 沿指定的符号把一段文字拆成列表。", "example": "'红,绿,蓝' 按逗号拆开后，蓝是第 3 项、2 号。", "link": "逗号是剪口，不算一项。"}, {"ids": [1], "name": "两列配对建字典", "cue": "配对", "idea": "zip 把两个队伍同一位置的人配对，dict 把一对对资料建成字典。", "example": "编号在前，水果在后，得到 1 对苹果、2 对香蕉。", "link": "调换两列会把用来查找的键和值也换过来。"}, {"ids": [52], "name": "八进制显示", "cue": "进制", "idea": "%o 中的 o 是字母，表示满八进一。", "example": "8 个东西正好一组八、零个零头，写成 10。", "link": "只是写法不同，数量没变。"}, {"ids": [10], "name": "文字算式求值", "cue": "算式", "idea": "eval 在本题中把给定的算式文字当表达式来计算。", "example": "题目中的 3**2 先算成 9。", "link": "只读懂题里的固定算式，不执行陌生输入。"}, {"ids": [92], "name": "检查是否包含", "cue": "包含", "idea": "in 放在两个字符串之间，问左边的片段能否在右边找到。", "example": "'py' in 'python' 成立。", "link": "忽略大小写时先把两边统一为小写。"}, {"ids": [79], "name": "get 的备用值", "cue": "备用", "idea": "get 的第二项是没查到时交给你的东西。", "example": "查不到成绩时先拿 [] 放成绩，才可以追加 90。", "link": "单独 get 不会写入字典。"}, {"ids": [90], "name": "平均分用普通除法", "cue": "相除", "idea": "平均分就是把总分平分成几份。用 / 才能保留小数，不能用 // 只取整商。", "example": "305 / 4 得到 76.25。写成 305 // 4 就只得到 76。", "link": "先求和、再数人数、最后相除。题里两边已经写好，你只填中间的 /。"}, {"ids": [44, 48], "name": "两个名字共用一张列表", "cue": "共用", "idea": "写 b = a 后，两个名字用的是同一个列表。要分清改了列表本身，还是只换掉一个名字。", "example": "a 是 [1]，b = a。若写 a += [2]，b 也看到 [1,2]；若从头重来写 a = a + [2]，b 仍是 [1]。", "link": "del a 删的是名字 a。只要 b 还在，仍能通过它看到原列表。"}]
+const ranked=rules.map((_,i)=>i).sort((a,b)=>rules[b].ids.length-rules[a].ids.length)
+const core=ranked.filter(i=>rules[i].ids.length>=3)
+const unionIds=items=>[...new Set(items.flatMap(i=>rules[i].ids))].sort((a,b)=>a-b)
+const originalRef=id=>Q[id].k+' '+Q[id].n
+const ruleBoard=memory.exam??={ink:[],cards:{},stars:[]}
+const examUndo=[]
+let examView={}
+const pathsToLearn=[
+ ['偶数求和',89,[4,5,10,8,7,19],'先列出 1 到 100。每拿到一个数，除以 2 看余数。余数是 0 才加进总数。','拿到 1，跳过；拿到 2，总数变 2；拿到 3，跳过；拿到 4，总数变 6。'],
+ ['画星星',98,[17,4,5,6],'先把输入变成行数。外层每次画一行，内层决定这行画几颗。','输入 3，就画三行。每行画 1、2、3 颗，合计 6 颗。换行要等一整行画完。'],
+ ['字典加一栏',57,[12,3],'先找这个栏目原来有没有，再数更新后有几栏。','原来只有 a、b。加 c 就变成 3 栏。若改的只是 a 的内容，还是 2 栏。'],
+ ['平均分',90,[32,3,57],'先算总分，再数有几份。把总分按份数平分。','80、90、75、60 相加是 305，len 数出 4 份。305 / 4 得 76.25。'],
+ ['输入和判断',97,[17,8,9,16],'先把文字变成数，判断是否超过分界线，再决定是否计算、怎样显示。','按题设输入 6000，超过 5000 的部分是 1000。乘 0.1 得 100，保留两位小数就写成 100.00。']
+]
+function examPage(state={}){
+ nav(0);examView={...state}
+ const map=!!state.map
+ const head='<div class="atlasHead"><h2>Python 全卷考点</h2>'+btn('回到原题','browse(0,0)','link')+btn('函数速查','topicPage()','link')+'</div>'
+ M.innerHTML=head+'<div class="btns examTabs">'+btn('按频次学','examPage()','chip '+(!map?'active':''))+btn('知识白板','examPage({map:true})','chip '+(map?'active':''))+btn('★ 我的重点','examStars()','link')+'</div><div id="examBody"></div>'
+ if(map)renderRuleMap(state.zone??-1)
+ else{
+  const rows=items=>items.map(i=>{
+   const r=rules[i],n=r.ids.length
+   return '<button class="freqRow" id="rule'+i+'" onclick="ruleDetail('+i+')"><span>'+r.name+'</span><i><u style="width:'+100*n/rules[ranked[0]].ids.length+'%"></u></i><b>'+n+' 题</b>'+icon(10,15)+'</button>'
+  }).join('')
+  const more=ranked.slice(core.length)
+  $('#examBody').innerHTML='<section class="freqIntro"><h3>先学 '+core.length+' 条反复考的规则</h3><p>100 道原题里，'+unionIds(core).length+' 道用到了下面至少一条规则。</p><small>按解题用到的规则计数。同题同规则只计一次，一题可涉及多条。只用于显示结果的 print 不计入。</small></section>'+
+   '<div class="freqCols"><div><div class="between"><h3>出现 3 次及以上</h3>'+btn('练这 '+unionIds(core).length+' 题','rulePractice(core)','link')+'</div><div class="panel">'+rows(core)+'</div>'+
+   [2,1].map(n=>{const r=more.filter(i=>rules[i].ids.length===n);return '<details class="less" '+(r.includes(state.rule)?'open':'')+'><summary>出现 '+n+' 次 · '+r.length+' 条</summary><div class="panel">'+rows(r)+'</div></details>'}).join('')+'</div>'+
+   '<aside><h3>同一道题，串起来记</h3>'+pathsToLearn.map(([title,id,steps],i)=>'<button class="chain" onclick="showChain('+i+')"><b>'+title+' · '+originalRef(id)+'</b><span>'+steps.map(k=>rules[k].cue).join(' → ')+'</span></button>').join('')+'</aside></div>'
+  if(state.rule!=null)$('#rule'+state.rule)?.scrollIntoView({block:'center'})
+ }
+ if(state.rule!=null)ruleDetail(state.rule)
+ else if(state.chain!=null)showChain(state.chain)
+}
+function rulePractice(items,detail={},single){
+ const ids=single==null?unionIds(items):[single]
+ popup.close()
+ subset({title:single!=null?originalRef(single):items.length===1?rules[items[0]].name:'考点练习',exam:{map:!!examView.map,zone:examView.zone,...detail}},ids)
+}
+function showChain(i){
+ const [title,id,steps,idea,example]=pathsToLearn[i]
+ panel(title,'<p class="ruleIdea">'+idea+'</p><p>'+example+'</p><div class="ruleRefs">'+steps.map(k=>btn(rules[k].cue+' · '+rules[k].ids.length+' 题','ruleDetail('+k+')','chip')).join('')+'</div>'+btn('练原题 · '+originalRef(id),'rulePractice([],{chain:'+i+'},'+id+')','primary'))
+ popup.scrollTop=0
+}
+function ruleStar(i){
+ const marked=ruleBoard.stars.includes(i)
+ ruleBoard.stars=marked?ruleBoard.stars.filter(n=>n!==i):[...ruleBoard.stars,i]
+ saveMemory();$('#world [data-id="'+i+'"]')?.classList.toggle('keyNode',!marked)
+ ruleDetail(i)
+}
+function rareRules(){
+ panel('低频补充',[2,1].map(n=>'<h4>只出现 '+n+' 次</h4>'+ranked.filter(i=>rules[i].ids.length===n).map(i=>btn(rules[i].name+' · '+rules[i].ids.length+' 题','ruleDetail('+i+')','hit')).join('')).join(''))
+ popup.scrollTop=0
+}
+function examStars(){
+ panel('我的重点',ruleBoard.stars.length?ranked.filter(i=>ruleBoard.stars.includes(i)).map(i=>btn(rules[i].name+' · '+rules[i].ids.length+' 题','ruleDetail('+i+')','hit')).join('')+btn('练全部重点','rulePractice(ruleBoard.stars)','primary'):'<p>点开一条规则，选「记重点」，就能放到这里。</p>')
+}
+function ruleDetail(i){
+ const r=rules[i]
+ const related=pathsToLearn.flatMap(([title,id,steps],j)=>steps.includes(i)?[btn(title+' · '+originalRef(id),'showChain('+j+')','chip')]:[])
+ panel(r.name+' · '+r.ids.length+' 题','<p class="ruleIdea">'+r.idea+'</p><p>'+r.example+'</p><p class="ruleHint">'+r.link+'</p>'+
+ '<div class="between">'+btn(ruleBoard.stars.includes(i)?'★ 已标记':'☆ 记重点','ruleStar('+i+')','link')+btn('练这 '+r.ids.length+' 道原题','rulePractice(['+i+'],{rule:'+i+'})','primary')+'</div>'+
+ '<h4>点题号单练</h4><div class="ruleRefs">'+r.ids.map(id=>btn(originalRef(id),'rulePractice([],{rule:'+i+'},'+id+')','chip')).join('')+'</div>'+
+ (related.length?'<h4>和哪些规则一起用？</h4><div class="ruleRefs">'+related.join('')+'</div>':'')+
+ (core.includes(i)?btn('在白板上定位 '+icon(10,14),'popup.close();examPage({map:true,zone:'+zoneFor(i)+'})','link'):''))
+ popup.scrollTop=0
+}
+// Each frame contains rules with a shared decision, rather than every call of one type.
+const frames=[
+ [18,20,570,495,'#2858ad','列表','取哪一项？'],
+ [697,20,566,495,'#047462','循环','重复几轮？'],
+ [1373,20,567,495,'#97551b','判断','这次做不做？'],
+ [18,674,570,495,'#83519f','字典','改的是哪一栏？'],
+ [697,674,566,495,'#236d83','文字','要文字还是数？'],
+ [1373,674,567,495,'#985065','变量','把结果交给谁？']
+]
+const spots={
+ 0:[0,47,123],1:[0,339,112],2:[0,54,369],35:[0,325,339],
+ 4:[1,722,109],5:[1,1021,123],6:[1,730,372],7:[1,1010,355],
+ 8:[2,1406,125],9:[2,1691,248],10:[2,1423,378],
+ 11:[3,58,778],13:[3,339,787],12:[3,337,1034],3:[3,45,1012],
+ 14:[4,719,796],15:[4,746,1036],16:[4,1020,1015],17:[4,1017,764],
+ 18:[5,1682,1044],19:[5,1400,761],20:[5,1691,789],21:[5,1410,1017]
+}
+const zoneFor=i=>spots[i][0]
+const ruleEdges=[
+ [0,1,'取一段'],[0,2,'换成按值'],[1,35,'删一段'],[2,35,'改按编号'],
+ [1,4,'右端都不取'],[4,5,'逐个拿'],[4,6,'每行几次'],[5,7,'逐项加'],[5,6,'里面再套一层'],
+ [5,8,'每轮先问'],[10,8,'余数为零？'],[8,9,'成立才做'],[10,7,'只加偶数'],
+ [35,11,'按键也能删'],[11,13,'按键查'],[13,12,'再写入'],[12,3,'再数键'],[11,3,'数栏目'],
+ [14,15,'统一后再找'],[17,16,'算完再显示'],[14,17,'转数字？'],[17,19,'再计算'],
+ [7,19,'小计存回去'],[18,19,'平方写回'],[20,19,'用旧值算'],[21,19,'认准原名'],[21,16,'拿名字填空']
+]
+const ruleLinks={
+ '1-4':['都在右端之前停','a[:3] 取 0、1、2 号。range(3) 也只给 0、1、2。把 3 看成终点线，碰到就停。'],
+ '10-7':['先挑偶数，再加总','用 i % 2 == 0 挑出能两两分完的数，只有它们能走到 s += i。试着写出前两次小计：2、6。'],
+ '7-19':['小计为什么会变？','s += i 就是把旧总数和这次的数相加，再存回 s。少了加号，只写 s = i，就只记住最后一个数。'],
+ '35-11':['同样是删除，括号里放什么？',"del a[2] 删列表中编号为 2 的项。del d['年龄'] 删登记表里的年龄。一个按编号，一个按栏目名。"],
+ '5-8':['循环负责逐个看，判断负责挑','for 拿到 1、2、3、4。if 每轮问是不是偶数，于是只有 2 和 4 通过。'],
+ '14-17':['先看输入是文字还是数量','输入 Python，想忽略大小写，就用 lower 统一成小写。输入 12，想算加法，才用 int 换成数。对同一段输入，先看要做什么。'],
+ '17-19':['先换成数字，再累加','输入 3 得到的是文字。先用 int 换成整数，再把 1、2、3 依次加进 s，结果是 6。'],
+ '21-16':['用存好的名字填空','如果面积存成大写 S，就把 S 放到 format 的括号里。写小写 s 是另一个名字，写成带引号的 S 只会显示字母。']
+}
+function ruleBridge(key){
+ const [a,b]=key.split('-').map(Number),[title,body]=ruleLinks[key]
+ panel(title,'<p class="ruleIdea">'+body+'</p><div class="ruleRefs">'+[a,b].map(i=>btn(rules[i].name,'ruleDetail('+i+')','chip')).join('')+'</div>'+btn('练两端的原题','rulePractice(['+a+','+b+'])','primary'))
+}
+function renderRuleMap(zone){
+ const position=i=>ruleBoard.cards[i]||{x:spots[i][1],y:spots[i][2]}
+ const connect=()=>links(ruleEdges,position,ruleLinks)
+ $('#examBody').innerHTML='<div class="atlasHead"><small>点蓝色连线看例子</small>'+btn('低频补充 · '+(ranked.length-core.length),'rareRules()','link')+btn('练全图','mapView.practice()','link practiceMap')+'</div>'+
+ '<div class="btns mapNav">'+btn('全图','mapView.fit(-1)','chip')+frames.map((r,i)=>btn(r[5],'mapView.fit('+i+')','chip')).join('')+'</div>'+
+ mapTools()+'<div id="mapBox" class="studyAtlas"><div class="trail">'+btn('用「偶数求和」串起 6 个考点','showChain(0)','chip')+'</div><div id="world">'+frames.map(([x,y,w,h,color,name,sub],i)=>'<div class="zone" data-zone="'+i+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;--tint:'+color+'"><b>'+name+'</b><span>'+sub+'</span></div>').join('')+
+ '<svg id="relations"></svg>'+core.map(i=>{
+  const p=position(i),r=rules[i]
+  return '<button class="conceptNode '+(ruleBoard.stars.includes(i)?'keyNode':'')+'" data-id="'+i+'" style="left:'+p.x+'px;top:'+p.y+'px;--tint:'+frames[zoneFor(i)][4]+'"><b data-cue="'+r.cue+'">'+r.name+'</b><code>'+r.ids.length+' 题</code></button>'
+ }).join('')+'<svg id="ink"></svg></div></div></div><small>拖动空白处平移，双指或滚轮缩放。选分类放大，点考点查看原题。</small>'
+ connect();paintInk(ruleBoard)
+ mapView=attachMap({atlas:ruleBoard,zones:frames,nodes:rules.map((r,i)=>spots[i]),pos:position,mapUndo:examUndo,links:connect,mapCard:ruleDetail,explainLink:ruleBridge,zoneOf:zoneFor,
+  onFit:i=>{
+   examView.zone=i
+   $('.practiceMap').textContent=i<0?'练高频题':'练本区'
+  },
+  practice:i=>rulePractice(core.filter(k=>i<0||zoneFor(k)===i))})
+ mapView.fit(zone)
 }
 
 
@@ -1177,7 +1348,9 @@ function exam(q){
 document.addEventListener('keydown',e=>{
  if(e.key==='/'&&!e.target.matches('input,textarea')&&!$('dialog[open]')&&!e.ctrlKey&&!e.metaKey){e.preventDefault();searchPage()}
 })
-if(location.hash==='#python-map')memoryPage()
+if(location.hash==='#python-map')examPage({map:true})
+else if(location.hash==='#python-review')examPage()
+else if(location.hash==='#function-map')memoryPage()
 else home()
 </script></html>
 
