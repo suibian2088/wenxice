@@ -136,13 +136,51 @@ article{display:grid;grid-template-columns:35px minmax(0,1fr) 34px;padding:15px 
 .contrastBody>div{margin:8px 0}.contrastBody code{color:#214f9f;font:600 15px Consolas,monospace}
 .contrastBody strong{display:block;background:#fff5d9;color:#7e4912;padding:7px 10px;border-radius:6px;font-size:14px}
 .memo .contrastBody{padding:10px 12px;line-height:1.5}.memo .grip{color:#16695e;background:#dcf5ed}
-.jumpCard{margin:10px 0;gap:8px}.jumpCard select{min-width:0;max-width:70%;border:1px solid #d7e1ed;border-radius:8px;font:inherit;color:#34486a;background:#fff;padding:8px}
-.jumpCard button{white-space:nowrap;padding:9px 14px}
-@media(max-width:700px){.memoryEntry{padding:10px 12px;gap:0}.familyTabs .chip{padding:6px 9px}.memo{width:min(316px,84vw)}.memo .contrastBody{font-size:14px}.jumpCard+.surface #viewport{height:65dvh}}
+@media(max-width:700px){.memoryEntry{padding:10px 12px;gap:0}.familyTabs .chip{padding:6px 9px}.memo{width:min(316px,84vw)}.memo .contrastBody{font-size:14px}}
 .vs summary small{display:block;color:#405896;font:14px/1.5 Consolas,monospace;padding-left:18px;overflow-wrap:anywhere}
 .point .syntax{background:#eef6f4;border-left:3px solid #288875;padding:9px 13px}
 .syntax code{color:#126056;font-weight:bold}
 .memoryEntry{gap:4px 14px}
+main:has(#mapBox){width:min(1600px,96%);padding:14px 0}
+.atlasHead,.atlasTools,.scale{display:flex;align-items:center;gap:12px}
+.atlasHead h2{margin-right:auto}
+.mapNav{margin:9px 0}
+.atlasTools{justify-content:space-between;background:white;border:1px solid #dbe2ec;border-radius:13px 13px 0 0;padding:7px 11px}
+.atlasTools .pens{border:none;padding:0}.scale output{font-size:14px;text-align:center;width:46px}.scale button{padding:6px 11px}
+#mapBox{position:relative;height:max(400px,calc(100dvh - 265px));overflow:hidden;touch-action:none;user-select:none;background:radial-gradient(#c8d3e4 .9px,transparent 1.2px) 0 0/19px 19px,#fff;cursor:grab;border:1px solid #dbe2ec;border-top:none;border-radius:0 0 13px 13px}
+#world,#relations{position:absolute;left:0;top:0;width:1960px;height:1190px;transform-origin:0 0}
+#relations{pointer-events:none;overflow:visible;font-size:18px;fill:#31465f;font-weight:bold}
+.zone{position:absolute;cursor:zoom-in;border:3px solid color-mix(in srgb,var(--tint) 40%,white);border-radius:35px;background:color-mix(in srgb,var(--tint) 8%,white);color:var(--tint);padding:14px 24px;line-height:1.2}
+.zone b{font-size:36px}.zone span{margin-left:18px;font-size:21px}
+.conceptNode{position:absolute;display:flex;flex-direction:column;gap:2px;width:212px;height:92px;background:white;border-radius:18px;border:2px solid color-mix(in srgb,var(--tint) 40%,white);box-shadow:0 5px 8px #1b30530c;font-size:21px;line-height:1.4}
+.conceptNode:hover{border-color:var(--tint);color:var(--tint)}
+.conceptNode code{font:600 17px Consolas,monospace;color:var(--tint)}
+.keyNode:after{content:'★';position:absolute;right:-8px;top:-12px;font-size:22px;border-radius:50%;background:#ffedba;color:#a1540e;width:32px;height:32px}
+#mapBox:not(.writing) #ink{pointer-events:none}
+#mapBox #ink{overflow:visible}
+#mapBox.tiny .zone span,.tiny .conceptNode code,.tiny #relations text,.tiny #relations rect{display:none}
+.tiny .zone b{font-size:54px}.tiny .conceptNode{font-size:29px}.tiny #relations path:not(marker path){stroke-width:5}
+#picker .contrastBody{padding:10px 0 18px;font-size:16px}
+@media(max-width:700px){
+.atlasHead h2{font-size:17px}.atlasHead{gap:8px}.atlasHead button{font-size:13px;padding:6px}
+.atlasTools{gap:4px;padding:6px 3px;flex-wrap:wrap}.atlasTools .pens{gap:1px}.atlasTools .pens button,.scale button{padding:6px;font-size:13px}.scale{gap:2px}.scale output{width:36px;font-size:12px}
+.mapNav{gap:5px}.mapNav button{font-size:13px;padding:6px 7px}
+#mapBox{height:max(380px,calc(100dvh - 304px))}
+}
+.trail{display:none}
+#mapBox.tiny:not(.writing) .trail{position:absolute;bottom:12px;left:5%;width:90%;background:#f2f6ff;text-align:center;border-radius:12px;padding:10px 4px;color:#274c88;z-index:1}
+.trail p{margin:0 0 5px}.trail .chip{padding:5px 9px}
+@media(max-width:520px) and (min-height:795px){#mapBox.tiny:not(.writing) .trail{display:block}}
+@media(max-width:540px){.atlasHead{flex-wrap:wrap;gap:2px}.atlasHead .link{font-size:13px}.atlasHead h2{font-size:16px}}
+.tiny .zone b{font-size:57px}.tiny .conceptNode{font-size:25px}
+@media(max-width:650px){.tiny .conceptNode b{font-size:0}.tiny .conceptNode b:after{content:attr(data-cue);font-size:38px}}
+#relations .bridge{pointer-events:all;cursor:pointer;fill:#1759aa;font-weight:700}
+#relations .bridge rect{fill:#e3f0ff;stroke:#81aee0;stroke-width:1.6}
+#relations .bridge:hover rect{fill:#cbdfff}
+#picker .between h2{font-size:19px;line-height:1.5}
+#picker .between button{flex-shrink:0}
+#picker pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#picker .hit{white-space:normal}
 
 </style>
 <header><div class="wrap"><button class="brand" onclick="home()"><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" fill="#f36932" rx="11"/><path fill="white" d="M6 10Q12 9 17 12V27Q12 24 6 25M19 12Q24 9 30 10V25Q24 24 19 27"/><path fill="#fbac4c" d="M23 8h4v11l-2-2-2 2"/></svg>温习册</button><nav></nav><button class="search" onclick="searchPage()"></button></div></header>
@@ -375,7 +413,7 @@ function topicPage(i=-1,point,query='',category=-1){
  const t=topics[i]
  M.innerHTML=btn(icon(11)+'Python 整卷','browse(0,0)','back')+'<div class="heading row">'+badge(0)+'<h2>Python 高频考点</h2></div>'+
  (!t?'<div class="btns">'+btn('函数与知识点 · '+points.length,'topicPage()','chip '+(i===-1?'active':''))+btn('按大类复习 · 10','topicPage(-2)','chip '+(i===-2?'active':''))+'</div>'+
- (i===-1?'<div class="pointBook"><button class="memoryEntry" onclick="memoryPage()"><b>函数白板 · 重点对比</b><span>看区别、圈重点、练原题 '+icon(10,15)+'</span></button><input id="pointQuery"  type="search" aria-label="搜索知识点" placeholder="搜函数或用途，例如 len、删除、取余" oninput="pointIndex(this.value)"><small>先选手里的数据，再看要做什么。通用函数在「全部」里只列一次。</small><div id="pointList"></div></div>':
+ (i===-1?'<div class="pointBook"><button class="memoryEntry" onclick="memoryPage()"><b>函数白板 · 知识地图</b><span>看区别、圈重点、练原题 '+icon(10,15)+'</span></button><input id="pointQuery"  type="search" aria-label="搜索知识点" placeholder="搜函数或用途，例如 len、删除、取余" oninput="pointIndex(this.value)"><small>先选手里的数据，再看要做什么。通用函数在「全部」里只列一次。</small><div id="pointList"></div></div>':
  '<p>100 道原题按主要考点分组。先看前三类，覆盖 49 题。</p><div class="topicGrid">'+topics.map((a,j)=>
  btn('<b>'+a.name+'</b><small>'+a.sub+'</small><span>'+topicIds(a).length+' 题 '+icon(10,15)+'</span>','topicPage('+j+')','topic')).join('')+'</div>'):
  btn(icon(11)+'全部大类','topicPage(-2)','link')+'<section class="panel intro"><h2>'+t.name+'</h2><b>'+t.sub+'</b><p>'+esc(t.desc)+'</p><div><strong>'+esc(t.ask)+'</strong><p>'+esc(t.answer)+'</p></div>'+
@@ -496,7 +534,7 @@ function changeTool(n){
  document.querySelectorAll('.pens button').forEach((e,i)=>e.classList.toggle('active',i===n))
 }
 function boardPage(index=bi){
- const old=$('.jumpCard')?null:$('#viewport')
+ const old=$('.folders')?$('#viewport'):null
  if(old)positions.set(bi,[old.scrollLeft,old.scrollTop])
  if(bi!==index)undoInk=[]
  bi=index;S.boardIndex=index;save();nav(-2)
@@ -622,8 +660,7 @@ function toggleFocus(i,el){
  if(memory.focus.includes(i))memory.focus=memory.focus.filter(v=>v!==i)
  else memory.focus.push(i)
  saveMemory()
- if($('#desk')&&memoryGroup===-1)memoryPage(-1)
- else el.outerHTML=focusButton(i)
+ el.outerHTML=focusButton(i);updateStars()
 }
 function saveMemory(){
  try{localStorage.setItem(memoryKey,JSON.stringify(memory))}
@@ -657,32 +694,259 @@ function pointIndex(query=''){
  $('#pointList').innerHTML=familyButtons(family,'selectFamily','全部')+
   (sections||rest.length?sections+(rest.length?'<h3>符号与基础概念</h3><div class="panel">'+pointRows(rest,-1)+'</div>':''):'<p class="empty">试试“删除”“取余”或 len。</p>')
 }
-let memoryGroup=-1
-function memoryPage(j=-1,jump){
- nav(-2);memoryGroup=j
- const ids=j===-1?memory.focus:contrasts.flatMap((c,i)=>c.groups.includes(families[j])?[i]:[])
- const b=memory.pages[j]??={cards:{},ink:[],cols:Math.max(1,Math.min(3,Math.floor((innerWidth*.92-12)/333)))}
- const exercises=[...new Set(ids.flatMap(i=>contrasts[i].ids))]
- const html=ids.map(i=>{
-  const c=contrasts[i],n=Object.keys(b.cards).length
-  const pos=b.cards[i]??={x:12+n%b.cols*333,y:16+Math.floor(n/b.cols)*510}
-  return '<div class="note memo" data-id="'+i+'" style="left:'+pos.x+'px;top:'+pos.y+'px"><div class="grip">⠿ '+(j<0?c.group:families[j])+' · '+c.title+'</div>'+contrastBody(c)+'<div class="between">'+focusButton(i)+btn('练 '+c.ids.length+' 题','practiceCards(['+i+'])','link')+'</div></div>'
- }).join('')
- M.innerHTML='<div class="between">'+btn(icon(11)+'题目白板','boardPage()','back')+btn('查函数和例子','topicPage()','link')+'</div><h2>Python 函数白板</h2>'+
-  familyButtons(j,'memoryPage','★ 重点')+
-  (ids.length?'<div class="between jumpCard"><select aria-label="定位对比卡" onchange="goCard(this.value)">'+ids.map(i=>'<option value="'+i+'">'+contrasts[i].title+'</option>').join('')+'</select>'+btn('练整板 '+exercises.length+' 题','practiceCards(['+ids+'])','dark')+'</div>'+surface(html)+'<small>拖标题摆卡，选笔圈画。星标卡收进重点板，各板的笔迹单独保存。</small>':'<p class="empty">选上方分类，在想记住的卡片下点「记重点」。</p>')
- saveMemory()
- if(!ids.length)return
- mountDesk(b,saveMemory)
- if(jump!=null||j===-1)goCard(ids.includes(jump)?jump:ids[0])
+// The five frames share one coordinate system, including ink and dragged nodes.
+const zones=[
+ [596,704,774,466,'#2858ad','有顺序的一排数据'],
+ [596,20,774,550,'#047462','引号里的一段文字'],
+ [1480,177,460,880,'#83519f','按栏目名查资料'],
+ [20,30,447,476,'#ac5018','从键盘到屏幕'],
+ [20,690,447,479,'#886117','先列号码，再抽取']
+]
+const nodes=[
+ [1116,1035,'按值删 · 按位置删','remove / del'],
+ [1130,806,'插队还是排队','insert / append'],
+ [876,823,'位置 · 次数 · 总数','index / count / len'],
+ [876,1010,'排序还是掉头','sort / reverse'],
+ [636,1034,'最大值 · 总和','max / sum / len'],
+ [630,792,'取一个或一段','a[2] / a[:2]'],
+ [630,136,'找文字的位置','find / index'],
+ [872,438,'拆开与拼接','split / join'],
+ [878,96,'转换大小写','upper / lower …'],
+ [648,331,'判断与计数','startswith / count …'],
+ [883,265,'去空白 · 换内容','strip / replace'],
+ [1129,323,'多字符替换','maketrans / translate'],
+ [1118,125,'给句子填空','format / replace'],
+ [1510,465,'键 · 值 · 整对','keys / values / items'],
+ [1680,656,'查询还是更新','get / update'],
+ [1518,897,'两列配成一张表','zip / dict'],
+ [1681,270,'不同数据怎么数','len'],
+ [212,129,'读入与转数字','input / int / float'],
+ [64,353,'计算与显示','eval / print'],
+ [220,797,'列出候选数字','range / list …'],
+ [60,1014,'随机整数或小数','randint / uniform …']
+]
+const cues='删 加 查 排序 求和 切片 查找 拆拼 大小写 计数 去空白 替换 填空 键值 更新 配对 长度 输入 输出 取数 随机'.split(' ')
+const connections=[
+ [17,18,'算完显示'],[17,6,'先读成文字'],[19,20,'随机抽取'],[19,5,'list 转成列表'],
+ [6,9,'查到几次'],[6,10,'找到再换'],[10,8,'统一大小写'],[10,11,'逐字换'],[12,11,'改已有文字'],[10,7,'去空格再拆'],
+ [7,2,'split 拆成列表',-70],[2,7,'join 拼成文字',70],
+ [2,5,'按编号'],[2,3,'重排'],[1,0,'增减'],[2,1,'加一项'],[5,4,'取出再算'],
+ [1,15,'zip 两列配对'],[15,14,'建好再改'],[14,13,'查看结果'],[13,16,'数栏目']
+]
+const bridges={
+ '17-6':['输入后，拿到的是文字','在键盘上输入 红,蓝。input 先把它当成一整段文字，连逗号也在里面。',"s = input('颜色：')\nprint(s.find('蓝'))",'2','红是 0 号，逗号是 1 号，蓝才是 2 号。',17,6],
+ '7-2':['一句话怎么变成一张清单？','沿英文逗号剪开，剪完再数有几项。',"s = '红,蓝'\na = s.split(',')\nprint(a)\nprint(len(a))","['红', '蓝']\n2",'逗号只是剪开的位置。原文有三个字符，得到的列表却只有两项。',7,2],
+ '2-7':['把清单重新连成一句话','现在手里是两段文字。把横线当胶水，放在两段之间。',"a = ['红', '蓝']\nprint('-'.join(a))",'红-蓝','split 负责剪开，join 负责拼回去。换一种胶水，拼出来的文字也会变。',2,7],
+ '19-5':['先编号码，再装进列表','给红、蓝两种颜色编上 1、2 两个号码。','nums = list(range(1, 3))\nprint(nums)','[1, 2]','range 到 3 之前停。把号码收进列表后，nums[0] 就是第一个号码 1。',19,5],
+ '1-15':['两排资料怎样变成字典？','把颜色清单和编号清单一一配对，再用编号找颜色。',"a = ['红', '蓝']\nnums = [1, 2]\nd = dict(zip(nums, a))\nprint(d)\nprint(d[2])","{1: '红', 2: '蓝'}\n蓝",'zip 只负责配对，dict 才把它们做成字典。这里的 2 是标签，不是第三个位置。',1,15]
 }
-function goCard(i){
- const c=memory.pages[memoryGroup].cards[i]
- $('.jumpCard select').value=i
- $('#viewport').scrollTo(Math.max(0,c.x-12),Math.max(0,c.y-16))
+function explainLink(key){
+ const [title,text,code,result,why,a,b]=bridges[key]
+ panel(title,'<p>'+text+'</p>'+codeBlock(code)+'<b>显示结果</b><pre>'+esc(result)+'</pre><p>'+why+'</p>'+btn('练两端的原题','practiceCards(['+a+','+b+'])','primary'))
+ popup.scrollTop=0
+}
+const atlas=memory.atlas??={ink:[],cards:{}}
+const pos=i=>atlas.cards[i]||{x:nodes[i][0],y:nodes[i][1]}
+let mapView,mapUndo=[],memoryGroup=-1
+function links(){
+ const svg=$('#relations')
+ svg.innerHTML='<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#667d97" d="M0 0L10 5 0 10Z"/></marker></defs>'+connections.map(([a,b,label,bend=0])=>{
+  const p=pos(a),q=pos(b),dx=q.x-p.x,dy=q.y-p.y
+  const vertical=Math.abs(dy)>Math.abs(dx)*.62
+  const vx=vertical?bend:Math.sign(dx)*106,vy=vertical?Math.sign(dy)*46:0
+  const x=p.x+106+vx,y=p.y+46+vy,u=q.x+106+(vertical?bend:-vx),v=q.y+46-vy
+  const m=(x+u)/2,n=(y+v)/2
+  const path=vertical?'M'+x+' '+y+' C'+x+' '+n+' '+u+' '+n+' '+u+' '+v:'M'+x+' '+y+' C'+m+' '+y+' '+m+' '+v+' '+u+' '+v
+  const key=a+'-'+b,bridge=bridges[key]
+  const w=label.length*16+12
+  return '<path d="'+path+'" stroke="#667d97" stroke-width="2.7" fill="none" marker-end="url(#tip)"/>'+((vertical?Math.abs(y-v)<54:Math.abs(x-u)<w+15)?'':'<g '+(bridge?'class="bridge" data-link="'+key+'"':'')+'><rect x="'+(m-w/2)+'" y="'+(n-13)+'" width="'+w+'" height="26" rx="10" fill="#fff"/><text x="'+m+'" y="'+(n+6)+'" text-anchor="middle">'+label+'</text></g>')
+ }).join('')
+}
+function mapCard(i){
+ const c=contrasts[i]
+ panel(c.title,contrastBody(c)+'<div class="between">'+focusButton(i)+btn('练这 '+c.ids.length+' 道原题','practiceCards(['+i+'])','primary')+'</div>')
+ popup.scrollTop=0
+}
+function mapFocus(){
+ panel('重点记忆',memory.focus.map(i=>btn(contrasts[i].group+' · '+contrasts[i].title+icon(10),'popup.close();mapView.showNode('+i+')','hit')).join('')+
+ (memory.focus.length?btn('练全部重点','practiceCards(memory.focus)','primary'):'点开图中的知识点，选择「记重点」。'))
 }
 function practiceCards(ids){
+ popup.close()
  subset({title:ids.length===1?contrasts[ids[0]].title:'函数对比',memoryGroup,card:ids[0]},[...new Set(ids.flatMap(i=>contrasts[i].ids))])
+}
+function memoryPage(j=-1,jump){
+ nav(-2);memoryGroup=j
+ M.innerHTML='<div class="atlasHead"><h2>Python 函数白板</h2>'+btn('查函数','topicPage()','link')+btn('练全图','mapView.practice()','link')+btn('★ 重点','mapFocus()','chip')+
+ (Object.values(memory.pages).some(p=>p.ink.length)?btn('旧笔迹','oldNotes()','link'):'')+'</div>'+
+ '<div class="btns mapNav">'+btn('全图','mapView.fit(-1)','chip')+families.map((f,k)=>btn(f,'mapView.fit('+k+')','chip')).join('')+'</div>'+
+ '<div class="atlasTools"><div class="pens">'+['移动','蓝笔','红笔','橡皮'].map((s,i)=>btn(s,'mapView.pen('+i+')','chip')).join('')+btn('撤销','mapView.undo()','link')+'</div>'+
+ '<div class="scale">'+btn('−','mapView.zoom(.75)','chip')+'<output></output>'+btn('＋','mapView.zoom(1.35)','chip')+'</div></div>'+
+ '<div id="mapBox"><div class="trail"><b>跟着一条线记</b><p>文字拆成列表，两列配成字典。</p>'+btn('① split 拆开','explainLink(&quot;7-2&quot;)','chip')+' → '+btn('② zip 配对','explainLink(&quot;1-15&quot;)','chip')+'</div><div id="world">'+zones.map(([x,y,w,h,color,sub],i)=>'<div class="zone" data-zone="'+i+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;--tint:'+color+'"><b>'+families[i]+'</b><span>'+sub+'</span></div>').join('')+
+ '<svg id="relations"></svg>'+nodes.map(([,,title,syntax],i)=>{
+  const c=pos(i),z=families.indexOf(contrasts[i].group)
+  return '<button class="conceptNode" data-id="'+i+'" style="left:'+c.x+'px;top:'+c.y+'px;--tint:'+zones[z][4]+'"><b data-cue="'+cues[i]+'">'+title+'</b><code>'+syntax+'</code></button>'
+ }).join('')+'<svg id="ink"></svg></div></div><small>拖空白移动，滚轮或双指缩放。点蓝色连线标签看例子，点节点练原题。</small>'
+ updateStars();links();paintInk(atlas)
+ mapView=attachMap()
+ if(jump!=null)mapView.showNode(jump)
+ else mapView.fit(j)
+}
+function updateStars(){
+ document.querySelectorAll('.conceptNode').forEach(e=>e.classList.toggle('keyNode',memory.focus.includes(+e.dataset.id)))
+}
+function attachMap(){
+ const box=$('#mapBox'),world=$('#world'),touches=new Map()
+ let x=0,y=0,z=1,mode=0,drag=null,view=-1
+ function transform(){
+  world.style.transform='translate('+x+'px,'+y+'px) scale('+z+')'
+  box.classList.toggle('tiny',z<.32)
+  $('.scale output').textContent=Math.round(z*100)+'%'
+ }
+ function center(a,b,w,h,max){
+  z=Math.min(max,(box.clientWidth-12)/w,(box.clientHeight-12)/h)
+  x=box.clientWidth/2-(a+w/2)*z;y=box.clientHeight/2-(b+h/2)*z
+  transform()
+ }
+ function fit(i){
+  view=memoryGroup=i
+  $('.atlasHead .link:nth-of-type(2)').textContent=i<0?'练全图':'练本区'
+  const r=i<0?[0,0,1960,1190]:zones[i]
+  center(...r.slice(0,4),1.45)
+  document.querySelectorAll('.mapNav button').forEach((el,k)=>el.classList.toggle('active',k===i+1))
+ }
+ function showNode(i){
+  fit(families.indexOf(contrasts[i].group))
+  const p=pos(i)
+  center(p.x-55,p.y-145,322,382,1.4)
+  mapCard(i)
+ }
+ function zoom(f,cx=box.clientWidth/2,cy=box.clientHeight/2){
+  const next=Math.max(.12,Math.min(2.6,z*f))
+  x=cx-(cx-x)*next/z;y=cy-(cy-y)*next/z;z=next;transform()
+ }
+ function pen(n){
+  mode=n
+  box.classList.toggle('writing',!!n)
+  document.querySelectorAll('.atlasTools .pens button').forEach((el,i)=>el.classList.toggle('active',i===n))
+ }
+ function inkAt(p){
+  const px=Math.round((p.x-x)/z),py=Math.round((p.y-y)/z)
+  if(mode===3){
+   for(let i=atlas.ink.length-1;i>=0;i--){
+    const path=$('#ink').children[i]
+    path.style.strokeWidth=20/z+'px'
+    const hit=path.isPointInStroke(new DOMPoint(px,py))
+    path.style.strokeWidth=''
+    if(hit){drag.erased.push([i,atlas.ink.splice(i,1)[0]]);path.remove()}
+   }
+  }else{
+   const pts=drag.line.points
+   pts.push(px,py);if(pts.length===2)pts.push(px+.1,py)
+   drag.path.setAttribute('points',pts.join(' '))
+  }
+ }
+ function finishInk(){
+  if(drag?.line){atlas.ink.push(drag.line);mapUndo.push(null)}
+  if(drag?.erased?.length)mapUndo.push(drag.erased)
+  if(mapUndo.length>50)mapUndo.shift()
+  saveMemory()
+ }
+ function undo(){
+  const removed=mapUndo.pop()
+  if(removed)for(const [i,s] of removed.reverse())atlas.ink.splice(i,0,s)
+  else atlas.ink.pop()
+  paintInk(atlas);saveMemory()
+ }
+ function local(e){
+  const r=box.getBoundingClientRect()
+  return {x:e.clientX-r.left,y:e.clientY-r.top}
+ }
+ function pinch(){
+  const [a,b]=[...touches.values()]
+  return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)||1}
+ }
+ box.onwheel=e=>{e.preventDefault();const p=local(e);zoom(Math.exp(-e.deltaY*.0015),p.x,p.y)}
+ box.onpointerdown=e=>{
+  if(e.button!==0||touches.size>=2||(!drag&&touches.size))return
+  if(e.target.closest('.trail'))return
+  const p=local(e)
+  touches.set(e.pointerId,p);box.setPointerCapture(e.pointerId)
+  if(touches.size===2){
+   if(mode)finishInk()
+   drag={pinch:pinch()};return
+  }
+  const node=e.target.closest('.conceptNode'),zone=e.target.closest('.zone')
+  drag={p,x,y,node,zone,mode,link:e.target.closest('.bridge')?.dataset.link}
+  if(mode){
+   drag.erased=[]
+   if(mode!==3){drag.line={pen:mode,points:[]};drag.path=strokePath(drag.line)}
+   inkAt(p)
+  }else if(node)drag.start=pos(+node.dataset.id)
+ }
+ box.onpointermove=e=>{
+  if(!touches.has(e.pointerId)||!drag)return
+  const p=local(e);touches.set(e.pointerId,p)
+  if(drag.pinch){
+   const a=drag.pinch,b=pinch()
+   x+=b.x-a.x;y+=b.y-a.y;zoom(b.d/a.d,b.x,b.y);drag.pinch=b;return
+  }
+  if(drag.mode){inkAt(p);return}
+  const dx=p.x-drag.p.x,dy=p.y-drag.p.y
+  if(!drag.moved&&Math.hypot(dx,dy)<5)return
+  drag.moved=true
+  if(!drag.node){x=drag.x+dx;y=drag.y+dy;transform();return}
+  const id=+drag.node.dataset.id,[a,b,w,h]=zones[families.indexOf(contrasts[id].group)]
+  const left=Math.max(a+8,Math.min(a+w-220,drag.start.x+dx/z))
+  const top=Math.max(b+65,Math.min(b+h-100,drag.start.y+dy/z))
+  drag.node.style.left=left+'px';drag.node.style.top=top+'px'
+  atlas.cards[id]={x:left,y:top};links()
+ }
+ box.onpointerup=box.onpointercancel=box.onlostpointercapture=e=>{
+  if(!touches.delete(e.pointerId)||!drag)return
+  if(drag.pinch){drag=null;return}
+  const d=drag
+  if(d.mode)finishInk()
+  else if(d.moved&&d.node){
+   const id=+d.node.dataset.id,c=pos(id)
+   if(nodes.some((_,k)=>k!==id&&Math.abs(pos(k).x-c.x)<216&&Math.abs(pos(k).y-c.y)<96)){
+    atlas.cards[id]=d.start;d.node.style.left=d.start.x+'px';d.node.style.top=d.start.y+'px';links()
+   }
+   saveMemory()
+  }
+  else if(!d.moved&&e.type==='pointerup'){
+   if(d.node){if(z<.32)fit(families.indexOf(contrasts[+d.node.dataset.id].group));else mapCard(+d.node.dataset.id)}
+   else if(d.link)explainLink(d.link)
+   else if(d.zone)fit(+d.zone.dataset.zone)
+  }
+  drag=null
+ }
+ world.querySelectorAll('.conceptNode').forEach(el=>el.onclick=e=>{if(!e.detail)mapCard(+el.dataset.id)})
+ function practice(){
+  practiceCards(contrasts.flatMap((c,i)=>view<0||c.group===families[view]?[i]:[]))
+ }
+ let width=box.clientWidth,height=box.clientHeight
+ const observer=new ResizeObserver(()=>{
+  if(!box.isConnected){observer.disconnect();return}
+  if(width!==box.clientWidth||height!==box.clientHeight){
+   width=box.clientWidth;height=box.clientHeight;fit(view)
+  }
+ })
+ observer.observe(box)
+ pen(0)
+ return {fit,zoom,showNode,pen,undo,practice}
+}
+function oldNotes(){
+ panel('旧版白板笔迹',Object.entries(memory.pages).filter(([,b])=>b.ink.length).map(([key])=>btn(+key<0?'重点':families[key],'showOld('+key+')','hit')).join(''))
+}
+function showOld(key){
+ popup.close();nav(-2)
+ const b=memory.pages[key]
+ M.innerHTML=btn(icon(11)+'返回函数白板','memoryPage()','back')+'<h2>旧版笔迹 · '+(key<0?'重点':families[key])+'</h2>'+surface(Object.entries(b.cards).map(([i,c])=>'<div class="note memo" style="left:'+c.x+'px;top:'+c.y+'px"><div class="grip">'+contrasts[i].title+'</div>'+contrastBody(contrasts[i])+'</div>').join(''))
+ $('.pens').remove()
+ $('#desk').className='move'
+ $('#desk').style.height=Math.max(2000,...Object.values(b.cards).map(c=>c.y+900))+'px'
+ paintInk(b)
 }
 
 
@@ -913,6 +1177,7 @@ function exam(q){
 document.addEventListener('keydown',e=>{
  if(e.key==='/'&&!e.target.matches('input,textarea')&&!$('dialog[open]')&&!e.ctrlKey&&!e.metaKey){e.preventDefault();searchPage()}
 })
-home()
+if(location.hash==='#python-map')memoryPage()
+else home()
 </script></html>
 
