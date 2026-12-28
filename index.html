@@ -1385,7 +1385,8 @@ const cloud=(()=>{
   if(pending){show('需确认');return}
   show('待同步');clearTimeout(timer);timer=setTimeout(()=>run(),700)
  }
- async function exchange(code,base,data){
+ const routes=url.startsWith('https://')?['https://wenxice-link.pages.dev/v1',url]:[url]
+ async function exchange(code,base,data,route=0){
   const digest=async tag=>new Uint8Array(await crypto.subtle.digest('SHA-256',encoder.encode(tag+code)))
   const id=Array.from(await digest('book:'),x=>x.toString(16).padStart(2,'0')).join('')
   const key=await crypto.subtle.importKey('raw',await digest('key:'),'AES-GCM',false,['encrypt','decrypt'])
@@ -1396,10 +1397,11 @@ const cloud=(()=>{
    const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,encoder.encode(JSON.stringify(data)))
    body=new Uint8Array(12+encrypted.byteLength);body.set(iv);body.set(new Uint8Array(encrypted),12)
   }
-  const control=new AbortController(),timeout=setTimeout(()=>control.abort(),15000)
+  const control=new AbortController(),timeout=setTimeout(()=>control.abort(),route===0&&routes.length>1?6000:15000)
   try{
-   const r=await fetch(url,{method:data?'PUT':'GET',headers,body,signal:control.signal,cache:'no-store',credentials:'omit',redirect:'error'})
-   if(r.status===409)return exchange(code,0)
+   const r=await fetch(routes[route],{method:data?'PUT':'GET',headers,body,signal:control.signal,cache:'no-store',credentials:'omit',redirect:'error'})
+   if(r.status>=500&&route+1<routes.length)return exchange(code,base,data,route+1)
+   if(r.status===409)return exchange(code,0,null,route)
    if(r.status===404)throw '未找到记录，请核对专属码。'
    if(r.status===413)throw '记录超过同步上限（约 1.9 MB），仍保存在本机。'
    const version=Number(r.headers.get('X-Version'))
@@ -1411,6 +1413,12 @@ const cloud=(()=>{
    const records=JSON.parse(new TextDecoder().decode(plain))
    if(!Array.isArray(records)||records.length!==3)throw '无法读取这份记录，已保留本机内容。'
    return {version,records}
+  }catch(e){
+   if(route+1<routes.length&&['AbortError','TypeError'].includes(e.name)&&navigator.onLine){
+    if($('#pairMsg'))$('#pairMsg').textContent='正在切换同步线路…'
+    return exchange(code,base,data,route+1)
+   }
+   throw e
   }finally{clearTimeout(timeout)}
  }
  function write(records){
