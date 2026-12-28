@@ -70,9 +70,45 @@ article{display:grid;grid-template-columns:35px minmax(0,1fr) 34px;padding:15px 
 .lab details pre{background:#e9f6f1;color:#105b49;padding:8px 12px;border-radius:6px}
 .lab details{margin:0}
 
+.pin{font-size:12px;color:#47639a;padding:5px 1px;display:block;width:100%;border-radius:5px}
+.pinned{color:#107760;background:#e6f7f1}
+.topicGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.topic{display:grid;background:white;padding:18px 20px;border:1px solid #dfe5ef;grid-template-columns:1fr auto;justify-items:start;text-align:left;border-radius:14px}
+.topic b{font-size:18px}.topic span{grid-column:2;grid-row:1/3;align-self:center;color:#385fa6}.topic:hover{border-color:#90a6df}
+.intro{padding:24px;max-width:790px;margin-top:10px;font-size:17px;line-height:1.9}
+.intro>div{background:#edf4ff;color:#203963;padding:15px 18px;border-radius:10px;margin:18px 0}
+.intro p{margin:5px 0}.intro+ h3+.panel{max-width:790px}.intro+ h3+.panel .item span{flex:none}
+#picker{padding:20px;width:min(425px,94vw);max-height:82dvh;color:#222d44;overflow-wrap:anywhere}
+#picker button{position:static;background:transparent;color:#345589;padding:9px 12px;border-radius:9px}
+#picker .primary{background:#253654;color:white}
+#picker label{display:flex;align-items:center;padding:9px 0;gap:9px}
+#picker input[type=checkbox]{width:18px;height:18px;accent-color:#da5623;flex:none}
+#picker input:not([type=checkbox]){width:100%;margin-top:12px;padding:11px}
+#picker small{display:block;margin-bottom:10px}
+#picker .hit{display:block;width:100%;text-align:left;border-top:1px solid #e6eaf0;color:#222d44}
+#picker .hit:hover{background:#eff5ff}.hit small{margin:0}
+#message:not(:empty){position:fixed;z-index:10;bottom:25px;left:50%;transform:translateX(-50%);padding:10px 16px;background:#243552;border-radius:12px;color:white;max-width:90vw}
+.folders,.boardActions{margin:15px 0}.folders button{overflow-wrap:anywhere}
+.boardActions .dark{padding:8px 13px;margin-left:auto}
+.boardActions select{max-width:35%;padding:8px;border-radius:8px;border:1px solid #dde3ed;color:#324867;font:inherit}
+.surface{border-radius:14px;border:1px solid #d7e0ef;background:white;overflow:hidden;margin-bottom:9px}
+.pens{touch-action:none;display:flex;align-items:center;gap:7px;padding:10px;border-bottom:1px solid #d7e0ef}
+.pens button:nth-child(2){color:#1949bd}.pens button:nth-child(3){color:#c3392a}
+#viewport{height:clamp(340px,60dvh,840px);overflow:auto;overscroll-behavior:contain}
+#desk{width:2000px;position:relative;background:radial-gradient(#d3dceb 1px,transparent 1.4px) 0 0/20px 20px;user-select:none;cursor:grab}
+.note{position:absolute;background:white;border:1px solid #ccd9ec;box-shadow:0 4px 12px #1a335111;width:min(305px,81vw);border-radius:12px;overflow:hidden;cursor:auto}
+.note .between{padding:5px 12px;border-top:1px solid #edf0f6}
+.grip{background:#e6efff;color:#2a4d89;cursor:grab;font-weight:bold;padding:9px;font-size:14px;touch-action:none}
+.paperText{padding:10px 13px;max-height:250px;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap}
+.paperText .ask{font-size:15px}.paperText .diagram{max-width:100%}
+#ink{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-width:3px;stroke-linecap:round;stroke-linejoin:round;touch-action:none;cursor:crosshair}
+.move #ink{pointer-events:none}.erase #ink{cursor:cell}
+@media(max-width:930px){nav{gap:12px}nav svg{display:none}}
+@media(max-width:700px){.topicGrid{grid-template-columns:1fr}.row.heading:has(.chip){gap:8px;flex-wrap:wrap}.row.heading:has(.chip) h2{font-size:17px}.row.heading .chip{white-space:nowrap}.row.heading:has(.chip) .icon{display:none}.intro{padding:16px}.pens{gap:4px;padding:8px 5px}.pens button{padding:7px;font-size:14px}.boardActions select{max-width:30%;font-size:13px}.boardActions .dark{padding:8px}.folders{gap:7px}.pin{font-size:12px}nav{gap:0}}
+
 </style>
 <header><div class="wrap"><button class="brand" onclick="home()"><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" fill="#f36932" rx="11"/><path fill="white" d="M6 10Q12 9 17 12V27Q12 24 6 25M19 12Q24 9 30 10V25Q24 24 19 27"/><path fill="#fbac4c" d="M23 8h4v11l-2-2-2 2"/></svg>温习册</button><nav></nav><button class="search" onclick="searchPage()"></button></div></header>
-<main></main><dialog onclick="this.close()"><button>关闭 ×</button><img alt="放大查看"></dialog>
+<main></main><dialog onclick="this.close()"><button>关闭 ×</button><img alt="放大查看"></dialog><dialog id="picker"></dialog><div id="message" role="status"></div>
 <template>
 <svg class="art" viewBox="0 0 450 260" fill="none" aria-hidden="true">
 <defs><linearGradient id="cover" x2=".7" y2="1"><stop stop-color="#ffab53"/><stop offset="1" stop-color="#ff7235"/></linearGradient><pattern id="lines" width="5" height="4" patternUnits="userSpaceOnUse"><path d="M0 0H5" stroke="#e7bd94" stroke-width="1"/></pattern></defs>
@@ -104,7 +140,7 @@ const save=()=>localStorage.setItem('wenxice:1',JSON.stringify(S))
 Q.forEach((q,i)=>q.id=i)
 const done=q=>S.r[q.id]!==undefined,wrong=q=>S.r[q.id]===false
 function nav(t){
- tab=t;$('nav').innerHTML=names.map((s,i)=>btn(icon(i+5)+s,['home()','browse(1)','browse(2)'][i],tab===i?'on':'')).join('')
+ lessonSet=null;tab=t;$('nav').innerHTML=names.map((s,i)=>btn(icon(i+5)+s,['home()','browse(1)','browse(2)'][i],tab===i?'on':'')).join('')+btn(icon(8)+'白板','boardPage()',tab===-2?'on':'')
  scrollTo(0,0)
 }
 $('.search').innerHTML=icon(9)+'搜索题目<b>/</b>'
@@ -130,7 +166,7 @@ function browse(t,c=-1,k='',random=false){
  let base=Q.filter(q=>(t===0?q.c===c:t===1?wrong(q):S.fav[q.id]))
  list=base.filter(q=>t===0?(!k||q.k===k):(c<0||q.c===c))
  let filters=t?[-1,...new Set(base.map(q=>q.c))].map(i=>btn(i<0?'全部课程':courses[i],'browse('+t+','+i+',undefined,!!orders)','chip '+(i===c?'active':''))):['',...kinds(base)].map(x=>btn(x||'全部题型',"browse(0,"+c+",'"+x+"',!!orders)",'chip '+(x===k?'active':'')))
- M.innerHTML=back()+'<div class="row heading">'+(t?'':badge(c))+'<h2>'+(t?names[t]:courses[c])+'</h2></div><div class="btns">'+filters.join('')+'</div>'+rows(random);sync()
+ M.innerHTML=back()+'<div class="row heading">'+(t?'':badge(c))+'<h2>'+(t?names[t]:courses[c])+'</h2>'+(t===0&&c===0?btn('高频考点 '+icon(10,14),'topicPage()','chip active'):t===1&&list.length?btn('放到白板','importWrong()','chip'):'')+'</div><div class="btns">'+filters.join('')+'</div>'+rows(random);sync()
  if(random&&list.length)remember(batch[0].id)
 }
 function searchPage(){
@@ -278,6 +314,219 @@ function hall(q){
  return '<details class="why" open><summary>跟着画 · 分步讲解</summary>'+box.innerHTML+'</details>'
 }
 
+const topics=[{"name": "列表", "sub": "一排东西，按位置找", "desc": "第一位叫 0 号，最后一位叫 -1 号。冒号表示取一段，右边写的是停下的位置。", "ask": "[1, 3, 5, 7] 里，怎样删掉前三个？", "answer": "写 del c[:3]，其中 c 代表这排数。删掉 0、1、2 号，留下 7。只写 del c[3] 删掉的反而是 7。", "groups": [{"name": "找位置、取一段", "ids": [21, 23, 39, 54, 61, 80, 95]}, {"name": "删掉或插入", "ids": [7, 36, 44, 49, 72, 74]}, {"name": "比较、排序、计数", "ids": [0, 2, 53, 62, 93]}]}, {"name": "字符串", "sub": "引号里的一段文字", "desc": "先看它在问什么：找位置、改文字，还是问“是不是”？同一段文字，问法不同，答案可能是数字、文字或真假。", "ask": "在 pencil,pen 里找不到 xyz，为什么不是 0？", "answer": "0 表示开头就找到了。find 用 -1 表示找不到；换成 index，找不到就会报错。", "groups": [{"name": "查找或判断", "ids": [5, 25, 30, 58, 73, 92]}, {"name": "改大小写、替换、去空格", "ids": [4, 9, 33, 68, 88, 99]}, {"name": "拼接、拆分、换行和长度", "ids": [6, 37, 40, 59, 91]}]}, {"name": "字典", "sub": "一张按栏目查的登记表", "desc": "把 name: Li 读成“姓名：Li”。左边叫键，就是栏目名；右边叫值，就是填进去的内容。", "ask": "姓名是 Li，年龄是 17。keys() 和 values() 各取什么？", "answer": "keys() 看左边，拿到 name 和 age。values() 看右边，拿到 Li 和 17。填过的年龄再写一次，会换掉旧年龄。", "groups": [{"name": "建表、查栏目和内容", "ids": [1, 8, 14, 19, 64, 86]}, {"name": "新增、覆盖、合并和删除", "ids": [43, 47, 77, 79, 84, 87]}, {"name": "数有几栏", "ids": [57, 63]}]}, {"name": "循环和取数范围", "sub": "每一轮做什么，什么时候停", "desc": "for 依次拿东西，拿完就停。while 每轮先问条件还成立吗。range(3) 给出 0、1、2，正好三个数。", "ask": "外面重复 3 次，里面重复 4 次，最里面打印几次？", "answer": "外面每走一次，里面都要从头做 4 次。把三轮写出来：4 + 4 + 4 = 12 次，不是 3 + 4。", "groups": [{"name": "循环规则和范围", "ids": [26, 35, 45, 55, 71]}, {"name": "一轮轮加到总数里", "ids": [85, 89, 96]}, {"name": "一层套一层、画星号", "ids": [24, 94, 98]}]}, {"name": "数字运算和写回结果", "sub": "先算，再看存回谁", "desc": "一个星号 * 是乘法，两个星号 ** 是乘方。a **= 2 就是把 a 自己乘自己，再用答案换掉旧的 a。", "ask": "9 // 2 和 9 % 2 各是多少？", "answer": "拿 9 颗糖，每 2 颗装一袋。// 问装满几袋，答 4；% 问还剩几颗，答 1。普通除法 9 / 2 才是 4.5。", "groups": [{"name": "整除、余数和除法", "ids": [10, 11, 12, 69, 90]}, {"name": "平方和计算后写回", "ids": [48, 60, 76]}]}, {"name": "语言常识与工具", "sub": "分清写程序和执行程序", "desc": "PyCharm 是写代码、运行和找错的工作台。解释器才是按 Python 规则执行代码的程序。", "ask": "print 和 import 都常见，为什么只有 import 是关键字？", "answer": "关键字是留给语法的专用词。import 表示引入工具，不能拿来当变量名。print 是显示内容的工具名。", "groups": [{"name": "关键字、注释、机器语言", "ids": [3, 13, 34]}, {"name": "软件、版本和兼容性", "ids": [16, 32, 38, 41, 51]}]}, {"name": "条件判断", "sub": "这条路能不能走", "desc": "if 表示“如果成立就做”。不成立时，elif 可以继续问下一个问题，else 负责接住剩下的情况。", "ask": "数字 0 和引号里的 \"0\"，放在 if 后面一样吗？", "answer": "数字 0 当作假。但 \"0\" 是一段文字，里面有一个字符，不是空的，所以当作真。", "groups": [{"name": "判断真假和比较大小", "ids": [17, 20, 28]}, {"name": "按条件分情况处理", "ids": [22, 81, 82, 97]}]}, {"name": "输入、输出和转换", "sub": "看起来像数，真的能算吗？", "desc": "input 收到的是文字。要算整数，先用 int 转；要保留小数，用 float 转。print 只负责把结果显示出来。", "ask": "输入 2006，为什么不能直接从 2026 里减掉它？", "answer": "拿到的是文字。先用 int(birth) 把它变成数字，再算 2026 − 2006 = 20。这里按题目只算年份差。", "groups": [{"name": "把输入变成数", "ids": [15, 70, 83]}, {"name": "显示结果、把数填进句子", "ids": [50, 52, 75, 78]}]}, {"name": "变量与命名", "sub": "给数据起一个名字", "desc": "一个等号表示把右边的东西交给左边的名字。x = 12 后再写 x = \"十二\"，名字还是 x，现在装的是文字。", "ask": "myVar 和 myvar 是同一个名字吗？", "answer": "不是。大写 V 和小写 v 不同。写名字时要逐个字母核对，尤其注意大小写。", "groups": [{"name": "存值和重新赋值", "ids": [27, 31, 46]}, {"name": "大小写与下划线", "ids": [42, 65, 66]}]}, {"name": "随机数", "sub": "先列出有哪些号码能抽", "desc": "randint 抽整数，两端都能抽到。randrange 按步长列出候选数，不含终点。uniform 可以抽到带小数的数。", "ask": "randrange(10,100,10) 能不能抽到 100？", "answer": "从 10 出发，每次加 10。候选是 10、20、30……90。到 100 必须停，不把它放进去，所以抽不到。", "groups": [{"name": "随机整数和步长", "ids": [29, 67]}, {"name": "随机小数", "ids": [18, 56]}]}]
+const topicIds=t=>t.groups.flatMap(g=>g.ids).sort((a,b)=>a-b)
+let lessonSet=null
+function topicPage(i=-1){
+ nav(0)
+ const t=topics[i]
+ M.innerHTML=btn(icon(11)+'Python 整卷','browse(0,0)','back')+'<div class="heading row">'+badge(0)+'<h2>Python 高频考点</h2></div>'+
+ (!t?'<p>100 道原题按主要考点分组。先看前三类，覆盖 49 题。</p><div class="topicGrid">'+topics.map((a,j)=>
+ btn('<b>'+a.name+'</b><small>'+a.sub+'</small><span>'+topicIds(a).length+' 题 '+icon(10,15)+'</span>','topicPage('+j+')','topic')).join('')+'</div>':
+ btn(icon(11)+'全部考点','topicPage()','link')+'<section class="panel intro"><h2>'+t.name+'</h2><b>'+t.sub+'</b><p>'+esc(t.desc)+'</p><div><strong>'+esc(t.ask)+'</strong><p>'+esc(t.answer)+'</p></div>'+
+ btn('练这 '+topicIds(t).length+' 道原题 '+icon(10),'practiceTopic('+i+')','primary')+'</section><h3>只练其中一项</h3><div class="panel">'+t.groups.map((g,k)=>btn(g.name+'<span>'+g.ids.length+' 题 '+icon(10,16)+'</span>','practiceTopic('+i+','+k+')','item')).join('')+'</div>')
+}
+function practiceTopic(i,j){
+ const t=topics[i],g=t.groups[j]
+ subset({title:g?g.name:t.name,topic:i},g?g.ids:topicIds(t))
+}
+function subset(meta,ids,restoring=false){
+ const viewport=$('#viewport')
+ if(viewport){
+  positions.set(bi,[viewport.scrollLeft,viewport.scrollTop])
+  meta.boardIndex=bi
+ }
+ nav(-3);lessonSet=meta;group=-1;type='';list=ids.map(id=>Q[id])
+ M.innerHTML=(meta.topic!=null?btn(icon(11)+'返回考点讲解','topicPage('+meta.topic+')','back'):btn(icon(11)+'返回白板','boardPage('+meta.boardIndex+')','back'))+
+ '<h2 class="heading">'+esc(meta.title)+' · '+list.length+' 题</h2>'+rows()
+ sync();if(!restoring)remember(list[0].id)
+}
+
+const boardKey='wenxice:1:boards',boards=JSON.parse(localStorage.getItem(boardKey)||'[{"name":"我的白板","cards":{},"ink":[]}]')
+let bi=S.boardIndex??0,tool=0,undoInk=[],positions=new Map()
+const board=()=>boards[bi],cardIds=()=>Object.keys(board().cards).map(Number)
+const popup=$('#picker')
+function persist(){
+ try{localStorage.setItem(boardKey,JSON.stringify(boards))}
+ catch{notice('空间不足，刚才的更改尚未保存，请先减少笔迹。',true);return false}
+ return true
+}
+let noticeTimer
+function notice(msg,keep=false){
+ const toast=$('#message')
+ toast.textContent=msg;clearTimeout(noticeTimer)
+ if(!keep)noticeTimer=setTimeout(()=>toast.textContent='',2300)
+}
+function panel(title,html){
+ popup.innerHTML='<div class="between"><h2>'+title+'</h2>'+btn('关闭 ×',"popup.close()","link")+'</div>'+html
+ if(!popup.open)popup.showModal()
+}
+function addCard(b,id){
+ if(b.cards[id])return
+ let y=20
+ for(const card of Object.values(b.cards))y=Math.max(y,card.y+370)
+ b.cards[id]={x:16,y}
+}
+const newName='<input id="boardName" placeholder="新分类名称" maxlength="24" aria-label="分类名称"><small role="alert" id="nameError"></small>'
+function validName(skip=-1){
+ const name=$('#boardName').value.trim()
+ if(!name||boards.some((b,i)=>i!==skip&&b.name===name)){
+  $('#nameError').textContent=name?'已有同名分类':'请填写分类名称';return
+ }
+ return name
+}
+function editBoard(rename){
+ panel(rename?'重命名分类':'新建分类',newName+btn('保存','storeBoard('+rename+')','primary'))
+ if(rename)$('#boardName').value=board().name
+ $('#boardName').focus()
+}
+function storeBoard(rename){
+ let name=validName(rename?bi:-1);if(!name)return
+ if(rename)board().name=name
+ else boards.push({name,cards:{},ink:[]})
+ persist();popup.close();boardPage(rename?bi:boards.length-1)
+}
+function boardButton(id){
+ const added=boards.some(b=>b.cards[id])
+ return '<button class="pin '+(added?'pinned':'')+'" title="加入白板或调整分类" aria-label="白板分类" onclick="classify('+id+')">'+(added?'已放':'白板')+'</button>'
+}
+function classify(id){
+ panel('放到白板','<p>可同时放入多个分类。取消勾选可移出。</p>'+boards.map(b=>'<label><input type="checkbox" '+(b.cards[id]?'checked':'')+'>'+esc(b.name)+'</label>').join('')+
+ newName+'<div class="btns">'+btn('保存分类','assignCard('+id+',false)','primary')+btn('保存并查看','assignCard('+id+',true)','plain')+'</div>')
+}
+function assignCard(id,view){
+ const name=$('#boardName').value.trim()
+ if(name&&!validName())return
+ const wasAdded=boards.some(b=>b.cards[id])
+ let target=-1
+ popup.querySelectorAll('[type=checkbox]').forEach((box,i)=>{
+  if(box.checked){if(target<0||!boards[i].cards[id])target=i;addCard(boards[i],id)}
+  else delete boards[i].cards[id]
+ })
+ if(name){target=boards.length;boards.push({name,cards:{},ink:[]});addCard(boards[target],id)}
+ if(target<0&&!wasAdded){
+  $('#nameError').textContent='请勾选分类，或输入一个新分类名';return
+ }
+ const stored=persist();popup.close()
+ if(view&&target>=0){boardPage(target);locate(id)}
+ else if(tab===-2)boardPage()
+ else{$('#q'+id+' .side').innerHTML=favorite(id);if(stored)notice(target<0?'已移出白板':'白板分类已保存')}
+}
+function pickCards(onlyWrong=false){
+ panel('添加到「'+esc(board().name)+'」','<input id="lookup" placeholder="搜索课程或题干" oninput="cardResults()"><label><input id="wrongOnly" type="checkbox" onchange="cardResults()" '+(onlyWrong?'checked':'')+'>只看错题</label><div id="matches"></div>')
+ cardResults()
+}
+function cardResults(){
+ let term=$('#lookup').value.trim().toLowerCase(),only=$('#wrongOnly').checked
+ const matches=Q.filter(q=>(!only||wrong(q))&&!board().cards[q.id]&&(courses[q.c]+q.k+q.n+q.t).toLowerCase().includes(term))
+ $('#matches').innerHTML=(only&&matches.length?btn('全部加入（'+matches.length+'）','addMatches()','chip'):'')+
+ (matches.map(q=>'<button class="hit" data-id="'+q.id+'" onclick="addMatches('+q.id+')"><small>'+courses[q.c]+' · '+q.k+q.n+'</small>'+esc(q.t.slice(0,62))+'</button>').join('')||'<p>没有待添加的题目</p>')
+}
+function addMatches(id){
+ const ids=id==null?[...popup.querySelectorAll('.hit')].map(e=>Number(e.dataset.id)):[id]
+ ids.forEach(i=>addCard(board(),i));persist();popup.close();boardPage();locate(ids[0])
+}
+function locate(id){
+ const c=board().cards[id],box=$('#viewport')
+ box.scrollTo(Math.max(0,c.x-16),Math.max(0,c.y-20))
+}
+function changeTool(n){
+ tool=n
+ $('#desk').className=n===0?'move':n===3?'erase':'draw'
+ document.querySelectorAll('.pens button').forEach((e,i)=>e.classList.toggle('active',i===n))
+}
+function boardPage(index=bi){
+ const old=$('#viewport')
+ if(old)positions.set(bi,[old.scrollLeft,old.scrollTop])
+ if(bi!==index)undoInk=[]
+ bi=index;S.boardIndex=index;save();nav(-2)
+ const b=board(),ids=cardIds()
+ M.innerHTML='<div class="between"><h2>复习白板</h2>'+btn('＋ 添加题目','pickCards()','primary')+'</div>'+
+ '<div class="btns folders">'+boards.map((a,i)=>btn(esc(a.name)+' · '+Object.keys(a.cards).length,'boardPage('+i+')','chip '+(bi===i?'active':''))).join('')+btn('＋ 新建分类','editBoard(false)','link')+btn('改名','editBoard(true)','link')+'</div>'+
+ '<div class="btns boardActions">'+btn('导入错题','pickCards(true)','chip')+(ids.length?'<select aria-label="定位题目" onchange="if(this.value)locate(this.value);this.value=\'\'"><option value="">定位题目</option>'+ids.map(id=>'<option value="'+id+'">'+courses[Q[id].c]+' · '+Q[id].k+Q[id].n+' '+esc(Q[id].t.slice(0,15))+'</option>').join('')+'</select>'+btn('练这 '+ids.length+' 题','subset({title:board().name},cardIds())','dark'):'')+'</div>'+
+ '<div class="surface"><div class="pens">'+['移动','蓝笔','红笔','橡皮'].map((s,i)=>btn(s,'changeTool('+i+')','chip')).join('')+btn('撤销','undoStroke()','link')+'</div>'+
+ '<div id="viewport"><div id="desk">'+ids.map(id=>{
+  const q=Q[id],c=b.cards[id]
+  return '<div class="note" data-id="'+id+'" style="left:'+c.x+'px;top:'+c.y+'px"><div class="grip">⠿　'+courses[q.c]+' · '+q.k+q.n+'</div><div class="paperText">'+promptText(q)+(q.pic?img(q.pic,'diagram'):'')+q.o.map((x,i)=>'<div>'+(q.k==='判断'?'':'ABCD'[i]+'. ')+esc(x)+'</div>').join('')+'</div><div class="between">'+btn('分类 / 移出','classify('+id+')','link')+btn('做这题','subset({title:board().name},['+id+'])','link')+'</div></div>'
+ }).join('')+'<svg id="ink"></svg></div></div></div><small>移动时拖标题摆题，滑空白处浏览。选笔可直接圈画，橡皮擦整笔。仅保存在本机当前浏览器。</small>'
+ const desk=$('#desk')
+ let height=Math.max(2000,...Object.values(b.cards).map(c=>c.y+900))
+ for(const stroke of b.ink)for(let i=1;i<stroke.points.length;i+=2)height=Math.max(height,stroke.points[i]+40)
+ desk.style.height=height+'px'
+ paintInk();changeTool(0);bindDesk(desk)
+ document.querySelectorAll('.pens button').forEach((el,i)=>{
+  const action=()=>i===4?undoStroke():changeTool(i)
+  el.onpointerdown=e=>{if(e.button===0)action()}
+  el.onclick=e=>{if(e.detail===0)action()}
+ })
+ $('#viewport').scrollTo(...(positions.get(bi)||[0,0]))
+}
+function paintInk(){
+ const svg=$('#ink');svg.replaceChildren()
+ for(const s of board().ink)strokePath(s)
+}
+function strokePath(s){
+ const path=document.createElementNS('http://www.w3.org/2000/svg','polyline')
+ path.setAttribute('stroke',s.pen===1?'#1949bd':'#d33429');path.setAttribute('points',s.points.join(' '))
+ $('#ink').append(path);return path
+}
+function undoStroke(){
+ const action=undoInk.pop(),strokes=board().ink
+ if(action?.removed)for(const [i,s] of action.removed.reverse())strokes.splice(i,0,s)
+ else strokes.pop()
+ paintInk();persist()
+}
+function bindDesk(desk){
+ let busy=false
+ desk.onpointerdown=e=>{
+  if(busy||e.button!==0)return
+  const card=e.target.closest('.grip')?.parentElement,box=$('#viewport')
+  if(!tool&&!card){
+   if(e.pointerType!=='mouse'||e.target!==desk)return
+  }
+  e.preventDefault();busy=true;desk.setPointerCapture(e.pointerId)
+  const startX=e.clientX,startY=e.clientY,x=card?card.offsetLeft:box.scrollLeft,y=card?card.offsetTop:box.scrollTop
+  const strokes=board().ink,removed=[],s={pen:tool,points:[]},line=tool===1||tool===2?strokePath(s):null
+  const mode=tool
+  function move(ev){
+   if(ev.pointerId!==e.pointerId)return
+   const dx=ev.clientX-startX,dy=ev.clientY-startY
+   if(!mode){
+    if(!card){box.scrollTo(x-dx,y-dy);return}
+    card.style.left=Math.max(0,Math.min(desk.clientWidth-card.offsetWidth,x+dx))+'px'
+    card.style.top=Math.max(0,Math.min(desk.clientHeight-card.offsetHeight,y+dy))+'px'
+    return
+   }
+   const rect=desk.getBoundingClientRect(),px=Math.round(ev.clientX-rect.left),py=Math.round(ev.clientY-rect.top)
+   if(line){
+    s.points.push(px,py);if(s.points.length===2)s.points.push(px+.1,py)
+    line.setAttribute('points',s.points.join(' '))
+   }else{
+    const svg=$('#ink')
+    for(let i=strokes.length-1;i>=0;i--){
+     const path=svg.children[i]
+     path.style.strokeWidth='20px'
+     const hit=path.isPointInStroke(new DOMPoint(px,py))
+     path.style.strokeWidth=''
+     if(hit){
+      removed.push([i,strokes.splice(i,1)[0]]);path.remove()
+     }
+    }
+   }
+  }
+  move(e);desk.onpointermove=move
+  desk.onlostpointercapture=ev=>{
+   if(ev.pointerId!==e.pointerId)return
+   busy=false;desk.onpointermove=null
+   if(!mode&&card)board().cards[card.dataset.id]={x:card.offsetLeft,y:card.offsetTop}
+   if(line){strokes.push(s);undoInk.push({})}
+   if(removed.length)undoInk.push({removed})
+   if(undoInk.length>50)undoInk.shift()
+   persist()
+  }
+ }
+}
+
 S.size??=10
 S.picks??={}
 let offset=0,study=false,graded={},batch=[]
@@ -323,16 +572,23 @@ function body(q){
  let draft=!q.o.length?'<details '+(S.draft[id]?'open':'')+'><summary>写答案</summary><textarea placeholder="在这里作答" oninput="S.draft['+id+']=this.value;save()">'+esc(S.draft[id]||'')+'</textarea></details>':''
  return '<div class="num">'+q.n+'.</div><div class="content"><div class="text">'+t+'</div>'+(q.pic?img(q.pic,'diagram'):'')+choices+extra+draft+'<div class="rating"></div></div><div class="side">'+favorite(id)+'</div>'
 }
+function importWrong(){
+ panel('加入错题','<p>把当前筛选的 '+list.length+' 道错题放入哪个分类？已有题目不会重复添加。</p><div class="btns">'+boards.map((b,i)=>btn(esc(b.name),'storeWrong('+i+')','chip')).join('')+'</div>')
+}
+function storeWrong(i){
+ list.filter(wrong).forEach(q=>addCard(boards[i],q.id));persist();popup.close();boardPage(i)
+}
 function favorite(id){
- return btn(icon(7,17),'toggleStar('+id+')','star '+(S.fav[id]?'marked':''))+(study&&wrong(Q[id])?'<small class="bad">错题</small>':'')
+ return btn(icon(7,17),'toggleStar('+id+')','star '+(S.fav[id]?'marked':''))+boardButton(id)+(study&&wrong(Q[id])?'<small class="bad">错题</small>':'')
 }
 function toggleStar(id){S.fav[id]=!S.fav[id];save();$('#q'+id+' .side').innerHTML=favorite(id)}
 function remember(id){
- S.last={ids:list.map(q=>q.id),pos:list.indexOf(Q[id]),tab,group,type,keyword,offset,study,graded,orders};save()
+ S.last={ids:list.map(q=>q.id),pos:list.indexOf(Q[id]),tab,group,type,keyword,offset,study,graded,orders,lessonSet};save()
 }
 function resume(){
  let l=S.last
- if(l.offset!==undefined&&l.tab>0){
+ if(l.lessonSet)subset(l.lessonSet,l.ids,true)
+ else if(l.offset!==undefined&&l.tab>0){
   nav(l.tab);group=l.group;type=l.type;list=l.ids.map(id=>Q[id])
   M.innerHTML=back()+'<h2 class="heading">'+names[tab]+' · 上次练习</h2>'+rows()
  }
@@ -496,7 +752,7 @@ function exam(q){
  return '<div class="num">'+q.n+'.</div><div class="content"><div class="text">'+t+'</div>'+(q.pic?img(q.pic,'diagram'):'')+field+(g?'<div class="review">'+result(q)+'</div>':'')+'</div><div class="side">'+favorite(id)+'</div>'
 }
 document.addEventListener('keydown',e=>{
- if(e.key==='/'&&!e.target.matches('input,textarea')&&!$('dialog').open&&!e.ctrlKey&&!e.metaKey){e.preventDefault();searchPage()}
+ if(e.key==='/'&&!e.target.matches('input,textarea')&&!$('dialog[open]')&&!e.ctrlKey&&!e.metaKey){e.preventDefault();searchPage()}
 })
 home()
 </script></html>
