@@ -125,6 +125,24 @@ article{display:grid;grid-template-columns:35px minmax(0,1fr) 34px;padding:15px 
 .point summary small,.point summary:after{grid-row:1/3}
 .point>div{padding:0 13px 14px}
 }
+.memoryEntry{display:flex;width:100%;flex-wrap:wrap;justify-content:space-between;text-align:left;margin:12px 0;padding:15px 18px;color:#234984;background:#e6efff;border-radius:12px;font-size:16px}
+.memoryEntry span{font-size:14px}.familyTabs{margin:12px 0}
+.family .panel{margin-top:10px}.vs,.vs[open]{display:block;margin:6px 0;background:#fff;border:1px solid #dfe6ee;border-radius:10px;color:#233550;font-size:16px}
+.vs summary{padding:10px 13px;color:#264e85;font-weight:bold;margin:0}
+.vs .between,.memo .between{padding:7px 14px;border-top:1px solid #e2e8f2}
+.focusCard{font-size:14px;min-height:32px;color:#4b6080}.focusCard[aria-pressed=true]{color:#ac5406}
+.contrastBody{padding:0 14px 10px;line-height:1.6;overflow-wrap:anywhere}
+.contrastBody p{margin:0;color:#435573}
+.contrastBody>div{margin:8px 0}.contrastBody code{color:#214f9f;font:600 15px Consolas,monospace}
+.contrastBody strong{display:block;background:#fff5d9;color:#7e4912;padding:7px 10px;border-radius:6px;font-size:14px}
+.memo .contrastBody{padding:10px 12px;line-height:1.5}.memo .grip{color:#16695e;background:#dcf5ed}
+.jumpCard{margin:10px 0;gap:8px}.jumpCard select{min-width:0;max-width:70%;border:1px solid #d7e1ed;border-radius:8px;font:inherit;color:#34486a;background:#fff;padding:8px}
+.jumpCard button{white-space:nowrap;padding:9px 14px}
+@media(max-width:700px){.memoryEntry{padding:10px 12px;gap:0}.familyTabs .chip{padding:6px 9px}.memo{width:min(316px,84vw)}.memo .contrastBody{font-size:14px}.jumpCard+.surface #viewport{height:65dvh}}
+.vs summary small{display:block;color:#405896;font:14px/1.5 Consolas,monospace;padding-left:18px;overflow-wrap:anywhere}
+.point .syntax{background:#eef6f4;border-left:3px solid #288875;padding:9px 13px}
+.syntax code{color:#126056;font-weight:bold}
+.memoryEntry{gap:4px 14px}
 
 </style>
 <header><div class="wrap"><button class="brand" onclick="home()"><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" fill="#f36932" rx="11"/><path fill="white" d="M6 10Q12 9 17 12V27Q12 24 6 25M19 12Q24 9 30 10V25Q24 24 19 27"/><path fill="#fbac4c" d="M23 8h4v11l-2-2-2 2"/></svg>温习册</button><nav></nav><button class="search" onclick="searchPage()"></button></div></header>
@@ -343,28 +361,21 @@ function pointRows(items,topic){
  return items.map(p=>{
   const i=points.indexOf(p)
   return '<details class="point" id="point'+i+'"><summary><b>'+esc(p.name)+'</b><span>'+esc(p.use)+'</span><small>'+p.ids.length+' 题</small></summary>'+
-   '<div><p>'+esc(p.desc)+'</p>'+codeBlock(p.code)+'<b>'+(p.name==='input()'?'输入 12 后':'输出')+'</b><pre>'+esc(p.out)+'</pre><p>'+esc(p.note)+'</p>'+
+   '<div>'+examplesFor(p)+'<p>'+esc(p.desc)+'</p>'+codeBlock(p.code)+'<b>'+(p.name==='input()'?'输入 12 后':'输出')+'</b><pre>'+esc(p.out)+'</pre><p>'+esc(p.note)+'</p>'+
    btn('练这 '+p.ids.length+' 道原题 '+icon(10,15),'practicePoint('+i+','+topic+')','primary')+'</div></details>'
  }).join('')
 }
 function practicePoint(i,topic){
  const p=points[i]
- subset({title:p.name+' · '+p.use,topic,point:i,query:$('#pointQuery')?.value},p.ids)
+ subset({title:p.name+' · '+p.use,topic,point:i,family,query:$('#pointQuery')?.value},p.ids)
 }
-function pointIndex(query=''){
- const items=points.filter(p=>[p.name,p.use,p.desc,topics[p.topic].name].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
- $('#pointList').innerHTML=(query.trim()?'':'<div class="readCall"><b>括号里的东西怎么读？</b><p><code>len([3, 8])</code> 把这排数交给 len 数一数，得到 <b>2</b>。</p><p><code>a.remove(8)</code> 点号前是清单 a，后面说要做什么：从 a 删掉第一个 8。这种跟在点号后面的用法叫<b>方法</b>。</p></div>')+
- (items.length?[true,false].map(isFn=>{
-  const rows=items.filter(p=>callable(p)===isFn).sort((a,b)=>b.ids.length-a.ids.length)
-  return rows.length?'<h3>'+(isFn?'函数、方法与类型转换':'符号与基础概念')+' · '+rows.length+'</h3><div class="panel">'+pointRows(rows,-1)+'</div>':''
- }).join(''):'<p class="empty">没找到，试试“删除”“求余”或 len。</p>')
-}
-function topicPage(i=-1,point,query=''){
+function topicPage(i=-1,point,query='',category=-1){
+ family=category
  nav(0)
  const t=topics[i]
  M.innerHTML=btn(icon(11)+'Python 整卷','browse(0,0)','back')+'<div class="heading row">'+badge(0)+'<h2>Python 高频考点</h2></div>'+
  (!t?'<div class="btns">'+btn('函数与知识点 · '+points.length,'topicPage()','chip '+(i===-1?'active':''))+btn('按大类复习 · 10','topicPage(-2)','chip '+(i===-2?'active':''))+'</div>'+
- (i===-1?'<div class="pointBook"><input id="pointQuery" type="search" aria-label="搜索知识点" placeholder="搜函数或用途，例如 len、删除、取余" oninput="pointIndex(this.value)"><small>点开看例子和原题。同一道题可以练到多个知识点。</small><div id="pointList"></div></div>':
+ (i===-1?'<div class="pointBook"><button class="memoryEntry" onclick="memoryPage()"><b>函数白板 · 重点对比</b><span>看区别、圈重点、练原题 '+icon(10,15)+'</span></button><input id="pointQuery"  type="search" aria-label="搜索知识点" placeholder="搜函数或用途，例如 len、删除、取余" oninput="pointIndex(this.value)"><small>先选手里的数据，再看要做什么。通用函数在「全部」里只列一次。</small><div id="pointList"></div></div>':
  '<p>100 道原题按主要考点分组。先看前三类，覆盖 49 题。</p><div class="topicGrid">'+topics.map((a,j)=>
  btn('<b>'+a.name+'</b><small>'+a.sub+'</small><span>'+topicIds(a).length+' 题 '+icon(10,15)+'</span>','topicPage('+j+')','topic')).join('')+'</div>'):
  btn(icon(11)+'全部大类','topicPage(-2)','link')+'<section class="panel intro"><h2>'+t.name+'</h2><b>'+t.sub+'</b><p>'+esc(t.desc)+'</p><div><strong>'+esc(t.ask)+'</strong><p>'+esc(t.answer)+'</p></div>'+
@@ -381,12 +392,12 @@ function practiceTopic(i,j){
 }
 function subset(meta,ids,restoring=false){
  const viewport=$('#viewport')
- if(viewport){
+ if(viewport&&meta.memoryGroup==null){
   positions.set(bi,[viewport.scrollLeft,viewport.scrollTop])
   meta.boardIndex=bi
  }
  nav(-3);lessonSet=meta;group=-1;type='';list=ids.map(id=>Q[id])
- M.innerHTML=(meta.topic!=null?btn(icon(11)+'返回考点讲解','topicPage(lessonSet.topic,lessonSet.point,lessonSet.query)','back'):btn(icon(11)+'返回白板','boardPage('+meta.boardIndex+')','back'))+
+ M.innerHTML=(meta.memoryGroup!=null?btn(icon(11)+'返回函数白板','memoryPage(lessonSet.memoryGroup,lessonSet.card)','back'):meta.topic!=null?btn(icon(11)+'返回考点讲解','topicPage(lessonSet.topic,lessonSet.point,lessonSet.query,lessonSet.family)','back'):btn(icon(11)+'返回白板','boardPage('+meta.boardIndex+')','back'))+
  '<h2 class="heading">'+esc(meta.title)+' · '+list.length+' 题</h2>'+rows()
  sync();if(!restoring)remember(list[0].id)
 }
@@ -485,47 +496,56 @@ function changeTool(n){
  document.querySelectorAll('.pens button').forEach((e,i)=>e.classList.toggle('active',i===n))
 }
 function boardPage(index=bi){
- const old=$('#viewport')
+ const old=$('.jumpCard')?null:$('#viewport')
  if(old)positions.set(bi,[old.scrollLeft,old.scrollTop])
  if(bi!==index)undoInk=[]
  bi=index;S.boardIndex=index;save();nav(-2)
  const b=board(),ids=cardIds()
  M.innerHTML='<div class="between"><h2>复习白板</h2>'+btn('＋ 添加题目','pickCards()','primary')+'</div>'+
  '<div class="btns folders">'+boards.map((a,i)=>btn(esc(a.name)+' · '+Object.keys(a.cards).length,'boardPage('+i+')','chip '+(bi===i?'active':''))).join('')+btn('＋ 新建分类','editBoard(false)','link')+btn('改名','editBoard(true)','link')+'</div>'+
- '<div class="btns boardActions">'+btn('导入错题','pickCards(true)','chip')+(ids.length?'<select aria-label="定位题目" onchange="if(this.value)locate(this.value);this.value=\'\'"><option value="">定位题目</option>'+ids.map(id=>'<option value="'+id+'">'+courses[Q[id].c]+' · '+Q[id].k+Q[id].n+' '+esc(Q[id].t.slice(0,15))+'</option>').join('')+'</select>'+btn('练这 '+ids.length+' 题','subset({title:board().name},cardIds())','dark'):'')+'</div>'+
- '<div class="surface"><div class="pens">'+['移动','蓝笔','红笔','橡皮'].map((s,i)=>btn(s,'changeTool('+i+')','chip')).join('')+btn('撤销','undoStroke()','link')+'</div>'+
- '<div id="viewport"><div id="desk">'+ids.map(id=>{
+ '<div class="btns boardActions">'+btn('函数白板','memoryPage()','chip')+btn('导入错题','pickCards(true)','chip')+(ids.length?'<select aria-label="定位题目" onchange="if(this.value)locate(this.value);this.value=\'\'"><option value="">定位题目</option>'+ids.map(id=>'<option value="'+id+'">'+courses[Q[id].c]+' · '+Q[id].k+Q[id].n+' '+esc(Q[id].t.slice(0,15))+'</option>').join('')+'</select>'+btn('练这 '+ids.length+' 题','subset({title:board().name},cardIds())','dark'):'')+'</div>'+
+ surface(ids.map(id=>{
   const q=Q[id],c=b.cards[id]
   return '<div class="note" data-id="'+id+'" style="left:'+c.x+'px;top:'+c.y+'px"><div class="grip">⠿　'+courses[q.c]+' · '+q.k+q.n+'</div><div class="paperText">'+promptText(q)+(q.pic?img(q.pic,'diagram'):'')+q.o.map((x,i)=>'<div>'+(q.k==='判断'?'':'ABCD'[i]+'. ')+esc(x)+'</div>').join('')+'</div><div class="between">'+btn('分类 / 移出','classify('+id+')','link')+btn('做这题','subset({title:board().name},['+id+'])','link')+'</div></div>'
- }).join('')+'<svg id="ink"></svg></div></div></div><small>移动时拖标题摆题，滑空白处浏览。选笔可直接圈画，橡皮擦整笔。仅保存在本机当前浏览器。</small>'
+ }).join(''))+'<small>移动时拖标题摆题，滑空白处浏览。选笔可直接圈画，橡皮擦整笔。仅保存在本机当前浏览器。</small>'
+ mountDesk(b,persist,positions.get(bi))
+}
+function surface(cards){
+ return '<div class="surface"><div class="pens">'+['移动','蓝笔','红笔','橡皮'].map((s,i)=>btn(s,'changeTool('+i+')','chip')).join('')+btn('撤销','','link')+'</div>'+
+ '<div id="viewport"><div id="desk">'+cards+'<svg id="ink"></svg></div></div></div>'
+}
+let currentDesk
+function mountDesk(b,store,position){
+ if(currentDesk!==b)undoInk=[]
+ currentDesk=b
  const desk=$('#desk')
  let height=Math.max(2000,...Object.values(b.cards).map(c=>c.y+900))
  for(const stroke of b.ink)for(let i=1;i<stroke.points.length;i+=2)height=Math.max(height,stroke.points[i]+40)
  desk.style.height=height+'px'
- paintInk();changeTool(0);bindDesk(desk)
+ paintInk(b);changeTool(0);bindDesk(desk,b,store)
  document.querySelectorAll('.pens button').forEach((el,i)=>{
-  const action=()=>i===4?undoStroke():changeTool(i)
+  const action=()=>i===4?undoStroke(b,store):changeTool(i)
   el.onpointerdown=e=>{if(e.button===0)action()}
   el.onclick=e=>{if(e.detail===0)action()}
  })
- $('#viewport').scrollTo(...(positions.get(bi)||[0,0]))
+ $('#viewport').scrollTo(...(position||[0,0]))
 }
-function paintInk(){
+function paintInk(b){
  const svg=$('#ink');svg.replaceChildren()
- for(const s of board().ink)strokePath(s)
+ for(const s of b.ink)strokePath(s)
 }
 function strokePath(s){
  const path=document.createElementNS('http://www.w3.org/2000/svg','polyline')
  path.setAttribute('stroke',s.pen===1?'#1949bd':'#d33429');path.setAttribute('points',s.points.join(' '))
  $('#ink').append(path);return path
 }
-function undoStroke(){
- const action=undoInk.pop(),strokes=board().ink
+function undoStroke(b,store){
+ const action=undoInk.pop(),strokes=b.ink
  if(action?.removed)for(const [i,s] of action.removed.reverse())strokes.splice(i,0,s)
  else strokes.pop()
- paintInk();persist()
+ paintInk(b);store()
 }
-function bindDesk(desk){
+function bindDesk(desk,b,store){
  let busy=false
  desk.onpointerdown=e=>{
   if(busy||e.button!==0)return
@@ -535,7 +555,7 @@ function bindDesk(desk){
   }
   e.preventDefault();busy=true;desk.setPointerCapture(e.pointerId)
   const startX=e.clientX,startY=e.clientY,x=card?card.offsetLeft:box.scrollLeft,y=card?card.offsetTop:box.scrollTop
-  const strokes=board().ink,removed=[],s={pen:tool,points:[]},line=tool===1||tool===2?strokePath(s):null
+  const strokes=b.ink,removed=[],s={pen:tool,points:[]},line=tool===1||tool===2?strokePath(s):null
   const mode=tool
   function move(ev){
    if(ev.pointerId!==e.pointerId)return
@@ -567,14 +587,104 @@ function bindDesk(desk){
   desk.onlostpointercapture=ev=>{
    if(ev.pointerId!==e.pointerId)return
    busy=false;desk.onpointermove=null
-   if(!mode&&card)board().cards[card.dataset.id]={x:card.offsetLeft,y:card.offsetTop}
+   if(!mode&&card)b.cards[card.dataset.id]={x:card.offsetLeft,y:card.offsetTop}
    if(line){strokes.push(s);undoInk.push({})}
    if(removed.length)undoInk.push({removed})
    if(undoInk.length>50)undoInk.shift()
-   persist()
+   store()
   }
  }
 }
+
+const contrasts=[{"ids": [7, 44, 49, 72, 80], "group": "列表", "groups": ["列表"], "title": "删东西：知道内容还是位置？", "scene": "每次都从 a = [8, 3, 8] 开始。", "hint": "内容放圆括号，位置放方括号。", "focus": true, "pairs": [{"point": 0, "syntax": "a.remove(8)", "why": "填要删的值。只删第一个 8，剩 [3, 8]。"}, {"point": 42, "syntax": "del a[2]", "why": "填位置编号。0 号是第一个，2 号是最后一个，删后剩 [8, 3]。"}]}, {"ids": [36, 74, 79], "group": "列表", "groups": ["列表"], "title": "加东西：排队还是插队？", "scene": "每次都从 a = ['甲', '丙'] 开始。", "hint": "排队只报名字，插队先报位置。", "focus": true, "pairs": [{"point": 3, "syntax": "a.append('乙')", "why": "只填新内容，加到末尾。结果是甲、丙、乙。"}, {"point": 2, "syntax": "a.insert(1, '乙')", "why": "先填位置，再填新内容。乙占 1 号，结果是甲、乙、丙。"}]}, {"ids": [23, 90, 93], "group": "列表", "groups": ["列表"], "title": "找编号、数次数、数总数", "scene": "a = [5, 3, 7, 3]，留意两个 3。", "hint": "问“在哪”找编号，问“几个”先看数谁。", "focus": true, "pairs": [{"point": 1, "syntax": "a.index(3)", "why": "填要找的值。第一个 3 在 1 号，得到 1。"}, {"point": 6, "syntax": "a.count(3)", "why": "填要数的值。3 出现两次，得到 2。"}, {"point": 31, "syntax": "len(a)", "why": "填整张列表。总共 4 项，得到 4。"}]}, {"ids": [53, 62], "group": "列表", "groups": ["列表"], "title": "排序还是倒过来？", "scene": "每次都从 a = [2, 5, 1] 开始。", "hint": "排大小看数值，倒顺序看站位。", "focus": false, "pairs": [{"point": 4, "syntax": "a.sort()", "why": "默认留空，从小到大，变成 [1, 2, 5]。"}, {"point": 5, "syntax": "a.reverse()", "why": "留空，原队伍掉头，变成 [1, 5, 2]。"}]}, {"ids": [2, 26, 90], "group": "列表", "groups": ["列表"], "title": "一排数字，哪种算法？", "scene": "a = [2, 5, 1]。这三个都把整排放进括号。", "hint": "最高分、总分、人数。总分除以人数就是平均分。", "focus": false, "pairs": [{"point": 7, "syntax": "max(a)", "why": "填一排可比较的数据。最大的是 5。"}, {"point": 29, "syntax": "sum(a)", "why": "填一排数字。2 + 5 + 1 得 8。"}, {"point": 31, "syntax": "len(a)", "why": "填要数的列表。三个数，得到 3。"}]}, {"ids": [21, 39, 54, 61, 80, 91, 95], "group": "列表", "groups": ["列表"], "title": "一个位置还是一段？", "scene": "a = [2, 5, 8, 9]。从左起编号为 0、1、2、3。", "hint": "单个用编号，一段用冒号。右边的编号不取。", "focus": false, "pairs": [{"point": 41, "syntax": "a[2]", "why": "填一个编号，取到数字 8。"}, {"point": 41, "syntax": "a[:2]", "why": "冒号前留空就是从头取。到 2 号前停，得到 [2, 5]。"}, {"point": 41, "syntax": "a[-2:]", "why": "从倒数第二个取到最后，得到 [8, 9]。"}]}, {"ids": [5, 30, 73], "group": "字符串", "groups": ["字符串"], "title": "找不到怎么办？", "scene": "s = 'banana'。找 'an' 都得到 1，换成 'z' 才能看出不同。", "hint": "怕找不到就用 find；index 也能找列表里的值。", "focus": true, "pairs": [{"point": 9, "syntax": "s.find('z')", "why": "填要找的文字。找不到，给数字 -1。"}, {"point": 1, "syntax": "s.index('z')", "why": "同样填要找的文字。找不到会报错，不能当作 -1 继续算。"}]}, {"ids": [6, 37, 91], "group": "字符串", "groups": ["字符串"], "title": "拆开还是连起来？", "scene": "把 '红,蓝' 想成一张长纸条。逗号是剪口，横线是胶水。", "hint": "拆时符号在括号里，拼时符号在点号前。", "focus": true, "pairs": [{"point": 11, "syntax": "a = '红,蓝'.split(',')", "why": "填在哪儿剪开。得到两段 ['红', '蓝']。"}, {"point": 10, "syntax": "'-'.join(a)", "why": "括号里填一组文字。每两段之间加横线，得到 '红-蓝'。"}]}, {"ids": [4, 9, 68, 92, 99], "group": "字符串", "groups": ["字符串"], "title": "大写、小写还是互换？", "scene": "s = 'PyTHon'。下面都不用填参数，原文不变。", "hint": "upper 全大，lower 全小，swap 两边换。", "focus": false, "pairs": [{"point": 12, "syntax": "s.upper()", "why": "留空。全部变大写：PYTHON。"}, {"point": 13, "syntax": "s.lower()", "why": "留空。全部变小写：python。"}, {"point": 15, "syntax": "s.swapcase()", "why": "留空。大小写互换：pYthON。"}, {"point": 14, "syntax": "s.capitalize()", "why": "留空。开头大写，其余小写：Python。"}]}, {"ids": [25, 58, 99], "group": "字符串", "groups": ["字符串"], "title": "问开头、问字母、数次数", "scene": "s = 'Py3Py'。先分清是要回答“是或否”，还是要报个数。", "hint": "前两个只答真假，count 才答次数。", "focus": false, "pairs": [{"point": 17, "syntax": "s.startswith('Py')", "why": "填需要核对的开头。大小写相同，得到 True（是）。"}, {"point": 18, "syntax": "s.isalpha()", "why": "留空。有数字 3，不全是字母，得到 False（否）。"}, {"point": 6, "syntax": "s.count('Py')", "why": "填要数的片段。出现两处，得到 2。"}]}, {"ids": [88, 99], "group": "字符串", "groups": ["字符串"], "title": "去两头空白还是换掉内容？", "scene": "s = ' A B '，两端和中间都有空格。", "hint": "strip 清两头，replace 找到就换。", "focus": false, "pairs": [{"point": 16, "syntax": "s.strip()", "why": "留空，去两头空白，得到 'A B'，中间仍有空格。"}, {"point": 19, "syntax": "s.replace(' ', '-')", "why": "先填旧文字，再填新文字。所有空格变横线，得到 '-A-B-'。"}]}, {"ids": [33], "group": "字符串", "groups": ["字符串"], "title": "多种字符，一次替换", "scene": "要把 a 换成 1、b 换成 2。先定规则，再处理原文。", "hint": "make 是做表，translate 是照表换。", "focus": false, "pairs": [{"point": 20, "syntax": "t = str.maketrans('ab', '12')", "why": "先填原字符，再填等长的新字符。相同位置配对。"}, {"point": 21, "syntax": "'abba'.translate(t)", "why": "填刚做好的规则表 t，得到 '1221'。"}]}, {"ids": [75, 78, 99], "group": "字符串", "groups": ["字符串"], "title": "句子填空还是改原文？", "scene": "一份通知要写“共 3 题”。先看有没有留好空位。", "hint": "有空位就填，已有内容就换。", "focus": false, "pairs": [{"point": 36, "syntax": "'共{}题'.format(3)", "why": "填要显示的值，3 会放进花括号的位置。"}, {"point": 19, "syntax": "'共2题'.replace('2', '3')", "why": "原文已有 2，先写旧文字 '2' 再写新文字 '3'。"}]}, {"ids": [14, 19, 86], "group": "字典", "groups": ["字典"], "title": "看栏目、看内容、看整对", "scene": "d = {'姓名':'李', '年龄':17}。冒号左边叫键，右边叫值。", "hint": "左键、右值、两边一起是整项。", "focus": true, "pairs": [{"point": 23, "syntax": "d.keys()", "why": "留空。只看左边：姓名、年龄。"}, {"point": 22, "syntax": "d.values()", "why": "留空。只看右边：李、17。"}, {"point": 59, "syntax": "d.items()", "why": "留空。一起取出：姓名配李、年龄配 17。"}]}, {"ids": [77, 79, 87], "group": "字典", "groups": ["字典"], "title": "只是查，还是要改？", "scene": "d = {'年龄':17}。现在还没有成绩这一栏。", "hint": "get 读，update 写。备用值不等于写入。", "focus": true, "pairs": [{"point": 24, "syntax": "d.get('成绩', 0)", "why": "先填栏目名，可再填查不到时给的值。这次得到 0，表没变。"}, {"point": 25, "syntax": "d.update({'成绩':90})", "why": "填要补进来的资料。新增成绩 90；同名栏目会改成新值。"}]}, {"ids": [1, 8], "group": "字典", "groups": ["字典"], "title": "两排资料怎样变成一张表？", "scene": "a = [1, 2]，b = ['甲', '乙']。想拿编号查名字。", "hint": "先把拉链拉上，再把成对资料装进字典。", "focus": false, "pairs": [{"point": 27, "syntax": "pairs = zip(a, b)", "why": "填两排数据。按位置配：1 配甲，2 配乙。"}, {"point": 26, "syntax": "d = dict(pairs)", "why": "填配好的资料。得到 {1:'甲', 2:'乙'}，用 d[2] 就能查到乙。"}]}, {"ids": [57, 59, 63, 90], "group": "字典", "groups": ["字典", "列表", "字符串"], "title": "同一个 len，究竟数什么？", "scene": "把要数的整体放在括号里，先看外面是什么符号。", "hint": "看文字有几个字符、列表有几项、字典有几栏。", "focus": false, "pairs": [{"point": 31, "syntax": "len('123')", "why": "引号里是 3 个字符，得到 3。"}, {"point": 31, "syntax": "len([123, 4])", "why": "方括号里是 2 项，得到 2。"}, {"point": 31, "syntax": "len({'年龄':17})", "why": "一对栏目和内容只算一项，得到 1。"}]}, {"ids": [15, 70, 81, 82, 83, 96, 97, 98], "group": "输入输出", "groups": ["输入输出"], "title": "输入的数字为什么不能算？", "scene": "假设键盘输入 12。先接收，再根据需要转换。", "hint": "input 先收文字；整数用 int，小数用 float。", "focus": true, "pairs": [{"point": 34, "syntax": "s = input('数量：')", "why": "可填给人看的提示语，也可留空。输入后 s 是文字 '12'。"}, {"point": 32, "syntax": "int(s) + 3", "why": "填整数形式的文字或数值。这里是 12 + 3，得到 15。"}, {"point": 33, "syntax": "float('12.5') + 3", "why": "填能读成数字的内容，允许小数，得到 15.5。"}]}, {"ids": [10, 12, 50, 94, 98], "group": "输入输出", "groups": ["输入输出"], "title": "算结果还是显示结果？", "scene": "看一眼 '2+3'。引号里的东西原本是一段文字。", "hint": "要显示用 print，普通计算直接写算式，不要执行陌生输入。", "focus": false, "pairs": [{"point": 35, "syntax": "print('2+3')", "why": "填要显示的内容。这里显示 2+3。留空的 print() 只换行。"}, {"point": 30, "syntax": "eval('2+3')", "why": "填写好的表达式文字。这里算出 5，不会自动打印。"}]}, {"ids": [24, 26, 29, 45, 55, 71, 89, 94, 98], "group": "范围与随机", "groups": ["范围与随机"], "title": "依次取还是抽一个？", "scene": "从 2 开始，每次加 3，走到 11 之前停。", "hint": "range 排号码，list 展开看，randrange 抽一个。", "focus": true, "pairs": [{"point": 28, "syntax": "r = range(2, 11, 3)", "why": "填起点、停止界线、步长。只填 3 时从 0 开始，取 0、1、2。"}, {"point": 8, "syntax": "list(r)", "why": "填可以逐个取出的数据，得到 [2, 5, 8]。"}, {"point": 38, "syntax": "random.randrange(2, 11, 3)", "why": "先 import random。填法同 range，只随机给 2、5、8 中的一个。"}]}, {"ids": [18, 56, 67], "group": "范围与随机", "groups": ["范围与随机"], "title": "抽整数还是带小数的数？", "scene": "先写 import random。把点号前的 random 当作工具箱。", "hint": "整数看 int，自定小数范围用 uniform，空括号抽 0 到 1 之间的数。", "focus": false, "pairs": [{"point": 37, "syntax": "random.randint(1, 6)", "why": "填最小和最大整数。像骰子，1 和 6 都能抽中。"}, {"point": 39, "syntax": "random.uniform(1, 6)", "why": "填两端的数。结果可以带小数，比如 3.5。"}, {"point": 40, "syntax": "random.random()", "why": "留空。给一个大于等于 0、小于 1 的数。"}]}]
+const families=[...new Set(contrasts.map(c=>c.group))]
+function examplesFor(p){
+ const group=contrasts.find(c=>(family<0||c.groups.includes(families[family]))&&c.pairs.some(r=>points[r.point]===p))
+ const pair=group?.pairs.find(r=>points[r.point]===p)
+ return pair?'<p class="syntax"><code>'+esc(pair.syntax)+'</code><br>'+esc(pair.why)+'</p>':''
+}
+const memoryKey=boardKey+':functions'
+const memory=JSON.parse(localStorage.getItem(memoryKey)||'null')||{
+ focus:contrasts.flatMap((c,i)=>c.focus?[i]:[]),pages:{}
+}
+let family=-1
+function familyButtons(on,handler,first){
+ return '<div class="btns familyTabs">'+[first,...families].map((name,i)=>btn(name,handler+'('+(i-1)+')','chip '+(on===i-1?'active':''))).join('')+'</div>'
+}
+function contrastBody(c){
+ return '<div class="contrastBody"><p>'+esc(c.scene)+'</p>'+c.pairs.map(r=>'<div><code>'+esc(r.syntax)+'</code><br>'+esc(r.why)+'</div>').join('')+'<strong>'+esc(c.hint)+'</strong></div>'
+}
+function focusButton(i){
+ const on=memory.focus.includes(i)
+ return '<button class="focusCard" aria-pressed="'+on+'" onclick="toggleFocus('+i+',this)">'+(on?'★ 已标记':'☆ 记重点')+'</button>'
+}
+function toggleFocus(i,el){
+ if(memory.focus.includes(i))memory.focus=memory.focus.filter(v=>v!==i)
+ else memory.focus.push(i)
+ saveMemory()
+ if($('#desk')&&memoryGroup===-1)memoryPage(-1)
+ else el.outerHTML=focusButton(i)
+}
+function saveMemory(){
+ try{localStorage.setItem(memoryKey,JSON.stringify(memory))}
+ catch{notice('本机空间不足，刚才的更改尚未保存。',true)}
+}
+function selectFamily(i){
+ family=i;$('#pointQuery').value='';pointIndex()
+}
+function pointIndex(query=''){
+ const term=query.trim().toLowerCase()
+ if(term)family=-1
+ const used=new Set()
+ const sections=families.map((name,j)=>{
+  if(family!==-1&&family!==j)return ''
+  const cards=contrasts.filter(c=>family<0?c.group===name:c.groups.includes(name))
+  const rows=[...new Set(cards.flatMap(c=>c.pairs.map(r=>points[r.point])))].filter(p=>{
+   if(used.has(p)||!callable(p))return false
+   if(term&&![name,p.name,p.use,p.desc].join(' ').toLowerCase().includes(term))return false
+   used.add(p);return true
+  })
+  if(!rows.length)return ''
+  const previews=cards.filter(c=>!term||c.pairs.some(r=>rows.includes(points[r.point])))
+  return '<section class="family"><h3>'+name+' <small>· '+rows.length+' 个用法</small></h3>'+
+   previews.map((c,k)=>{
+    const i=contrasts.indexOf(c)
+    const labels=[...new Set(c.pairs.map(r=>points[r.point].name))].join('  /  ')
+    return '<details class="vs" '+(!k&&family===j?'open':'')+'><summary>'+c.title+'<small>'+esc(labels)+'</small></summary>'+contrastBody(c)+'<div class="between">'+focusButton(i)+btn('白板看这组','memoryPage('+j+','+i+')','link')+'</div></details>'
+   }).join('')+'<div class="panel">'+pointRows(rows,-1)+'</div></section>'
+ }).join('')
+ const rest=family<0?points.filter(p=>!callable(p)&&[p.name,p.use,p.desc,topics[p.topic].name].join(' ').toLowerCase().includes(term)):[]
+ $('#pointList').innerHTML=familyButtons(family,'selectFamily','全部')+
+  (sections||rest.length?sections+(rest.length?'<h3>符号与基础概念</h3><div class="panel">'+pointRows(rest,-1)+'</div>':''):'<p class="empty">试试“删除”“取余”或 len。</p>')
+}
+let memoryGroup=-1
+function memoryPage(j=-1,jump){
+ nav(-2);memoryGroup=j
+ const ids=j===-1?memory.focus:contrasts.flatMap((c,i)=>c.groups.includes(families[j])?[i]:[])
+ const b=memory.pages[j]??={cards:{},ink:[],cols:Math.max(1,Math.min(3,Math.floor((innerWidth*.92-12)/333)))}
+ const exercises=[...new Set(ids.flatMap(i=>contrasts[i].ids))]
+ const html=ids.map(i=>{
+  const c=contrasts[i],n=Object.keys(b.cards).length
+  const pos=b.cards[i]??={x:12+n%b.cols*333,y:16+Math.floor(n/b.cols)*510}
+  return '<div class="note memo" data-id="'+i+'" style="left:'+pos.x+'px;top:'+pos.y+'px"><div class="grip">⠿ '+(j<0?c.group:families[j])+' · '+c.title+'</div>'+contrastBody(c)+'<div class="between">'+focusButton(i)+btn('练 '+c.ids.length+' 题','practiceCards(['+i+'])','link')+'</div></div>'
+ }).join('')
+ M.innerHTML='<div class="between">'+btn(icon(11)+'题目白板','boardPage()','back')+btn('查函数和例子','topicPage()','link')+'</div><h2>Python 函数白板</h2>'+
+  familyButtons(j,'memoryPage','★ 重点')+
+  (ids.length?'<div class="between jumpCard"><select aria-label="定位对比卡" onchange="goCard(this.value)">'+ids.map(i=>'<option value="'+i+'">'+contrasts[i].title+'</option>').join('')+'</select>'+btn('练整板 '+exercises.length+' 题','practiceCards(['+ids+'])','dark')+'</div>'+surface(html)+'<small>拖标题摆卡，选笔圈画。星标卡收进重点板，各板的笔迹单独保存。</small>':'<p class="empty">选上方分类，在想记住的卡片下点「记重点」。</p>')
+ saveMemory()
+ if(!ids.length)return
+ mountDesk(b,saveMemory)
+ if(jump!=null||j===-1)goCard(ids.includes(jump)?jump:ids[0])
+}
+function goCard(i){
+ const c=memory.pages[memoryGroup].cards[i]
+ $('.jumpCard select').value=i
+ $('#viewport').scrollTo(Math.max(0,c.x-12),Math.max(0,c.y-16))
+}
+function practiceCards(ids){
+ subset({title:ids.length===1?contrasts[ids[0]].title:'函数对比',memoryGroup,card:ids[0]},[...new Set(ids.flatMap(i=>contrasts[i].ids))])
+}
+
 
 S.size??=10
 S.picks??={}
