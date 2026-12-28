@@ -220,8 +220,19 @@ main:has(#mapBox){width:min(1600px,96%);padding:14px 0}
 .studyAtlas.tiny .conceptNode b:after{font-size:31px}
 }
 
+#cloud{background:#edf5f2;color:#246354;padding:8px 11px;border-radius:10px;font-size:14px;white-space:nowrap}
+#cloud.warn{background:#fff1de;color:#984617}
+#picker .syncPanel{padding-top:16px;line-height:1.6;text-align:left}
+.syncPanel p{margin:0 0 12px}
+.syncPanel hr{border:0;border-top:1px solid #e3e8ee;margin:18px 0}
+#picker .syncPanel input{font:16px monospace;border:1px solid #ccd5e1;border-radius:9px;margin:0 0 12px}
+#picker .syncPanel small{color:#626d80;margin:12px 0 0}
+#picker #secret input{margin-top:12px;font:clamp(13px,4.2vw,18px) Consolas,monospace;text-align:center;background:#f4f7fb;color:#213654}
+#picker .syncPanel .primary{display:block;width:100%;margin-bottom:6px}
+#pairMsg{color:#995027;margin-top:8px}
+@media(max-width:380px){header .search{font-size:0;gap:0;padding:8px}}
 </style>
-<header><div class="wrap"><button class="brand" onclick="home()"><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" fill="#f36932" rx="11"/><path fill="white" d="M6 10Q12 9 17 12V27Q12 24 6 25M19 12Q24 9 30 10V25Q24 24 19 27"/><path fill="#fbac4c" d="M23 8h4v11l-2-2-2 2"/></svg>温习册</button><nav></nav><button class="search" onclick="searchPage()"></button></div></header>
+<header><div class="wrap"><button class="brand" onclick="home()"><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" fill="#f36932" rx="11"/><path fill="white" d="M6 10Q12 9 17 12V27Q12 24 6 25M19 12Q24 9 30 10V25Q24 24 19 27"/><path fill="#fbac4c" d="M23 8h4v11l-2-2-2 2"/></svg>温习册</button><nav></nav><button id="cloud">同步</button><button class="search" onclick="searchPage()"></button></div></header>
 <main></main><dialog onclick="this.close()"><button>关闭 ×</button><img alt="放大查看"></dialog><dialog id="picker"></dialog><div id="message" role="status"></div>
 <template>
 <svg class="art" viewBox="0 0 450 260" fill="none" aria-hidden="true">
@@ -250,7 +261,7 @@ const names=['复习首页','错题本','收藏夹'],colors=['#4469d8:#e9efff','
 const btn=(label,fn,cls='plain')=>'<button class="'+cls+'" onclick="'+fn+'">'+label+'</button>'
 const load=()=>JSON.parse(localStorage.getItem('wenxice:1')||'{"r":{},"fav":{},"draft":{}}')
 let S=load(),tab=0,group=-1,type='',list=[],keyword=''
-const save=()=>localStorage.setItem('wenxice:1',JSON.stringify(S))
+const save=()=>{localStorage.setItem('wenxice:1',JSON.stringify(S));cloud.changed()}
 Q.forEach((q,i)=>q.id=i)
 const done=q=>S.r[q.id]!==undefined,wrong=q=>S.r[q.id]===false
 function nav(t){
@@ -267,7 +278,7 @@ function home(){
  M.innerHTML='<section class="hero">'+$('template').innerHTML+'<div class="eyebrow">'+icon(13,19)+'期末复习 · 5 门课程</div><h1>'+(d?'继续今天的复习':'开始今天的复习')+'</h1><p>已练习 <b>'+d+' / 242</b> 题　·　待复习错题 <b>'+w+'</b> 道</p><div class="btns">'+(S.last?btn('继续上次练习 '+icon(10),'resume()','dark'):'')+btn(icon(12)+'随机练 10 题','mix()',S.last?'plain':'dark')+'</div></section><div class="between heading"><h2>我的课程</h2><span class="muted">共 242 道题</span></div><div class="panel">'+courses.map((name,c)=>{
  let a=all(c),n=a.filter(done).length
  return btn(badge(c)+'<div><strong>'+name+'</strong><small>'+a.length+' 题　'+kinds(a).join(' · ')+'</small></div><div class="progress" style="--fg:'+colors[c].split(':')[0]+'"><div class="between"><span>练习进度</span><span>'+n+' / '+a.length+'</span></div>'+bar(n/a.length*100)+'</div><span class="go">'+'整卷练习'+icon(10,16)+'</span>','browse(0,'+c+')','course')
- }).join('')+'</div><footer>练习记录保存在当前浏览器中</footer>'
+ }).join('')+'</div><footer>练习记录保存在本机，点顶部同步可在手机上继续</footer>'
 }
 function mix(){
  let a=shuffled(Q)
@@ -483,7 +494,7 @@ let bi=S.boardIndex??0,tool=0,undoInk=[],positions=new Map()
 const board=()=>boards[bi],cardIds=()=>Object.keys(board().cards).map(Number)
 const popup=$('#picker')
 function persist(){
- try{localStorage.setItem(boardKey,JSON.stringify(boards))}
+ try{localStorage.setItem(boardKey,JSON.stringify(boards));cloud.changed()}
  catch{notice('空间不足，刚才的更改尚未保存，请先减少笔迹。',true);return false}
  return true
 }
@@ -701,7 +712,7 @@ function toggleFocus(i,el){
  el.outerHTML=focusButton(i);updateStars()
 }
 function saveMemory(){
- try{localStorage.setItem(memoryKey,JSON.stringify(memory))}
+ try{localStorage.setItem(memoryKey,JSON.stringify(memory));cloud.changed()}
  catch{notice('本机空间不足，刚才的更改尚未保存。',true)}
 }
 function selectFamily(i){
@@ -1348,6 +1359,175 @@ function exam(q){
 document.addEventListener('keydown',e=>{
  if(e.key==='/'&&!e.target.matches('input,textarea')&&!$('dialog[open]')&&!e.ctrlKey&&!e.metaKey){e.preventDefault();searchPage()}
 })
+const cloud=(()=>{
+ const url='https://wenxice-sync.suibian2077.workers.dev/v1',store=localStorage,keys=['wenxice:1',boardKey,memoryKey]
+ const linkKey='wenxice:1:link',backupKey='wenxice:1:backup',button=$('#cloud')
+ const read=()=>keys.map(k=>JSON.parse(store.getItem(k)))
+ const linked=()=>JSON.parse(store.getItem(linkKey))
+ let link=linked(),busy=false,timer,pending,status=''
+ const encoder=new TextEncoder(),alphabet='23456789ABCDEFGHJKLMNPQRSTUVWXYZ'
+ const random=n=>crypto.getRandomValues(new Uint8Array(n))
+ const format=code=>code.match(/.{4}/g).join('-')
+ function show(label){
+  status=label
+  button.textContent=label
+  button.classList.toggle('warn',['有更新','需确认','待同步','同步异常'].includes(label))
+  if($('#syncState'))$('#syncState').textContent=label
+ }
+ function rememberLink(value){
+  if(value)store.setItem(linkKey,JSON.stringify(value))
+  else store.removeItem(linkKey)
+  link=value
+ }
+ function changed(){
+  if(!link)return
+  if(!link.dirty)rememberLink({...link,dirty:true})
+  if(pending){show('需确认');return}
+  show('待同步');clearTimeout(timer);timer=setTimeout(()=>run(),700)
+ }
+ async function exchange(code,base,data){
+  const digest=async tag=>new Uint8Array(await crypto.subtle.digest('SHA-256',encoder.encode(tag+code)))
+  const id=Array.from(await digest('book:'),x=>x.toString(16).padStart(2,'0')).join('')
+  const key=await crypto.subtle.importKey('raw',await digest('key:'),'AES-GCM',false,['encrypt','decrypt'])
+  const headers={Authorization:'Bearer '+id,'X-Version':String(base)}
+  let body
+  if(data){
+   const iv=random(12)
+   const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,encoder.encode(JSON.stringify(data)))
+   body=new Uint8Array(12+encrypted.byteLength);body.set(iv);body.set(new Uint8Array(encrypted),12)
+  }
+  const control=new AbortController(),timeout=setTimeout(()=>control.abort(),15000)
+  try{
+   const r=await fetch(url,{method:data?'PUT':'GET',headers,body,signal:control.signal,cache:'no-store',credentials:'omit',redirect:'error'})
+   if(r.status===409)return exchange(code,0)
+   if(r.status===404)throw '未找到记录，请核对专属码。'
+   if(r.status===413)throw '记录超过同步上限（约 1.9 MB），仍保存在本机。'
+   const version=Number(r.headers.get('X-Version'))
+   if(!r.ok||!version)throw Error()
+   if(r.status===204)return {version}
+   const bytes=new Uint8Array(await r.arrayBuffer())
+   const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12))
+   const records=JSON.parse(new TextDecoder().decode(plain))
+   if(!Array.isArray(records)||records.length!==3)throw '无法读取这份记录，已保留本机内容。'
+   return {version,records}
+  }finally{clearTimeout(timeout)}
+ }
+ function write(records){
+  keys.forEach((k,i)=>records[i]==null?store.removeItem(k):store.setItem(k,JSON.stringify(records[i])))
+ }
+ function install(records,next,backup){
+  const old=read()
+  if(backup&&old.some(Boolean))store.setItem(backupKey,JSON.stringify(old))
+  try{write(records);rememberLink(next)}
+  catch(e){write([null,null,null]);write(old);throw e}
+  location.reload()
+ }
+ const count=records=>{
+  const [s,boards]=records
+  return '已练 '+Object.keys(s?.r||{}).length+' 题 · 收藏 '+Object.values(s?.fav||{}).filter(Boolean).length+' 题 · 白板 '+(boards?.length||1)+' 块'
+ }
+ function screen(html){
+  panel('跨设备同步','<div class="syncPanel">'+html+'<div id="pairMsg" role="status"></div></div>')
+ }
+ const action=(title,fn,primary=false)=>btn(title,'cloud.'+fn,primary?'primary':'link')
+ function menu(){
+  if(pending)return compare()
+  if(!link){
+   screen('<p>第一次用？在有复习记录的设备上生成专属码。</p>'+action('生成专属码',"run(1)",true)+
+    '<hr><strong>已有专属码</strong><p>在另一台设备输入同一个码，接着复习。</p>'+
+    '<input id="pairCode" aria-label="专属码" autocomplete="off" spellcheck="false" placeholder="粘贴或输入 24 位专属码">'+action('连接并同步','run(2)',true)+
+    '<small>仅同步加密后的练习记录、白板和重点。拿到码的人能查看和修改记录，请勿分享。</small>')
+  }else{
+   screen('<strong id="syncState">'+status+'</strong><p>进度、错题、收藏、白板和重点会自动同步。离线时先存本机。</p>'+
+    action('立即同步','run()',true)+action('查看专属码','reveal()')+
+    '<div id="secret"></div><hr>'+action('断开此设备','disconnect()'))
+  }
+  if(store.getItem(backupKey))$('.syncPanel').insertAdjacentHTML('beforeend',action('查看上次备份','restore()'))
+ }
+ function reveal(){
+  $('#secret').innerHTML='<input readonly aria-label="我的专属码" value="'+format(link.code)+'" onclick="this.select()">'+action('复制专属码','copy(this)')+'<small>请私下保存。另一台设备点「同步」，输入此码即可。任何持码人都能读写。</small>'
+ }
+ async function copy(el){
+  const field=$('#secret input');field.select()
+  try{await navigator.clipboard.writeText(field.value);el.textContent='已复制'}
+  catch{el.textContent=document.execCommand('copy')?'已复制':'请长按复制'}
+ }
+ function compare(){
+  screen('<p>两边的记录不同，请选一份继续。另一份会备份在本机，替换上次备份。</p><strong>本机</strong><p>'+count(read())+'</p><strong>云端</strong><p>'+count(pending.records)+'</p>'+
+   action('用云端记录','run(3)',true)+action('用本机记录','run(4)')+action('取消连接，保留本机','disconnect()'))
+ }
+ function disconnect(){
+  if(busy)return
+  screen('<p>断开后保留本机记录，其他设备不受影响。请先保存专属码。</p>'+action('确认断开','leave()',true)+action('返回','menu()'))
+ }
+ function leave(){
+  if(busy)return
+  rememberLink(null);pending=null;show('同步');popup.close()
+ }
+ function restore(){
+  screen('<p>备份：'+count(JSON.parse(store.getItem(backupKey)))+'</p><p>恢复会断开同步。当前记录与备份互换，云端不变。</p>'+action('恢复到本机','run(5)',true)+action('返回','menu()'))
+ }
+
+ // 0 自动检查，1 创建，2 接入，3 保留云端，4 保留本机，5 恢复备份
+ async function run(mode=0){
+  if(busy||(!mode&&(!link||pending)))return
+  busy=true
+  const msg=$('#pairMsg')
+  if(msg)msg.textContent='正在连接…'
+  try{
+   if(mode===5)return install(JSON.parse(store.getItem(backupKey)),null,true)
+   if(mode===3)return install(pending.records,{code:pending.code,version:pending.version},true)
+   let code=link?.code,base=link?.version||0,upload=link?.dirty
+   if(mode===1){
+    if(!read().some(Boolean))save()
+    code=Array.from(random(24),v=>alphabet[v%32]).join('');upload=true
+   }
+   if(mode===2){
+    code=$('#pairCode').value.toUpperCase().replace(/[\s-]/g,'')
+    if(code.length!==24||[...code].some(x=>!alphabet.includes(x)))throw '请填写完整的 24 位专属码。'
+   }
+   if(mode===4){
+    code=pending.code;base=pending.version;upload=true
+    store.setItem(backupKey,JSON.stringify(pending.records))
+   }
+   const local=read(),snapshot=JSON.stringify(local)
+   const remote=await exchange(code,base,upload?local:null)
+   const next={code,version:remote.version}
+   const edited=snapshot!==JSON.stringify(read())
+   if(remote.records&&JSON.stringify(remote.records)!==JSON.stringify(read())){
+    const conflict=edited||upload||mode===2&&local.some(Boolean)
+    if(!conflict&&(mode===2||$('.hero')&&(!popup.open||msg)))return install(remote.records,next,false)
+    pending={code,...remote}
+    show(conflict?'需确认':'有更新')
+    if(msg&&popup.open)compare()
+    return
+   }
+   pending=null
+   rememberLink({...next,dirty:edited})
+   if(edited)changed()
+   else show('已同步')
+   if(mode){menu();if(mode===1)reveal()}
+   else if(msg)msg.textContent='已是最新记录。'
+  }catch(e){
+   const error=e.name==='QuotaExceededError'?'本机空间不足，无法保存。':typeof e==='string'?e:'暂时连不上同步服务，请检查网络后重试。'
+   if(msg)msg.textContent=error
+   if(link)show(pending?'需确认':link.dirty?'待同步':'同步异常')
+  }finally{busy=false}
+ }
+ function check(){
+  if(!link||document.hidden)return
+  if(pending&&!link.dirty&&$('.hero')&&!popup.open)pending=null
+  run()
+ }
+ button.onclick=menu
+ show(link?'待同步':'同步')
+ addEventListener('online',check)
+ document.addEventListener('visibilitychange',check)
+ setInterval(check,45000)
+ setTimeout(check,0)
+ return {changed,run,menu,copy,reveal,disconnect,leave,restore}
+})()
+
 if(location.hash==='#python-map')examPage({map:true})
 else if(location.hash==='#python-review')examPage()
 else if(location.hash==='#function-map')memoryPage()
