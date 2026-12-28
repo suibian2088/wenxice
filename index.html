@@ -1364,7 +1364,7 @@ const cloud=(()=>{
  const linkKey='wenxice:1:link',backupKey='wenxice:1:backup',button=$('#cloud')
  const read=()=>keys.map(k=>JSON.parse(store.getItem(k)))
  const linked=()=>JSON.parse(store.getItem(linkKey))
- let link=linked(),busy=false,timer,pending,status=''
+ let link=linked(),busy=false,timer,pending,status='',lastError=''
  const encoder=new TextEncoder(),alphabet='23456789ABCDEFGHJKLMNPQRSTUVWXYZ'
  const random=n=>crypto.getRandomValues(new Uint8Array(n))
  const format=code=>code.match(/.{4}/g).join('-')
@@ -1403,7 +1403,8 @@ const cloud=(()=>{
    if(r.status===404)throw '未找到记录，请核对专属码。'
    if(r.status===413)throw '记录超过同步上限（约 1.9 MB），仍保存在本机。'
    const version=Number(r.headers.get('X-Version'))
-   if(!r.ok||!version)throw Error()
+   if(!r.ok)throw '同步服务返回 '+r.status+'，请稍后重试。'
+   if(!version)throw '没有收到同步版本号，请换网络或浏览器重试。'
    if(r.status===204)return {version}
    const bytes=new Uint8Array(await r.arrayBuffer())
    const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12))
@@ -1442,6 +1443,7 @@ const cloud=(()=>{
     action('立即同步','run()',true)+action('查看专属码','reveal()')+
     '<div id="secret"></div><hr>'+action('断开此设备','disconnect()'))
   }
+  if(link)$('#pairMsg').textContent=busy?'正在连接…':lastError
   if(store.getItem(backupKey))$('.syncPanel').insertAdjacentHTML('beforeend',action('查看上次备份','restore()'))
  }
  function reveal(){
@@ -1477,6 +1479,8 @@ const cloud=(()=>{
   try{
    if(mode===5)return install(JSON.parse(store.getItem(backupKey)),null,true)
    if(mode===3)return install(pending.records,{code:pending.code,version:pending.version},true)
+   if(!window.crypto?.subtle)throw '当前浏览器不支持安全加密，请用新版 Chrome 或 Edge 打开 HTTPS 网站。'
+   if(!navigator.onLine)throw '手机或电脑处于离线状态，请联网后重试。'
    let code=link?.code,base=link?.version||0,upload=link?.dirty
    if(mode===1){
     if(!read().some(Boolean))save()
@@ -1492,6 +1496,7 @@ const cloud=(()=>{
    }
    const local=read(),snapshot=JSON.stringify(local)
    const remote=await exchange(code,base,upload?local:null)
+   lastError=''
    const next={code,version:remote.version}
    const edited=snapshot!==JSON.stringify(read())
    if(remote.records&&JSON.stringify(remote.records)!==JSON.stringify(read())){
@@ -1507,10 +1512,14 @@ const cloud=(()=>{
    if(edited)changed()
    else show('已同步')
    if(mode){menu();if(mode===1)reveal()}
-   else if(msg)msg.textContent='已是最新记录。'
+   else if($('#pairMsg'))$('#pairMsg').textContent='已是最新记录。'
   }catch(e){
-   const error=e.name==='QuotaExceededError'?'本机空间不足，无法保存。':typeof e==='string'?e:'暂时连不上同步服务，请检查网络后重试。'
-   if(msg)msg.textContent=error
+   lastError=typeof e==='string'?e:e.name==='QuotaExceededError'?'本机空间不足，无法保存。':
+    e.name==='OperationError'?'记录解密失败，已保留本机内容。请核对专属码。':
+    e.name==='AbortError'?'连接超时，请切换 Wi-Fi 或移动数据后重试。':
+    e.name==='TypeError'?'浏览器无法连接同步入口，请切换 Wi-Fi 或移动数据后重试。':
+    '同步未完成（'+e.name+'），请保留本机记录。'
+   if($('#pairMsg'))$('#pairMsg').textContent=lastError
    if(link)show(pending?'需确认':link.dirty?'待同步':'同步异常')
   }finally{busy=false}
  }
