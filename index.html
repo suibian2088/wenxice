@@ -248,6 +248,120 @@ main:has(#mapBox){width:min(1600px,96%);padding:14px 0}
 .lessonOptions{display:flex;gap:16px;flex-wrap:wrap}
 @media(max-width:500px){.lessonInner{padding:0 12px 10px}.lessonGroup>summary{padding:12px 9px;font-size:15px}.lessonInner>pre{font-size:13px;padding:10px}}
 
+.pcStart,.pcRead,.pcPath{background:#fff;border:1px solid #dee6ec;border-radius:17px}
+.pcStart{padding:16px 18px;margin:18px 0;background:linear-gradient(112deg,#e6f6f0,#f2f8fc);border-color:#d5e9e5}
+.pcLine,.pcHead,.pcLinkRow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pcLine{margin-bottom:13px;color:#4b6667;font-size:14px}
+.pcMap{font-size:15px;font-weight:600;color:#096d60;text-align:left;flex-wrap:wrap}
+.pcMap span{font-size:19px;font-weight:750;color:#1b3941;margin-right:8px}
+.pcCards{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.pcCard{padding:13px;border:1px solid #d6e5e5;background:white;border-radius:12px;justify-content:flex-start;font-size:16px;font-weight:600;text-align:left;gap:12px}
+.pcCard b,.pcPath b,.pcSteps button{background:#e4f4ef;color:#107566;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;font:600 15px Consolas,monospace;flex-shrink:0}
+.pcCard small,.pcExplain small{display:block;color:#526678;font-size:14px;font-weight:400;margin-top:4px}
+.pcCard:hover,.pcBtn:hover,.pcSteps button:hover{border-color:#12836d;background:#effaf6}
+.pcRoute{display:grid;grid-template-columns:255px minmax(0,1fr);align-items:start;gap:22px}
+.pcPath,.pcRead{padding:18px}
+.pcPath button{width:100%;display:flex;justify-content:flex-start;gap:13px;padding:8px;border-radius:11px;font-size:16px;position:relative}
+.pcPath button:not(:last-child):after{content:"";position:absolute;left:24px;top:42px;height:16px;width:2px;background:#a5d4c7}
+.pcPath button.here{color:#10695d;background:#e9f6f1;font-weight:bold}
+.pcPath .here b,#pcLab .pcCurrent,.pcPath button:hover b{background:#116f61;color:white}
+.pcRead{padding:26px;font-size:17px;line-height:1.8}
+.pcRead small,#pcLab small{color:#456276;font-size:14px}
+.pcRead h2{margin:6px 0 12px;font-size:24px}
+.pcCompare{margin:14px 0 21px;text-align:left;font-size:16px;color:#354759;line-height:1.8}
+.pcCompare>div{border-top:1px solid #dfe8eb;padding:10px 0;display:grid;grid-template-columns: minmax(145px,31%) 1fr;gap:12px}
+.pcCompare b{color:#106d60}
+.pcLinks{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap}
+.pcExplain details{display:block;margin:10px 0 0;font-size:15px;color:#394e64}
+.pcExplain details summary{font-weight:600;margin:0}
+.pcExplain p{margin:8px 0 10px;line-height:1.8}
+.pcExplain .pcCompare>div{display:block}
+.pcExplain .pcCompare b{display:block}
+.pcRecall,.pcWhy{background:#e9f6f0;padding:12px 15px;border-radius:12px;color:#15584e}
+.pcRecall p{margin:4px 0}
+.pcBtn,.pcGo,.pcStop,#pcLab button{position:static;border-radius:10px;padding:9px 14px;font-size:15px;line-height:1.45;font-weight:600;color:#25435d;background:white;border:1px solid #cfdde5}
+#pcLab .pcGo,.pcGo{color:white;background:#087864;border-color:#087864}
+#pcLab .pcStop{background:#fff1ee;color:#a33223;border-color:#f3c7bf}
+#pcLab button:disabled{opacity:.48;cursor:default}
+#pcLab{width:min(1000px,96vw);height:min(860px,94dvh);border-radius:19px;color:#1a3147;overflow:hidden;background:#fff;margin:auto}
+#pcLab[open]{display:flex;flex-direction:column}
+body:has(#pcLab[open]){overflow:hidden}
+.pcHead{padding:18px 26px 12px}
+.pcHead h2{margin:2px 0;font-size:23px;line-height:1.4}
+#pcLab .pcHead small{font:600 14px Consolas,monospace;color:#0f7363;letter-spacing:.4px}
+.pcTabs{display:flex;background:#fff;padding:0 22px;gap:15px}
+#pcLab .pcTabs button{border:0;border-radius:0;border-bottom:3px solid transparent;color:#586b7a;padding:12px}
+#pcLab .pcTabs button[aria-pressed=true]{color:#087461;border-color:#087461}
+.pcPanel{background:#f4f7f9;overflow:auto;overscroll-behavior:contain;flex:1;padding:20px 26px 34px;font-size:16px;line-height:1.75;border-top:1px solid #dde5eb;overflow-wrap:anywhere}
+.pcPanel h3{font-size:20px;line-height:1.45;margin:16px 0 6px}
+.pcPanel p{margin:8px 0 15px}
+.pcPanel details{display:block;margin:15px 0;padding:12px 16px;color:#32485f;background:white;border-radius:12px;font-size:16px;line-height:1.7}
+.pcPanel summary{margin:0;font-weight:600}
+.pcOriginal p{white-space:pre-wrap}
+.pcPanel .pcOriginal:first-child{margin-top:0}
+.pcIO{background:white;border-radius:12px;padding:8px 14px}
+.pcOriginal .pcIO{padding:0}
+.pcIO>div{display:grid;grid-template-columns:42px 1fr;border-top:1px solid #e6edf0;padding:8px 0}
+.pcIO b{color:#126c60}
+.pcIO>div:first-child{border-top:0}
+.pcSteps{display:flex;gap:9px;margin-bottom:16px}
+#pcLab .pcSteps button{padding:0;border-radius:50%;font-size:15px}
+.pcLesson,.pcSim{display:grid;grid-template-columns:minmax(0,39%) minmax(0,1fr);gap:23px;align-items:start}
+.pcLesson h3,.pcLive h3{margin-top:4px}
+.pcWhy{font-size:15px}
+.pcWhy b{display:block;margin-bottom:3px}
+.pcRung{background:white;border:1px solid #dbe5ec;border-radius:13px;overflow:hidden;margin:10px 0 14px;padding:8px 0 0}
+.pcRung:first-child{margin-top:0}
+.pcRung svg{display:block;margin:auto;width:98%;background-image:radial-gradient(#99b7c438 1px,transparent 1px);background-size:14px 14px}
+.pcRung text{font-family:Consolas,"Microsoft YaHei",sans-serif;font-weight:600}
+.pcRung figcaption{font-size:15px;line-height:1.65;padding:9px 14px;background:#f9fbfc;color:#365265;border-top:1px solid #e4edf1}
+.pcLinkRow{justify-content:flex-start;margin:16px 0}
+.pcTip{font-size:15px;color:#525c69;background:#fff3df;padding:12px 14px;border-radius:10px}
+#pcLab .pcPhoto{display:block;width:auto;max-width:100%;margin:12px auto;cursor:zoom-in}
+.pcConsole{position:sticky;top:0}
+.pcDisplay{background:#122d3d;color:#e7fdf8;border-radius:16px;padding:17px 16px}
+#pcState{font-weight:600;font-variant-numeric:tabular-nums}
+.pcLamps{display:flex;text-align:center;justify-content:space-around;margin:18px 0 8px;font-size:15px;gap:10px}
+.pcLamps i{display:grid;place-items:center;margin:0 auto 7px;height:46px;width:46px;border-radius:50%;color:#abc1cb;background:#213d4c;border:3px solid #65808f;font-style:normal}
+.pcLamps .lit i{color:#48320b;background:#ffe194;border-color:#ffbe45;box-shadow:0 0 24px #f6ca514d;font-weight:bold}
+#pcLab .pcLamps small{color:#afc7d3;display:block;font:14px Consolas,monospace}
+#pcMeter>div{height:5px;background:#415868;margin-top:16px;border-radius:3px;overflow:hidden}
+#pcMeter>div>div{background:#53e2b5;height:100%}
+.pcInputs{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+#pcLab .pcInputs button{flex:auto;padding:9px 8px}
+#pcLab .pcTime button{font-size:14px;padding:8px 6px}
+#pcFeedback{margin-top:13px;color:#135e52;min-height:52px}
+@media(max-width:850px){
+.pcCards{grid-template-columns:repeat(2,minmax(0,1fr))}.pcRoute,.pcLesson,.pcSim{grid-template-columns:1fr;gap:12px}
+.pcPath{display:grid;grid-template-columns:1fr 1fr;padding:8px}
+.pcPath button:not(:last-child):after{display:none}
+.pcPath button{font-size:14px;gap:6px;padding:6px 3px}.pcPath b{height:25px;width:25px}
+.pcConsole{position:static}.pcRead{padding:16px;font-size:16px}.pcRead h2{font-size:21px}
+.pcCompare>div{display:block}.pcCompare b{display:block}
+.pcLine>span{display:none}.pcCard{font-size:15px;padding:9px 6px;gap:6px}
+.pcCard b{width:auto;height:auto;background:none;font-size:14px}.pcCard{font-size:14px}
+.pcCard small{font-size:13px;margin-top:0}
+.pcMap{font-size:14px;gap:4px}.pcMap span{font-size:16px}
+.pcStart{padding:12px 10px;margin:12px 0}.pcCards{gap:7px}
+#pcLab{max-width:none;max-height:none;width:100%;height:100dvh;border-radius:0}
+.pcPanel{padding:14px 12px 38px}.pcHead{padding:13px 14px 6px}.pcHead h2{font-size:20px}.pcTabs{padding:0 10px;justify-content:space-between;gap:0}
+#pcLab .pcTabs button{padding:10px 5px;font-size:15px}
+.pcSteps{margin-bottom:9px}.pcLesson{display:flex;flex-direction:column;gap:2px}.pcLesson>div{width:100%}
+.pcLinkRow{margin:10px 0 12px}.pcRung figcaption{padding:8px 11px}.pcIO{font-size:15px}
+.pcPanel h3{font-size:19px}
+}
+@media(max-width:369px){.pcCard b{display:none}.pcCard{justify-content:center}.pcCard small{font-size:12px}.pcSteps{gap:5px}#pcLab .pcTabs button{font-size:14px}}
+@media(max-height:660px){.pcConsole{position:static}}
+.pcJump{margin:12px 0 18px}
+.pcJump>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:6px}
+#pcLab .pcJump button{display:block;padding:6px 1px;font-size:13px;font-weight:400}
+.pcJump b{display:block;font-size:15px}
+#pcLab .pcJump .now{background:#d9f4e9;color:#075d50;border-color:#50af93}
+.pcExplain.why{display:block;margin:12px 0;font-size:16px}
+#pcLab .pcSteps button{width:38px;height:38px}
+@media(max-width:355px){#pcLab .pcSteps button{width:34px;height:34px}.pcJump>div{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:851px) and (max-height:800px){.pcConsole{position:static}}
+
 #cloud{background:#edf5f2;color:#246354;padding:8px 11px;border-radius:10px;font-size:14px;white-space:nowrap}
 #cloud.warn{background:#fff1de;color:#984617}
 #picker .syncPanel{padding-top:16px;line-height:1.6;text-align:left}
@@ -320,7 +434,7 @@ function browse(t,c=-1,k='',random=false){
  if(t===1)base.sort(notebookOrder)
  list=base.filter(q=>t===0?(!k||q.k===k):(c<0||q.c===c))
  let filters=t?[-1,...new Set(base.map(q=>q.c))].map(i=>btn(i<0?'全部课程':courses[i],'browse('+t+','+i+',undefined,!!orders)','chip '+(i===c?'active':''))):['',...kinds(base)].map(x=>btn(x||'全部题型',"browse(0,"+c+",'"+x+"',!!orders)",'chip '+(x===k?'active':'')))
- M.innerHTML=back()+'<div class="row heading">'+(t?'':badge(c))+'<h2>'+(t?names[t]:courses[c])+'</h2>'+(t===0&&c===0?btn('高频考点 '+icon(10,14),'examPage()','chip active'):t===1&&list.length?btn('放到白板','importWrong()','chip'):'')+'</div><div class="btns">'+filters.join('')+'</div>'+rows(random);sync()
+ M.innerHTML=back()+'<div class="row heading">'+(t?'':badge(c))+'<h2>'+(t?names[t]:courses[c])+'</h2>'+(t===0&&c===0?btn('高频考点 '+icon(10,14),'examPage()','chip active'):t===1&&list.length?btn('放到白板','importWrong()','chip'):'')+'</div>'+(t===0&&c===1&&(!k||k==='编程')?plc.entry():'')+'<div class="btns">'+filters.join('')+'</div>'+rows(random);sync()
  if(t===1&&list.length)$('#work').insertAdjacentHTML('beforebegin',notebookIntro())
  if(random&&list.length)remember(batch[0].id)
 }
@@ -381,6 +495,7 @@ function optionsGuide(q,sequence=order(q)){
  }).join('')+(source?'<a target="_blank" rel="noopener" href="'+source[1]+'">'+source[0]+'</a>':'')+'</section>'
 }
 function guide(q,open,source){
+ if(q.c===1)return plc.guideFor(q,open,source)
  if(q.c===4)return hall(q)
  if(q.c===0){
   const [title,...steps]=lessons.walk[q.id]
@@ -514,7 +629,7 @@ function subset(meta,ids,restoring=false){
   meta.boardIndex=bi
  }
  nav(-3);lessonSet=meta;group=-1;type='';list=ids.map(id=>Q[id])
- M.innerHTML=(meta.exam?btn(icon(11)+'返回全卷考点','examPage(lessonSet.exam)','back'):meta.memoryGroup!=null?btn(icon(11)+'返回函数白板','memoryPage(lessonSet.memoryGroup,lessonSet.card)','back'):meta.topic!=null?btn(icon(11)+'返回考点讲解','topicPage(lessonSet.topic,lessonSet.point,lessonSet.query,lessonSet.family)','back'):btn(icon(11)+'返回白板','boardPage('+meta.boardIndex+')','back'))+
+ M.innerHTML=(meta.plc!=null?btn(icon(11)+'返回 PLC 知识地图','plc.map(lessonSet.plc)','back'):meta.exam?btn(icon(11)+'返回全卷考点','examPage(lessonSet.exam)','back'):meta.memoryGroup!=null?btn(icon(11)+'返回函数白板','memoryPage(lessonSet.memoryGroup,lessonSet.card)','back'):meta.topic!=null?btn(icon(11)+'返回考点讲解','topicPage(lessonSet.topic,lessonSet.point,lessonSet.query,lessonSet.family)','back'):btn(icon(11)+'返回白板','boardPage('+meta.boardIndex+')','back'))+
  '<h2 class="heading">'+esc(meta.title)+' · '+list.length+' 题</h2>'+rows()
  sync();if(!restoring)remember(list[0].id)
 }
@@ -1202,6 +1317,357 @@ function notebookIntro(){
  (groups.length?'<details class="lessonBook"><summary>Python 原题串讲 · 零基础 · '+groups.length+' 组</summary>'+groups.map(lessonGroup).join('')+'</details>':'')+'</div>'
 }
 
+const plc=(()=>{
+const notes={"100": ["谁一直在值班？", "想象一扇自动门。只在开机时看一次传感器，后来有人靠近，门就没反应。", "所以要找“开机后反复执行”的入口。OB 叫组织块，是控制器按时机启动的一段程序。默认循环入口是 OB1，OB100 负责启动阶段。"], "101": ["找出不支持的那种写法", "把“按按钮就亮灯”写给机器，可以画图，也可以写成文字。题目中的“不”决定了要排除能用的三种。", "LAD 像接线图；FBD 把小方框接起来；SCL 像写语句。剩下的 IL 是指令表，本题这款 PLC 不用它。"], "102": ["同一套动作，怎样分别记进度？", "两台包装机用同一份程序，一台做到第 8 件，另一台才到第 2 件。共用一个数字就会记混。", "FB（功能块）像一份可复用的表格模板。每台机器各用一份填写好的表，称为实例，它的记录放在对应的背景数据区。FC（函数）没有自带的这本账。"], "103": ["是等闹钟，还是等门铃？", "控制器平时按顺序做事。中断是发生指定事情时，先去处理另一段任务，然后回来。", "硬件指实际设备。比如已设置好的传感器信号从 0 变成 1，硬件中断就能提出请求。触发原因是外面发生了事，不是时间到了。"], "104": ["松开启动按钮，灯为什么不灭？", "按钮按下是 1，松开是 0。普通线圈如果只跟着按钮，松手这一轮也会变回 0。", "SET 是“置位”：触发时把目标写成 1，之后条件消失也不主动清掉。要关灯再用复位。编程第 1 题还会教另一种记住状态的办法：并联自己的触点。"], "105": ["重新通电，机器从哪种状态开始？", "STOP 是停止执行用户程序，RUN 是运行。启动设置像开机选项，不是问按钮怎么接。", "按本题的三种设置，重新上电可留在 STOP、暖启动进入 RUN，或暖启动回到断电前的运行模式。对照选项，带“冷启动”的不在这组里。"], "106": ["两个尖括号一起读", "单个 \u003c 问“小于吗”，单个 > 问“大于吗”。放在一起的 \u003c> 是一个符号。", "拿两个数试：3 和 5 不相同，3 \u003c> 5 成立；3 和 3 相同，3 \u003c> 3 不成立。所以它问的是“不相等吗”。"], "107": ["温度怎么变成电脑能算的数？", "温度计从 20 ℃ 变到 21 ℃，中间还有很多读数。传感器可以用连续变化的电压或电流表示它。", "AI 在这里是模拟量输入。A 是模拟信号，D 是数字。斜线两边按转换方向读，A/D 就是把送来的模拟信号变成数字。"], "108": ["接按钮的接口不够，添什么？", "模块是可以装到控制器旁边的一块部件。按用途选：缺接线点，还是缺电源？", "按钮把信号送进来，灯接收信号。扩充这些输入和输出用信号模块 SM。SB 是信号板，PM 负责供电。"], "109": ["草稿纸能当存折吗？", "变量就是给数据留一个有名字的位置。TEMP 表示临时位置，用来放这一回计算的中间结果。题目要找错误说法。", "计算结束就不能指望下次还记得，更不能靠它断电保存。原题说的“清零”只宜当作不保留来记；实际使用先写再读。"], "110": ["把新到的零件加进库存", "先把题目改成小学算术：箱里有 8 件，又放进 3 件，要求 8 + 3。", "ADD 就是加，结果为 11。其余三个用同一组数对比：SUB 做减法，MUL 做乘法，DIV 做除法。"], "111": ["哪种情况下会跳过后面的程序？", "程序通常一行接一行走。跳转是直接走到标好的另一处。先把前面那串条件算成“是”或“否”。", "JMPN 里的 N 提醒你看“否”。若前面问 3 > 5，答案是否，就跳；改成 3 \u003c 5，答案是，就接着往下做。"], "112": ["写一次，另一个项目也想用", "把一段电机控制程序收进资料夹，以后直接取用。这个资料夹就叫库。", "项目库放在当前项目里。题目如果强调多个项目共用，就像需要一个独立于作业本的公共资料夹，选全局库。"], "113": ["这些设备通过什么网络交谈？", "控制器与远处的输入输出设备要按同一套规则交换信息，这套约定叫通信协议。", "PROFINET 是基于以太网的工业通信。别把“能传数据”都看成同一类；RS232、RS485 说的是串行接口标准。"], "114": ["红灯亮了，能判断到哪一步？", "CPU 是执行程序的核心。ERROR 这个词就是错误。题目只让你选大类，不是精确定位坏了哪个零件。", "按选项选故障。不能仅凭“红灯”就断定是下载、某根线断了或某块板坏了；常亮、闪烁和其他灯组合要按型号查。"], "115": ["每隔多久做一次？", "循环中断像定好间隔的闹钟。普通主循环是这一轮做完就做下一轮，两轮未必一样长。", "如果间隔设为 100 毫秒，1 秒有 1000 毫秒，计划触发 1000 ÷ 100 = 10 次。找“固定时间间隔”。"], "116": ["把进度条换成温度", "比例 0 表示起点，1 表示终点，0.25 表示走了四分之一。带 ℃ 等实际单位的读数叫工程量。", "SCALE_X 把比例放到指定范围。若下限 20、上限 100，就先求跨度 80，再算 20 + 80 × 0.25 = 40 ℃。下限不是零时记得加回来。"], "117": ["能做平方和指令能接收是两回事", "平方是自己乘自己，2.5 × 2.5 = 6.25。数据类型则是控制器读这个数时采用的格式。", "题目问 SQR 接受的输入格式。四个选项里选 REAL，也就是可以表示小数的实数类型。不是说整数在数学上不能平方。"], "118": ["一个字有多少个开关？", "用一个小开关表示 0 或 1，这就叫一位。把 8 个排成一组，叫一个字节 BYTE。", "WORD 是两个字节，所以 2 × 8 = 16 位。再翻一倍是双字 DWORD，才有 32 位。"], "119": ["限时是催快，还是报警？", "控制器必须反复看按钮。如果某一轮程序一直出不来，后面的输入就不能按期处理。", "设置最大循环时间像给一轮工作设一只超时闹钟。超时可触发错误处理，和把计算速度调快是两回事。"], "120": ["超时该找哪个组织块？", "把 OB 理解成接到指定通知才开始做的工作。先找通知的原因，再找编号。", "程序这一轮跑得太久，报的是时间错误，对应 OB80；模块自己报告诊断事件，找 OB82。把这两个编号成对记。"], "121": ["梯形图先从哪里读？", "左右两条竖线叫母线。中间横排是条件和结果。比如左边是按钮，右边是灯。", "从左向右问“条件通不通”，通到右边普通线圈就写 1。再从上到下看下一行。这是程序的逻辑顺序，不是现场接电的方向。"], "122": ["按钮和灯，谁先谁后？", "按一下按钮，先知道按钮的状态，才能决定要不要亮灯。决定以后，才把命令送出去。", "题库按“读 → 算 → 写”描述一轮工作：输入采样、程序执行、输出刷新。把这三句背好，还能回答填空第 2 题和简答第 1 题。"], "123": ["最右边的数字去哪里？", "让四个位置排成 1001。向右挪一格，最右边的 1 会被挤出去。", "普通右移丢掉它、左边补 0，示意为 0100；循环右移把它绕回最左边，变成 1100。ROR 最后的 R 提醒你向右。"], "124": ["停电后还要记得产量", "变量是存一个值的位置。比如已装好 37 箱，重启后想从 37 接着数。", "Retain 叫保持。把需要记住的变量放在支持并已设置保持的位置，正常断电重启后还能取回。它不是给全部数据自动上保险。"], "125": ["反的是哪个结果？", "假设前面问“按钮按下，而且门已关好”。两个条件合在一起只会算出一个是或否，叫逻辑运算结果，简称 RLO。", "NOT 对这个结果取反：1 变 0，0 变 1。程序把答案反过来，并没有把现场按钮弹起来。"], "126": ["不是整个 M 区都能记住", "M 是存中间状态的内部记事区，不是接按钮的 I，也不是接灯的 Q。题目特意加了“保持型”。", "比如保持区里存了 8，正常断电重启还能读到 8。删去“保持型”三个字就不能这样一概而论。"], "127": ["输入、输出、内部记号怎么区分？", "先认题目说的是西门子。按钮信号进来用 I，命令送出去用 Q，程序内部打个记号用 M。", "把选项挨个放进这三类。X 常见于其他系列 PLC 的输入编号，不是这道 S7-1200 题要找的存储区标识。"], "128": ["门铃与闹钟有什么区别？", "循环中断看时间，好比闹钟每隔一分钟响一次。硬件中断看指定事件，好比有人按门铃才响。", "问的是“因为什么触发”，不是“谁永远先执行”。外部事件发生时发出请求，先后还要看设置的优先级。"], "129": ["谁给设备供电？", "控制器要做两件不同的事：先有电才能工作，工作时还要接收按钮等信号。", "PM 里的 P 可联想 Power（电源），它负责供电。SM 才负责扩展信号通道。别把给设备供电和测量电流混为一谈。"], "130": ["分清设备和写程序的工具", "按一下按钮，控制灯亮。负责读按钮、按规则判断、命令灯亮的这台设备就是 PLC。", "第一个空填设备名称“可编程逻辑控制器”。第二个空问在电脑上用什么给它写规则，课程用博途（TIA Portal）中的 STEP 7。"], "131": ["把三个空当成三个动作", "用一盏自动灯想：先看开关，再判断灯该不该亮，最后把亮灯命令送出去。", "把白话换成考试词：看开关叫输入采样；做判断叫程序执行；发命令叫输出刷新。课本把反复做的这一轮叫扫描周期。"], "132": ["字母相当于门牌上的楼号", "站在控制器的角度看：按钮把消息送进来，灯等着接收发出去的命令。", "输入写 I，输出写 Q。I0.1 读作输入区第 0 个字节的 1 号位，Q0.0 是输出区第 0 个字节的 0 号位。点号不是小数点。"], "133": ["关了还转，和按一下只转一会儿", "定时器相当于程序里的秒表。先看从什么时候开始算时间。", "关掉开关后风扇再转 5 秒，叫断开延时 TOF；按一下门铃响固定 5 秒，叫脉冲 TP。反过来，按住够 5 秒才响，是 TON。"], "134": ["被挤出去的 1 回不回来？", "纸上画四格写 1001。向左移一格，原来最左边的 1 出界，最右边空了一格。", "最右补 0，得到 0010，填左移指令（SHL）。如果把出界的 1 填回右侧，就成了循环左移 0011。"], "135": ["进门加一，出门减一", "计数器用来记发生了几次。CT 表示计数，U 想成向上，D 想成向下。", "只数进入的人：CTU；从剩余名额中每次扣一个：CTD；既记录进入又记录离开：CTUD。按题目顺序填，不要把 U 和 D 颠倒。"], "136": ["模块自己报告故障", "硬件是实际装着的设备。诊断就是检查哪里有问题。比如一个支持诊断的模块发现线路异常。", "模块报告诊断事件时可以调用 OB82，填“硬件诊断”。外部信号变化和模块报告故障不是同一件事。"], "137": ["一次增加与按住不放", "INC 让当前值多 1；DEC 让当前值少 1。分别拿 6 试，前者到 7，后者到 5。", "这里“一次”指执行一次。如果按钮按住时连续执行了三轮 INC，6 会到 9。要一次按压只算一次，要检测刚按下的瞬间。"], "138": ["用完就不用的草稿区", "程序中的一段工作叫一个块。块被叫来工作时，有些中间数只在这一次有用。", "这样的局部临时变量放 TEMP。原题的“自动清零”是简化说法，答题认“临时”，编程不要假定上次的值还在或初值总是零。"], "139": ["同样大的盒子能装什么？", "32 位就是 32 个能放 0 或 1 的位置。题目先要两种整数，再要一种能表示小数的数。", "DINT 可以存负整数；UDINT 的 U 表示无符号，只放非负整数；REAL 可以放 2.5 这样的小数。三种都用 32 位，读法不同。"], "140": ["改照片，不等于动按钮", "输入映像就像控制器拍下的按钮照片。改照片上的状态，不会改变实际按钮的位置。", "题库答案为错，但西门子手册允许读写普通输入映像 I；直接访问 I:P 才是只读。下一次采样还可能覆盖改动。本站留给你核对，不自动判错。"], "141": ["没等够时间就松手", "TON 是接通延时。IN 是让秒表开始走的条件，ET 是已经走了多久。", "设成 3 秒，按 2 秒松开，IN 回到 0，ET 随即回到 0。下一次要重新等满 3 秒，所以这句话成立。"], "142": ["账本里的数字能改吗？", "DB 叫数据块，是程序用来放资料的账本。正在运行并不等于把账本锁住。", "例如原来做了 8 件，完成下一件时程序把可写的计数更新为 9。能修改的是数据，不是在运行中随意重建整本账。"], "143": ["不同类型能否直接比？", "先看存放格式。屏幕上的文字“12”和数字 12 看起来一样，机器读它们的规则不同。", "题库按“先匹配类型”判错。题干过于笼统：有的指令和语言允许特定类型转换。解题别把它理解成所有不同类型永远不能比。"], "144": ["主循环是不是只做一次？", "OB 是系统安排执行的一段程序。OB1 可以看成值班员每天重复的检查表。", "如果只做一轮，稍后按按钮就没有回应。正常运行时反复执行 OB1，和只在启动时工作的 OB100 不同。"], "145": ["线圈前面有没有判断？", "左母线是逻辑的起点；线圈在右侧把判断结果写进一个位置。普通启停题先画允许条件，再画输出。", "本题按题库判错。理解时要把“没有条件就一直成立”和“某个编辑器允许怎样画”分开，不要把这张程序图当作接线图。"], "146": ["断电后是保留，还是重新生成？", "先区分记住产量和报告当前状态。前者要保存原数字，后者可能在开机时由系统重新产生。", "原题没限定具体区域，题库给错。别反推成“所有系统数据都保留”。判断实际行为要看区域、保持设置和启动初始化。"], "147": ["计时到了，哪条路通？", "图上的常开触点检查某一位是不是 1，常闭触点检查它是不是 0。两者看的是同一位，却作相反判断。", "按 TON 举例，到时输出 Q 由 0 变 1，常开通过、常闭不通过。原题按此判对。TOF 的延时结束反而会关断，要看是哪种定时器。"], "148": ["1 毫秒有多短？", "1 秒有 1000 毫秒。循环中断按设好的时间间隔发起任务，不是等待一次按钮按下。", "题库按支持 1 毫秒判对。间隔为 1 毫秒相当于一秒计划触发 1000 次，不代表所有任务都能在 1 毫秒内完成；实际范围要看 CPU。"], "149": ["固定节拍能干什么？", "方波就是在 0 和 1 之间周期性切换。灯跟着这个位，1 亮、0 灭。", "题库说的替代是指固定节拍闪烁。要“按下之后等 3 秒再亮”，就需要从按下那刻计时，不能只看一个一直跳动的节拍。"], "150": ["开关与刻度盘", "普通数字输入像门铃开关，只报告按下或松开。温度计却能显示很多不同的读数。", "题干中的“连续变化”描述的是模拟量。数字量输入在这类题里看 0 和 1，所以判断为错。"], "151": ["秒表能一直往上数吗？", "控制器要用有限个二进制位置记录时间，就像一个只有几格的电子表。", "格数有限，能表示的最大时间也有限。题目说“无限”，所以错。更长任务可以分段处理，但单个定时值仍有上限。"], "152": ["记录温度为什么要写数据？", "和判断第 3 题一样，把 DB 看成记录簿。温度从 20 ℃ 变成 21 ℃，程序就需要把新数写进去。", "只要是可写的数据项，运行中就可以改变。看清问的是“数值”，不是修改整张表的结构。"], "153": ["看起来都是数，读法可能不同", "这是判断第 4 题的同题复现。按数字比，12 比 9 大；按文字逐个字符比较，先看到的却是 1 和 9。", "题库按不能随便混用判错。先统一到共同类型，再判断大小；允许哪些自动转换取决于指令。"], "154": ["为什么要先告诉软件用了什么设备？", "硬件组态就是在软件里登记控制器型号、扩展模块和地址。软件要据此判断哪些指令和接线点可用。", "按本课程完整工程流程，不能跳过设备配置，故判错。可以先在纸上写思路，不等于能把缺少目标硬件的工程直接下载运行。"], "155": ["把灯接在一个永远成立的条件后面", "这与判断第 6 题相同。左边是逻辑起点，右边的线圈写出结果；若完全没有判断，灯就没有开关条件。", "题库按错记。做启停题时在左边先画按钮或允许条件，在右边画线圈。软件是否允许无条件赋值是另一个问题。"], "156": ["为什么开机后仍有状态值？", "同判断第 7 题。重新启动后看到某一位为 1，可能是开机时重新生成，不等于原来的 1 一直被保存。", "题库按错记。问保持属性时看是否保存旧值；问系统状态时看它何时被初始化，不能只凭“系统存储区”一词推断。"], "157": ["用两盏灯验证常开和常闭", "重复判断第 8 题。取一个延时 3 秒的 TON，第一盏灯看完成位的常开触点，第二盏看同一位的常闭触点。", "未到时完成位为 0，第一盏灭、第二盏亮；到时变 1，两盏交换。题库按此判对，别直接套到所有定时器。"], "158": ["两个电机怎么各记各的？", "FB 是能反复使用的功能块。两台电机可以用同一段启停程序，却不能混用同一份运行记录。", "每个实例都要有自己的状态存储，叫背景数据。题库判对。多个实例也能把各自的记录分区放在同一个外层背景数据块里。"], "159": ["多个循环任务等于多个 OB1 吗？", "OB 后面的数字是编号，就像教室门牌。可以有好几间教室，但同一栋楼不能都叫 101 室。", "同一系统可用不同编号安排多段循环程序，却不能重复同一编号 OB1。因此题目错在“多个 OB1”。"], "160": ["三句话讲完一次扫描", "先想“按下按钮让灯亮”。第一步看按钮，把当时状态写进输入映像，像拍照。", "第二步按程序逐行判断，先把亮不亮记在输出映像里。第三步把决定送到实际输出。最后补一句：不断重复，才能响应下一次按钮变化。"], "161": ["一次按压，为什么不算三次？", "控制器连续四轮读到 0、1、1、1。只有第二轮是从 0 到 1，叫上升沿。只在这一轮给一个信号，就不会因按住而多算。", "先分“看谁”：P 触点看单个地址，另三种看前面算出的结果。再分“存哪儿”：有的用单独记忆位，有的用自己的实例数据。RLO 就是前面整串条件算出的 0 或 1。"], "162": ["先分谁安排、谁做事、谁记录", "把程序块看成分工。OB 接系统通知，决定何时开工。FC 和 FB 都可以把一段动作打包，让别的程序反复叫它做。", "FC 像一次计算，不自带跨次记录；FB 需要自己的状态记录。DB 是存数据的地方，既可存共享资料，也可为 FB 保存实例状态。"], "163": ["书柜和书桌有什么不同？", "装载存储器像书柜，保存程序、数据和设备配置。关掉电源，书仍在柜子里，这叫非易失。", "工作存储器像书桌，CPU 把运行要用的部分拿到这里快速处理。断电后工作区内容会丢失，别和专门设置保持的数据混在一起。"]}
+const topics=[
+ ['一次扫描','按下按钮，灯怎么亮？',[130,122,131,160,105,119,144,100,159],'PLC 是按规则控制设备的小电脑。拿一只按钮和一盏灯想：按钮说“我按下了”，程序决定“该亮”，输出才通知灯。这个过程反复执行。',['输入采样｜把按钮状态记成一张快照。','程序执行｜按快照和规则算出结果，先记在内部。','输出刷新｜把结果送给设备。题库按这三步描述一轮。','OB1｜反复执行的主程序。OB100 只在启动阶段执行。']],
+ ['硬件与地址','按钮信号往哪儿走？',[132,127,107,150,116,108,129,113,114,154,101,164],'把控制器当作中间人。I 是收到的消息，Q 是发出的命令，M 是只给自己看的记号。I0.1 表示输入区第 0 个字节里的 1 号位。',['I / Q / M｜按钮 → I；灯 ← Q；记住运行状态 → M。','数字量 / 模拟量｜门开没开只有两种答案；温度多少要看刻度。','SM / SB / PM｜信号模块 / 信号板 / 电源模块。先问缺接线点还是缺供电。','LAD / FBD / SCL｜画梯形图 / 连功能框 / 写文字语句。']],
+ ['程序块与存储','谁安排任务，谁记进度？',[100,102,112,109,138,142,152,158,162,163,124,126,146,156],'一套包装动作可以给两台机器共用。但一台做到第 8 件，另一台只到第 2 件。动作可以相同，保存进度的位置必须分开。',['OB 组织块｜系统叫它开工。可以再由它调用其他块。','FC 函数｜像计算器，算完交出结果，没有自带的独立账本。','FB 功能块｜像一台机器的设计图。每个实例能记住自己上回做到哪一步。','DB 数据块｜放资料。给 FB 实例保存状态的叫背景数据块。','TEMP / Retain｜临时草稿与断电保留。能跨两轮使用，不代表断电也能留住。']],
+ ['中断与诊断','是闹钟、门铃还是报警？',[103,115,128,148,120,136,119,114],'先问“谁叫它开始做事”。日常程序像值班；中断像值班途中需要先处理的一条通知。',['循环中断｜像定时闹钟，例如每 100 毫秒触发一次。','硬件中断｜像门铃，指定的输入变化时才提出请求。','OB80 / OB82｜超出时间限制看 OB80；模块报告诊断事件看 OB82。']],
+ ['触点与线圈','先读条件，再画结果',[121,125,111,104,145,155,147,157,164],'一位数据像一个小开关，只有 0 和 1。触点负责检查，线圈负责写结果。常开、常闭在程序里说的是检查哪一个值。',['常开  —| |—｜检查这一位是否为 1。','常闭  —|/|—｜检查这一位是否为 0。','串联 / 并联｜串起来要全部通过；并排的支路只需一条通过。','自锁 / 互锁｜并联自己的常开，松手仍运行；串联对方的常闭，不许两边一起运行。','普通线圈 / SET｜普通线圈每轮写结果；SET 置成 1 后要靠复位或其他写入清除。']],
+ ['计时与闪烁','等几秒，还是亮几秒？',[133,141,147,157,149,151,165,167],'把定时器看成秒表。IN 是启动条件，PT 是计划等多久，ET 是已走多久，Q 是这个小方框给出的结果，不一定是实际灯。',['TON 接通延时｜一直按满 3 秒才亮，提前松开就重新计时。','TOF 断开延时｜按下就亮，松手后再亮 3 秒才灭。','TP 脉冲｜检测到按下，给一段固定时长的亮灯信号。','0.5 Hz / 1 Hz｜一个完整亮灭周期分别用 2 秒 / 1 秒。时钟字节设在 MB0 时分别读 M0.7 / M0.5。']],
+ ['边沿与计数','为什么按住只算一次？',[161,135,137,106,166,165,167],'把连续扫描读到的按钮写成 0 → 1 → 1 → 0。只看值为 1 会数两遍；只认第一次从 0 变 1，就只数一遍。',['上升沿 / 下降沿｜0 → 1 是刚按下，1 → 0 是刚松开。假设按下为 1。','P 触点 / P 线圈｜触点看指定地址的变化；线圈把前面条件刚成立的脉冲写到指定位置。','P_TRIG / R_TRIG｜两者都检测上升沿。前者指定独立记忆位，后者用实例中的状态。','CTU / CTD / CTUD｜向上数 / 向下数 / 都能数。CU 收到上升沿才加一，CV 是当前计数，PV 是预设数。','INC / DEC｜每执行一次加一 / 减一。一直允许执行，就可能每轮都变。']],
+ ['数字与指令','先认格式，再看动作',[106,110,117,118,139,143,153,123,134,116,140],'把数据想成一排小格。每格放 0 或 1。挪动格子、做算术、比较大小，是三种不同操作。',['BYTE / WORD / DWORD｜分别占 8、16、32 位。','DINT / UDINT / REAL｜都是 32 位，依次放有符号整数、无符号整数、浮点数。','SHL / SHR｜向左 / 右移，移出的位丢掉。示意：1001 左移一格变 0010。','ROL / ROR｜循环左 / 右移，掉出去的从另一端回来。1001 循环右移变 1100。','比较 / 赋值｜比较只问是否成立，如 3 <> 5 为真；赋值才把结果写入变量。']]
+]
+const short=[
+ '输入刷新：读取现场信号。程序执行：按程序运算并写入输出映像。输出刷新：把结果送到输出端。不断循环以上过程。',
+ 'P 触点检测指定地址；P 线圈检测前面的逻辑结果并写出脉冲；P_TRIG 用边沿记忆位；R_TRIG 用实例数据保存上次状态。',
+ 'OB：组织调度。FC：可调用，无专用背景数据。FB：可调用，有实例状态。DB：存放用户数据。',
+ '装载存储器长期保存程序、数据、组态，断电不丢。工作存储器是运行用的高速 RAM，断电内容丢失。'
+]
+const names=['电机正反转','三灯顺序闪烁','一键控制三灯','循环三次再闪烁']
+const pitch=['自锁与互锁','计时与逆序停灯','上升沿与比较','计数与禁止重启']
+const action=(label,code,cls='pcBtn')=>btn(label,'plc.'+code,cls)
+function entry(){
+ return '<section class="pcStart"><div class="pcLine">'+action('<span>PLC 分步教学</span> 知识地图 · 8 站 →','map(0)','pcMap')+'<span>分步画图 · 动手模拟</span></div><div class="pcCards">'+names.map((n,i)=>action('<b>0'+(i+1)+'</b><span>'+n+'<small>'+pitch[i]+'</small></span>','open('+i+')','pcCard')).join('')+'</div></section>'
+}
+function compare(i){
+ return '<div class="pcCompare">'+topics[i][4].map(s=>{
+  const k=s.indexOf('｜')
+  return '<div><b>'+esc(s.slice(0,k))+'</b><span>'+esc(s.slice(k+1))+'</span></div>'
+ }).join('')+'</div>'
+}
+function map(i=0){
+ nav(0)
+ const [name,title,ids,intro]=topics[i]
+ M.innerHTML=btn('← PLC 题库','browse(0,1)','back')+'<h2 class="heading">PLC 知识地图</h2><div class="pcRoute"><div class="pcPath">'+topics.map(([n],j)=>action('<b>'+(j+1)+'</b>'+n,'map('+j+')',i===j?'here':'')).join('')+'</div><section class="pcRead"><small>第 '+(i+1)+' 站　/　'+name+'</small><h2>'+title+'</h2><p>'+intro+'</p>'+compare(i)+'<div class="btns">'+action('练这 '+ids.length+' 道原题','practice('+i+')','primary')+(i<7?action('下一站 →','map('+(i+1)+')'):'')+'</div><div class="pcLinks">'+ids.filter(id=>id>=164).map(id=>action('跟画 · '+names[id-164],'open('+(id-164)+')','link')).join('')+'</div></section></div>'
+}
+function practice(i){subset({title:'PLC · '+topics[i][0],plc:i},topics[i][2])}
+function guideFor(q,open,source){
+ const i=q.id
+ if(i>=164)return '<section class="why pcExplain"><b>'+pitch[i-164]+'</b><p>'+esc(why[i])+'</p>'+action('跟着画 · 操作模拟','open('+(i-164)+')')+(i===166?'<p>下方原图重复写入 M10.0，可能导致长按连数。教学图已把边沿记忆和清零条件分开。</p>':'')+'<small>原资料对照图 · 点图放大</small></section>'
+ const [title,base,work]=notes[i],topic=topics.findIndex(t=>t[2].includes(i))
+ return '<details class="why pcExplain" '+(open?'open':'')+'><summary>零基础解析 · '+title+'</summary><p>'+esc(base)+'</p><p>'+esc(work)+'</p>'+source+
+ (i>=160?'<div class="pcRecall"><b>考场简答</b><p>'+short[i-160]+'</p></div>':'')+
+ (q.k==='单选'?'<details><summary>逐个选项看原因</summary><p>'+esc(lessons.choices[i][0])+'</p>'+optionsGuide(q)+'</details>':'')+
+ '<details><summary>放在一起记 · '+topics[topic][0]+'</summary>'+compare(topic)+'</details></details>'
+}
+
+// 每个网络：条件（空格串联，数组并联）、输出、口头读法。! 表示常闭。
+const motor=['I0.0','I0.1','I0.2'],out=['Q0.0','Q0.1','Q0.2','Q0.3']
+const forward=[['I0.0 !I0.1','Q0.0'],'!I0.2','!Q0.1']
+const reverse=[['I0.1 !I0.0','Q0.1'],'!I0.2','!Q0.0']
+const step=(name,draw,reason,rows,preview=false)=>({name,draw,reason,rows,preview})
+const net=(left,right,note)=>[typeof left==='string'?left.split(' '):left,right,note]
+const timer=(s,id,time)=>net('S='+s,'TON '+id+' / '+time+'s','在第 '+s+' 步开始计时，满 '+time+' 秒后 '+id+'.Q 变成 1。')
+const to=(gate,n)=>net(gate,'MOVE '+n+' → S','条件成立，把步号改成 '+n+'。'+(n===0?'回到待机。':''))
+const flashRows=(s,a,b,c,half,count)=>[
+ net('S='+s+' !'+b+'.Q','TON '+a+' / '+half+'s','先灭 '+half+' 秒。第二只表到时，会让这里断开，准备下一次。'),
+ net('S='+s+' '+a+'.Q','TON '+b+' / '+half+'s','第一只表到时开始亮，再计 '+half+' 秒。'),
+ net(b+'.Q','CTU '+c+' / '+count+'次','CU 接 '+b+'.Q，每完成一次亮灭加一。PV 填 '+count+'，R 接 S ≠ '+s+'（离开本步就清零）。'),
+ to('S='+s+' '+c+'.Q',s+1)
+]
+const steps=[
+ [
+ step('先让按钮控制正转','画两条竖母线。从左向右画一个常开触点 I0.0，再画普通线圈 Q0.0。常开画两条短竖线，线圈画一对圆括号，地址写在上方。','按下 SB1，I0.0 是 1，条件通过，正转线圈得 1。松手就停，所以这只是第一笔，还没有记忆。',[net('I0.0','Q0.0','这是一条试画线，下一步在它上面加支路。')],true),
+ step('并联自己的触点，松手也能转','在启动触点前向下分叉，画 Q0.0 常开，绕过启动触点，再回到同一条线上。右边线圈不变。','上下任选一条能通即可。第一次靠按钮接通，松手后靠上一轮为 1 的 Q0.0 继续接通，这叫自锁。',[net([['I0.0','Q0.0']],'Q0.0','此时还停不下来。停止条件一定要放在两条支路汇合之后。')],true),
+ step('串入停止与反转限制','先在上支路的启动按钮后加反向按钮 I0.1 常闭。汇合后再串停止 I0.2 和反向输出 Q0.1，二者都画常闭。','上支路不允许两键同时启动。汇合后的条件两条支路都要过，所以停止能切断自锁，反转输出也能阻止正转。这叫互锁。',[net(forward,'Q0.0','正转：单按正转键或已在正转，且没按停、反转输出为 0。')]),
+ step('对调正反，补第二行','复制正转那一行，把 I0.0 与 I0.1 对调，把 Q0.0 与 Q0.1 对调。停止仍用 I0.2 常闭。','检查两行：并联的是自己，串联的是对方。静止时两键同按不会启动。运行中反向按钮不能破坏自锁，要先停、松开按钮，再换向。',[net(reverse,'Q0.1','反转：单按反转键或已在反转，且没按停、正转输出为 0。')])
+ ],
+ [
+ step('先画启动、停止，再写步号','用整数 S（MW20）当书签，0 是待机。先画停止常开触点把 0 写进 S。另起一行用 P_TRIG 抓启动瞬间，再检查没按停、当前待机。','MOVE 是把数写到指定位置。按停时不许启动，后面每一行又都看 S，就能让任意阶段都停。',[to('I0.2',0),net('I0.1 P↑','M2.0','P_TRIG 用独立的 M10.0 记上次输入。M2.0 只在按下那一轮为 1。'),to('M2.0 !I0.2 S=0',1)]),
+ step('第 1 段：先常亮 3 秒','画 S = 1 的比较框，接通延时 TON，取名 T1。PT 填 T#3s。下一行检查 T1.Q，成立就把 2 写入 S。','T1.Q 是“时间到”的信号。只要还在第 1 段，灯 1 就该常亮。三盏灯的输出统一放在最后画，避免多处写同一个灯。',[timer(1,'T1',3),to('S=1 T1.Q',2)]),
+ step('第 2 段：慢闪 5 次','0.5 Hz 是 2 秒一轮。接两只 TON：A 负责先灭 1 秒，B 负责再亮 1 秒。把 B.Q 接到加计数器 C1 的 CU（计数）端，R 是清零条件，PV 是要闪的次数。','为何 B.Q 要用常闭反馈给 A？B 到时会让 A 复位，A 又让 B 复位，下一轮才能重来。只数 B 刚到时的瞬间，满 5 次再换步。',flashRows(2,'A','B','C1',1,5)),
+ step('第 3 段：让灯 2 先亮 3 秒','另画 S = 3 接 T3，设 3 秒。T3.Q 通过就进入第 4 段。','不要与 T1 共用同一只秒表。两次等待的起点不同，每只 TON 都需要自己的实例。',[timer(3,'T3',3),to('S=3 T3.Q',4)]),
+ step('第 4 段：快闪 3 次','照第 2 段画一组新的定时器 D、E 和计数器 C2。上下两个时间都改为 T#500ms，预设次数改为 3。','1 Hz 表示一秒一整轮，不是亮一秒再灭一秒。两段各半秒，3 轮共 3 秒。',flashRows(4,'D','E','C2',0.5,3)),
+ step('第 5 到 7 段：逆序熄灯','第 5 段等 10 秒，进入第 6 段灭灯 3；再等 2 秒进入第 7 段灭灯 2；最后等 2 秒回 0 灭灯 1。','先等够 10 秒，才开始第一盏的熄灭。三个熄灭动作之间只有两个间隔。',[timer(5,'T5',10),to('S=5 T5.Q',6),timer(6,'T6',2),to('S=6 T6.Q',7),timer(7,'T7',2),to('S=7 T7.Q',0)]),
+ step('把会亮的阶段并联起来','每盏灯只画一个输出线圈。灯 1：第 1 段亮、第 2 段跟 A.Q 闪、第 3～7 段亮。灯 2 类似。灯 3 只在第 5 段亮。','题干未明说闪完后的状态。按最后要逆序熄灯理解，前面的灯闪完保持亮。两只秒表从进入阶段开始计时，避免直接接自由运行的时钟位时首个周期不完整。',[
+ net([['S=1','S=2 A.Q','S≥3']],'Q0.0','灯 1：常亮、慢闪、保持到最后。'),
+ net([['S=3','S=4 D.Q','S=5','S=6']],'Q0.1','灯 2：常亮、快闪，进入第 7 段熄灭。'),
+ net('S=5','Q0.2','灯 3：最后亮，最先灭。')])
+ ],
+ [
+ step('把长按变成一个脉冲','先画按钮 I0.1 常开，接 P_TRIG。给它单独一位 M10.0 记住上次输入，输出接 M2.0 线圈。','把 0 当松手，1 当按住。0 → 1 → 1 → 1 中，只有第一回从 0 到 1 算按下一次。M2.0 只亮一轮。M10.0 不给别的线圈用。',[net('I0.1 P↑','M2.0','第一行只办一件事：认出刚刚按下。')]),
+ step('每次按下，把次数加一','在 M2.0 常开触点右边画 INC，类型选 Int，INOUT 填 MW20。用 N 表示这个整数，初值为 0。','INC 每被允许执行一次，就在原数上加 1。若直接接普通按钮，按住期间可能每轮都加。',[net('M2.0','INC MW20','N 的变化：0 → 1 → 2 → 3 → 4。')]),
+ step('第 4 次，先清零再控制灯','比较框左侧填 MW20，关系选 ≥，右侧填 4。接 MOVE，把常数 0 送回 MW20。','先改次数再画灯的输出，同一轮就能让三个判断都不成立。不用把复位条件写回 M10.0。',[net('N≥4','MOVE 0 → N','第 4 下：临时到 4，马上变回 0。')]),
+ step('三行比较，各接一盏灯','从上往下画三个大于等于比较框，左边都写 MW20，右边依次写 1、2、3。每行各接一个普通线圈。','若用等于，数到 2 时灯 1 会灭。用大于等于，2 同时满足前两个条件，灯才会一盏一盏累积起来。',[1,2,3].map(n=>net('N≥'+n,out[n-1],'至少按了 '+n+' 次，灯 '+n+' 亮。')))
+ ],
+ [
+ step('画运行自锁，加一个满轮锁','启动 I0.1 常开和运行位 M2.0 常开并联，再串停止 I0.2 常闭、计满信号 C.Q 常闭，接 M2.0 线圈。','松手还能接着走。计数器 C 满三轮后 C.Q 变 1，常闭条件断开，启动键也无法重新启动。',[net([['I0.1','M2.0'],'!I0.2','!C.Q'],'M2.0','等做完计数器，再回来检查这个常闭触点。')]),
+ step('做一个每轮都会重来的开关','画 M2.0 常开、T15.Q 常闭，接一只内部线圈 M2.1，叫作本轮允许。再用 M2.1 驱动三只独立的 TON，分别填 5、10、15 秒。','它们同时起跑。15 秒到时，下一轮扫描 M2.1 断一下，三只表都归零。还没满三轮时，下一次扫描自动重新开始。',[
+ net('M2.0 !T15.Q','M2.1','M2.1 是这一轮所有计时器共用的开关。'),...[5,10,15].map(t=>net('M2.1','TON T'+t+' / '+t+'s','PT = T#'+t+'s，时间到就把 T'+t+'.Q 置 1。'))]),
+ step('只在 15 秒到时记一轮','用 T15.Q 常开接 CTU 的 CU 端，预设 PV 填 3，复位 R 接停止按钮 I0.2。','不要数每盏灯亮的次数。一个完整的 15 秒才记一轮。CTU 只在输入从 0 变 1 时加一。',[net('T15.Q','CTU C / 3次','CU = T15.Q，R = I0.2，PV = 3。C.CV 为轮数，C.Q 表示已满三轮。')]),
+ step('前三盏灯逐盏增加','第一盏直接看本轮允许。第二盏等 5 秒到，第三盏等 10 秒到。三行都串入 T15.Q 常闭。','每行单独画一个线圈。15 秒一到，三个常闭一起断开，灯就一起灭。不要把第二个等待写成额外 10 秒。',[
+ net('M2.1 !T15.Q','Q0.0','开始就亮。'),net('T5.Q !T15.Q','Q0.1','5 秒后加入。'),net('T10.Q !T15.Q','Q0.2','10 秒后加入。')]),
+ step('满三轮，让第 4 盏跟节拍闪','画 C.Q 常开，串 M0.5 常开，接 Q0.3。按题意在 CPU 设置里启用时钟存储器字节 MB0，别再给它写入别的值。','C.Q 决定能不能闪，M0.5 决定此刻亮不亮。停止键同时清掉计数器，C.Q 回到 0，第四灯灭，第一行解锁。',[net('C.Q M0.5','Q0.3','每秒完成一次亮灭。实际接入时钟时，第一次亮的时刻取决于当前节拍。')])
+ ]
+]
+const io=i=>[
+ i===0?'SB1 正转 · I0.0　SB2 反转 · I0.1　SB3 停止 · I0.2':'SB1 启动 · I0.1'+(i===2?'（每按一次换状态）':'　SB2 停止 · I0.2'),
+ i===0?'KM1 正转 · Q0.0　KM2 反转 · Q0.1':out.slice(0,i===3?4:3).map((a,j)=>'HL'+(j+1)+' · '+a).join('　'),
+ ['SB 是按钮，按下记 1，松开记 0。KM 是控制电机方向的接触器，程序只演示控制逻辑，不能替代实际互锁、停稳和急停保护。','S 是步号，放在 MW20（整数），初值 0。M2.0 是启动脉冲，M10.0 只给 P_TRIG。每个 TON、CTU 单独分配实例，时间填 PT，次数填 PV。','N 是按下的次数，放在 MW20（整数），初值 0。M2.0 是单轮脉冲。原图的 M10.0 既记上次输入又被清零条件改写，可能连数；教学版分开使用。','M2.0 记运行，M2.1 允许本轮。T5、T10、T15 和 C 各用一个实例。时钟字节设为 MB0，M0.5 为 1 Hz。'][i]
+]
+
+
+// 教学扫描器：图和模拟共用网络。时间以半秒为一格，格内的扫描不另计耗时。
+const networks=i=>steps[i].filter(s=>!s.preview).flatMap(s=>s.rows)
+const lines=left=>Array.isArray(left[0])?left[0].map(path=>path.split(' ')):[[left[0]]]
+function contact(token,v){
+ if(token[0]==='!')return !v[token.slice(1)]
+ const m=token.match(/^([SN])([=≥])(\d+)$/)
+ if(m)return m[2]==='='?v[m[1]]===+m[3]:v[m[1]]>=+m[3]
+ return !!v[token]
+}
+function scan(x){
+ const v=x.v
+ v['M0.5']=x.tick%2===0
+ x.trace=x.rows.map(([left,dest])=>{
+  const state={...v}
+  const start=lines(left).some(path=>path.every(k=>contact(k,v)))
+  let on=start
+  for(const token of left.slice(1)){
+   if(token==='P↑'){
+    v[token]=start&&!v['M10.0'];v['M10.0']=start
+    state[token]=v[token]
+   }
+   on=on&&contact(token,v)
+  }
+  const [op,key,,value]=dest.split(' ')
+  if(op==='TON'){
+   if(!on)delete x.since[key]
+   else x.since[key]??=x.tick
+   v[key+'.Q']=on&&(x.tick-x.since[key]>=parseFloat(value)*2)
+  }else if(op==='CTU'){
+   const reset=key==='C'?v['I0.2']:v.S!==(key==='C1'?2:4)
+   if(reset)v[key]=0
+   else if(on&&!v[key+'.prev'])v[key]++
+   v[key+'.prev']=on
+   v[key+'.Q']=v[key]>=parseInt(value)
+  }else if(op==='MOVE'){if(on)v[value]=Number(key)}
+  else if(op==='INC'){if(on)v.N++}
+  else v[dest]=on
+  return {state,on,output:op==='TON'||op==='CTU'?v[key+'.Q']:on}
+ })
+}
+function init(i){
+ const x={i,tick:0,rows:networks(i),v:{N:0,S:0,C:0,C1:0,C2:0},since:{}}
+ scan(x);return x
+}
+const running=x=>x.i===1?x.v.S>0:x.i===3&&(x.v['M2.0']||x.v['C.Q'])
+function advance(x,n){
+ for(let j=0;j<n*2&&running(x);j++){
+  // 轮末先展示到时的那一轮扫描，再在同一时刻复位、重启三只表。
+  if(x.v['T15.Q']){scan(x);scan(x)}
+  x.tick++
+  scan(x)
+  if(!x.v['T15.Q'])for(let k=0;k<3;k++)scan(x)
+ }
+}
+function input(x,key){
+ const v=x.v
+ if(x.i===2){
+  v['I0.1']=key==='hold'?!v['I0.1']:true
+  scan(x)
+  if(key==='tap'){v['I0.1']=false;scan(x)}
+  return
+ }
+ if(key==='start'&&!running(x))x.tick=0
+ v['I0.0']=key==='forward'||key==='both'
+ v['I0.1']=['back','start','both'].includes(key)
+ v['I0.2']=key==='stop'
+ scan(x)
+ for(const a of motor)v[a]=false
+ scan(x);scan(x)
+}
+const moments={
+ 1:[[0,'灯 1 亮'],[3,'慢闪'],[13,'灯 2 亮'],[16,'快闪'],[19,'灯 3 亮'],[29,'灭灯 3'],[31,'灭灯 2'],[33,'全灭']],
+ 3:[[0,'灯 1 亮'],[5,'灯 2 亮'],[10,'灯 3 亮'],[15,'第 1 轮完'],[30,'第 2 轮完'],[45,'锁定闪烁']]
+}
+function seek(seconds){
+ stopClock();sim=init(idx);input(sim,'start');advance(sim,seconds);paint()
+}
+function timeline(){
+ if(!moments[idx])return ''
+ return '<div class="pcJump"><small>点时间跳到这一刻 · 自动暂停</small><div>'+moments[idx].map(([t,n])=>action('<b>'+t+' s</b>'+n,'seek('+t+')')).join('')+'</div></div>'
+}
+const label={'I0.0':'正转','I0.1':'启动','I0.2':'停止','M2.0':'运行','M2.1':'本轮','M0.5':'时钟'}
+function diagram(row,trace){
+ const [left,dest,note]=row,paths=lines(left),parallel=paths.length>1
+ const col=92,split=Math.max(...paths.map(p=>p.length))*col+10
+ const wide=dest.includes(' '),end=Math.max(318,split+(left.length-1)*col+(wide?154:92))
+ const block=/^(TON|CTU) /.test(dest)
+ const h=block?dest.startsWith('CTU')?154:124:paths.length*86,y=43
+ const ink=active=>!trace?'#233d57':active?'#008366':'#94a2b2'
+ const line=(a,b,c,d,on)=>'<path d="M'+a+' '+b+'L'+c+' '+d+'" stroke="'+ink(on)+'"/>'
+ const word=(a,b,t,on,small=false)=>'<text x="'+a+'" y="'+b+'" fill="'+(small?'#53647a':ink(on))+'" font-size="'+(small?14:17)+'">'+esc(t)+'</text>'
+ const box=(x,y,w,t,on)=>'<rect x="'+(x-w/2)+'" y="'+(y-16)+'" width="'+w+'" height="32" rx="4" fill="white" stroke="'+ink(on)+'"/>'+word(x,y+6,t,on)
+ function draw(token,pos,yy,width,prev){
+  const no=token[0]!=='!',key=no?token:token.slice(1),on=prev&&(!trace||contact(token,trace.state))
+  const x=pos+width/2,isBox=/[=≥↑]/.test(token)
+  const name=key==='I0.1'&&idx===0?'反转':key==='M2.0'&&idx!==3?'脉冲':label[key]||''
+  let s=line(pos,yy,x-7,yy,prev)+line(x+7,yy,pos+width,yy,on)
+  if(isBox)s+=box(x,yy,76,key==='P↑'?'P_TRIG':key,on)+word(x,yy+35,key==='P↑'?'M10.0':'比较',on,true)
+  else s+=word(x,yy-21,key,on)+line(x-7,yy-15,x-7,yy+15,on)+line(x+7,yy-15,x+7,yy+15,on)+(no?'':line(x-14,yy+15,x+14,yy-15,on))+word(x,yy+34,(no?'常开':'常闭')+name,on,true)
+  return [s,on]
+ }
+ let svg=line(4,2,4,h-2,true)+line(end-4,2,end-4,h-2,trace?.output)
+ let pass=false
+ paths.forEach((path,j)=>{
+  const yy=y+86*j,w=(split-10)/path.length
+  svg+=line(4,yy,10,yy,true)
+  let ok=true
+  path.forEach((t,k)=>{const [s,on]=draw(t,10+w*k,yy,w,ok);svg+=s;ok=on})
+  pass||=ok
+ })
+ if(parallel)svg+=line(split,y,split,h-y,pass)
+ let pos=split
+ for(const t of left.slice(1)){
+  const [s,on]=draw(t,pos,y,col,pass);svg+=s;pass=on;pos+=col
+ }
+ const x=end-(wide?79:47),active=trace?.on
+ svg+=line(pos,y,x-(wide?70:15),y,pass)+line(x+(wide?70:15),y,end-4,y,trace?.output)
+ if(block){
+  const [op,id,,preset]=dest.split(' '),count=op==='CTU',pin=x-70
+  const stroke=ink(active)
+  svg+='<rect x="'+pin+'" y="21" width="140" height="'+(h-29)+'" rx="5" stroke="'+stroke+'" fill="white"/>'+
+   word(x,16,op+' · '+id,active)+word(pin+20,49,count?'CU':'IN',active)+word(pin+120,49,'Q',trace?.output)
+  if(count){
+   const reset=id==='C'?'I0.2':id==='C1'?'S≠2':'S≠4'
+   svg+=word(pin+20,89,'R',active)+line(pin-19,83,pin,83,false)+word(pin-50,89,reset,false)
+  }
+  const py=count?123:94
+  svg+=word(pin+20,py+6,count?'PV':'PT',active)+line(pin-19,py,pin,py,false)+word(pin-72,py+6,count?parseInt(preset):preset==='0.5s'?'T#500ms':'T#'+preset,false)+word(pin+120,py+6,count?'CV':'ET',active)
+  if(trace)svg+=word(x,py+6,count?sim.v[id]:Math.min(parseFloat(preset),(sim.tick-(sim.since[id]??sim.tick))/2)+'s',active,true)
+ }else if(wide){
+  svg+=box(x,y,140,dest,active)+word(x,y+35,'写入',active,true)
+ }else{
+  svg+='<path d="M'+(x-7)+' 28q-16 15 0 30M'+(x+7)+' 28q16 15 0 30" stroke="'+ink(active)+'"/>'+word(x,21,dest,active)+word(x,77,'线圈',active,true)
+ }
+ return '<figure class="pcRung"><svg role="img" aria-label="'+esc(note)+'" viewBox="0 0 '+end+' '+h+'" style="max-width:'+Math.ceil(end*1.18)+'px" fill="none" stroke-width="2.5" stroke-linecap="round" text-anchor="middle">'+svg+'</svg><figcaption>'+esc(note)+'</figcaption></figure>'
+}
+
+let idx=0,part=0,sim,clock,speed=1
+const lab=document.createElement('dialog')
+lab.id='pcLab';document.body.append(lab)
+const panel=()=>lab.querySelector('.pcPanel')
+const tabs=['跟着画','动手模拟','完整图','原图对照']
+const targets=['按住启动才转？让它松手继续转，再用停止和互锁限制方向。','先亮 → 慢闪 5 次 → 第二灯亮 → 快闪 3 次 → 第三灯亮 → 逆序熄灭。','第一次一盏，第二次两盏，第三次全亮，第四次全灭。长按只能算一次。','每隔 5 秒多亮一盏，15 秒全灭。做满 3 轮后只闪第 4 灯，停止后才允许重启。']
+function stopClock(){clearInterval(clock);clock=null}
+lab.onclose=()=>{if(lab.open)return;stopClock();lab.innerHTML='';if(/^#plc-[1-4]$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+'#plc')}
+function open(i,m=0){
+ stopClock();idx=i;part=0;speed=1;sim=init(i)
+ lab.innerHTML='<div class="pcHead"><div><small>S7-1200　/　编程 0'+(i+1)+'</small><h2>'+names[i]+'</h2></div>'+action('返回 ×','close()')+'</div><div class="pcTabs">'+tabs.map((n,j)=>action(n,'view('+j+')')).join('')+'</div><div class="pcPanel"></div>'
+ if(!lab.open)lab.showModal()
+ view(m)
+}
+const intro=()=>'<details class="pcOriginal"><summary>查看原题与控制要求</summary><p>'+esc(Q[164+idx].t)+'</p></details>'
+const wiring=()=>'<div class="pcIO">'+io(idx).map((v,j)=>'<div><b>'+['输入','输出','约定'][j]+'</b><span>'+v+'</span></div>').join('')+'</div>'
+function view(m){
+ stopClock()
+ lab.querySelectorAll('.pcTabs button').forEach((b,j)=>b.setAttribute('aria-pressed',m===j))
+ if(!m)showStep(part)
+ if(m===1)simPage()
+ if(m===2)panel().innerHTML=intro()+wiring()+'<p class="pcTip">从上往下照画。每张小图连到同一对竖母线上。带斜线是常闭，不带斜线是常开。方框下的时间填 PT，次数填 PV，其他端口按图下注释接。</p>'+steps[idx].filter(s=>!s.preview).map(s=>'<h3>'+s.name+'</h3>'+s.rows.map(r=>diagram(r)).join('')).join('')+action('按图试运行 →','view(1)','pcGo')
+ if(m===3)panel().innerHTML=intro()+'<p class="pcTip">'+[
+  '原图把反向按钮常闭放在汇合点之后，按反向键会切断当前自锁。教学版把它放在启动支路，运行中要先停再换向。两图都串入对方输出常闭。',
+  '原图用时钟位和计数器，教学图改用分段定时。原图计数预设是 6 和 4，不要当作题目要求的闪烁次数：还要看初亮是否也产生了计数沿。以原题的 5 次和 3 次为准。',
+  '注意原图的 M10.0 出现了两种用途。若比较线圈把上次按钮状态覆盖为 0，按住也可能被当成重新按下。教学版用独立边沿记忆，先清零再更新灯。',
+  '原图用一轮脉冲触发计数。教学版直接取 15 秒定时器的到时信号，计数器只数它从 0 到 1 的变化。'
+ ][idx]+'</p><small>原资料 · 点图放大，拖动查看</small>'+Q[idx+164].ref.map(k=>img(k,'pcPhoto')).join('')+(idx===2?'<a href="https://docs.tia.siemens.cloud/r/en-us/v20/lad-s7-1200-s7-1500/bit-logic-operations-s7-1200-s7-1500/p_trig-scan-rlo-for-positive-signal-edge-s7-1200-s7-1500" target="_blank" rel="noopener">西门子手册 · P_TRIG 和边沿记忆位</a>':'')
+ panel().scrollTop=0
+}
+function showStep(n){
+ part=n
+ const a=steps[idx],s=a[n],last=n===a.length-1
+ panel().innerHTML='<div class="pcSteps">'+a.map((_,j)=>action(''+(j+1),'showStep('+j+')',j===n?'pcCurrent':'')).join('')+'</div>'+
+ '<div class="pcLesson"><div><small>第 '+(n+1)+' / '+a.length+' 步'+(s.preview?' · 试画，下一步补全':'')+'</small><h3>'+s.name+'</h3>'+
+ '<p>'+esc(s.draw)+'</p><div class="pcWhy"><b>为什么这样画？</b>'+esc(s.reason)+'</div>'+
+ '<div class="pcLinkRow">'+(n?action('← 上一步','showStep('+(n-1)+')'):'')+(last?action('去模拟 →','view(1)','pcGo'):action('下一步 →','showStep('+(n+1)+')','pcGo'))+'</div></div>'+
+ '<div>'+s.rows.map(r=>diagram(r)).join('')+'</div></div>'+
+ '<details class="pcOriginal" '+(n===0?'open':'')+'><summary>读题与地址分配</summary><p>'+targets[idx]+'</p>'+wiring()+'</details>'+intro()+
+ '<details class="pcOriginal"><summary>第一次见梯形图？看符号</summary><p>SB 是按钮，HL 是指示灯。I 是输入，Q 是输出，M 是程序内部的记事格。0 表示没有信号，1 表示有信号。先从左向右检查条件，再从上往下读下一行。</p>'+compare(4)+((idx===1||idx===3)?compare(5):'')+(idx?compare(6):'')+'</details>'
+ panel().scrollTop=0
+}
+const leds=[['正转','反转'],['HL1','HL2','HL3'],['HL1','HL2','HL3'],['HL1','HL2','HL3','HL4']]
+const inputBtn=(title,key,c='pcBtn')=>action(title,"press('"+key+"')",c)
+function simPage(){
+ const timed=idx===1||idx===3
+ panel().innerHTML='<div class="pcSim"><div class="pcConsole"><div class="pcDisplay"><div id="pcState"></div><div class="pcLamps">'+leds[idx].map((n,j)=>'<div><i></i>'+n+'<small>'+out[j]+'</small></div>').join('')+'</div><div id="pcMeter"></div></div>'+
+ '<div class="pcInputs">'+(idx===0?inputBtn('正转 SB1','forward','pcGo')+inputBtn('反转 SB2','back')+inputBtn('同时按两键','both'):idx===2?inputBtn('按一次 SB1','tap','pcGo')+inputBtn('保持按下','hold'):inputBtn('启动 SB1','start','pcGo'))+(idx!==2?inputBtn(idx?'停止 SB2':'停止 SB3','stop','pcStop'):'')+action('复位','reset()')+'</div>'+
+ (timed?'<div class="pcInputs pcTime">'+action('暂停','play()','pcPlay')+action('＋0.5 秒','skip(.5)')+action('＋1 秒','skip(1)')+action('＋5 秒','skip(5)')+action(speed+'×','faster()','pcSpeed')+'</div>':'')+
+ '<div id="pcFeedback" role="status"></div>'+timeline()+'<p class="pcTip">'+[
+ '试一试：按正转再按反转。为什么方向没变？先按停止、再按反转。程序演示不能替代实际保护与停稳检查。',
+ '试一试：启动后先暂停。走到 3 秒，看灯 1 从常亮变慢闪。任意时刻按停止，所有灯都应灭。',
+ '试一试：点“保持按下”，再点“再扫一轮”。次数不变，因为没有新的 0 → 1。松开后再按，才会加一。',
+ '试一试：启动后按 5 秒走一步，观察 15、30、45 秒。满三轮再按启动，检查是否被锁住。'
+ ][idx]+'</p></div><div class="pcLive"><h3>实时梯形图</h3><small>绿色表示这一轮逻辑通过，灰色表示未通过。方框通电不等于计时已到。</small><div id="pcLines"></div></div></div>'
+ paint()
+}
+function statusText(x){
+ const v=x.v,t=x.tick/2
+ if(idx===0)return v['Q0.0']?'正转保持':v['Q0.1']?'反转保持':'电机停止'
+ if(idx===2)return '计数 N = '+v.N+'　·　'+(v['I0.1']?'按住中':'已松开')
+ if(idx===3)return '已完成 '+v.C+' / 3 轮　·　'+(v['C.Q']?'启动锁定':running(x)?(t%15===0&&t?'本轮结束':(t%15)+' 秒 / 15 秒'):'待机')
+ return ['待机','灯 1 常亮','慢闪 '+v.C1+' / 5 次','灯 2 常亮','快闪 '+v.C2+' / 3 次','三灯全亮','灭灯 3','灭灯 2'][v.S]
+}
+function paint(msg=''){
+ const v=sim.v,t=sim.tick/2,timed=idx===1||idx===3
+ if(!running(sim))stopClock()
+ $('#pcState').textContent=(timed?t.toFixed(1)+' s　':'')+statusText(sim)
+ lab.querySelectorAll('.pcLamps div').forEach((el,j)=>{
+  const on=!!v[out[j]]
+  el.classList.toggle('lit',on);el.querySelector('i').textContent=on?'亮':'灭'
+ })
+ if(timed){
+  const active=running(sim)
+  lab.querySelectorAll('.pcJump button').forEach((b,j)=>{
+   const times=moments[idx]
+   b.classList.toggle('now',(active||t>0)&&t>=times[j][0]&&t<(times[j+1]?.[0]??Infinity))
+  })
+  lab.querySelector('.pcPlay').textContent=clock?'暂停':'继续'
+  lab.querySelectorAll('.pcTime button:not(.pcSpeed)').forEach(b=>b.disabled=!active)
+  $('#pcMeter').innerHTML='<div><div style="width:'+Math.min(100,t/(idx===1?33:45)*100)+'%"></div></div>'
+  if(!msg)msg=idx===1?['按启动，观察步号 S。','S = 1　等 3 秒，再开始慢闪。','S = 2　灭 1 秒、亮 1 秒，完成后计一次。','S = 3　灯 1 保持，灯 2 先亮 3 秒。','S = 4　每半秒切换一次。','S = 5　等 10 秒，再开始灭灯。','S = 6　过 2 秒再灭灯 2。','S = 7　最后等 2 秒灭灯 1。'][v.S]:v['C.Q']?'C.Q 已为 1，启动被锁住。按停止清零。':active?(t&&t%15===0?'全灭只持续很短的扫描间隔。这里在整轮结束时停一帧，方便观察。':'每轮 15 秒，满 3 轮切换为 1 Hz 闪烁。'):'按启动，三只定时器一起计时。'
+  if(idx===1&&t===33&&!v.S)msg='33 秒，灯 1 熄灭，回到待机。'
+ }else if(idx===2){
+  const [once,hold]=lab.querySelectorAll('.pcInputs button')
+  hold.textContent=v['I0.1']?'松开按钮':'保持按下'
+  once.textContent=v['I0.1']?'再扫一轮':'按一次 SB1'
+ }
+ $('#pcFeedback').textContent=msg||targets[idx]
+ $('#pcLines').innerHTML=sim.rows.map((r,j)=>diagram(r,sim.trace[j])).join('')
+}
+function runClock(){
+ stopClock()
+ clock=setInterval(()=>{advance(sim,.5);paint()},500/speed)
+}
+function play(){if(clock)stopClock();else if(running(sim))runClock();paint()}
+function faster(){speed=speed===1?4:1;lab.querySelector('.pcSpeed').textContent=speed+'×';if(clock)runClock()}
+function skip(n){stopClock();advance(sim,n);paint()}
+function reset(){stopClock();sim=init(idx);paint('已恢复初始状态。')}
+function press(key){
+ if(idx===2&&key==='tap'&&sim.v['I0.1']){scan(sim);paint('本轮和上轮都是 1，没有新上升沿，计数不变。');return}
+ if(key==='start'&&running(sim)){paint(sim.v['C.Q']?'三轮已满，先按停止才能重新启动。':'运行中，重复启动不会重置进度。');return}
+ input(sim,key)
+ if(key==='start')runClock()
+ if(key==='stop'){stopClock();sim.tick=0}
+ const v=sim.v
+ paint(key==='stop'?'停止条件生效，输出与运行状态已清除。':idx===2?(key==='hold'&&!v['I0.1']?'已松开。1 → 0 不是上升沿。':v.N?'新上升沿只加 1，亮起前 '+v.N+' 盏灯。':'第四次先加到 4，再写回 0，三个比较都不成立。'):idx===0?(key==='both'?'两键同按不能启动；已运行的方向由自锁保持。':v['Q0.0']&&key==='back'||v['Q0.1']&&key==='forward'?'互锁挡住反向启动。先按停止，再单独按另一方向。':'松手后并联的本方向常开触点保持接通。'):'')
+}
+return {entry,map,practice,guideFor,open,close:()=>lab.close(),view,showStep,press,play,seek,skip,faster,reset}
+})()
+
+
 S.size??=10
 S.picks??={}
 let offset=0,study=false,graded={},batch=[]
@@ -1618,7 +2084,11 @@ const cloud=(()=>{
  return {changed,run,menu,copy,reveal,disconnect,leave,restore}
 })()
 
-if(location.hash==='#mistakes')browse(1)
+if(/^#plc(-[1-4])?$/.test(location.hash)){
+ browse(0,1)
+ if(location.hash!=='#plc')plc.open(Number(location.hash.slice(-1))-1)
+}else if(location.hash==='#plc-map')plc.map()
+else if(location.hash==='#mistakes')browse(1)
 else if(location.hash==='#python-map')examPage({map:true})
 else if(location.hash==='#python-review')examPage()
 else if(location.hash==='#function-map')memoryPage()
